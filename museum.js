@@ -33,7 +33,7 @@
   }
 
   const routes = $('#routes');
-  if (routes) {
+  if (routes && !routes.hasAttribute('data-visit-routes')) {
     const steps = all('.step5');
     const resume = $('#resume5');
     // Keep earlier visitors' progress when upgrading the museum.

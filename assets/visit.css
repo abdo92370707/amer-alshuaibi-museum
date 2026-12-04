@@ -1,0 +1,71 @@
+/* A quiet, connected visit across the museum's existing rooms. */
+.visit-route-card { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line,#dacfba); }
+.visit-route-card .pathchoice { border: 0; margin-bottom: 0; padding-bottom: 16px; }
+.visit-route-card .pathchoice .visit-route-action { font: 700 14px/1.8 var(--body,sans-serif); white-space: nowrap; }
+.visit-route-actions,.visit-end-actions,.visit-related { display:flex; align-items:center; flex-wrap:wrap; gap:12px 24px; }
+.visit-route-actions { padding-block:4px 16px; }
+.visit-route-actions a,.visit-listen-link { min-height:44px; display:inline-flex; align-items:center; font-weight:700; font-size:14px; }
+.visit-resume-link { color:#68491d; }
+.visit-outline { border:1px solid var(--line,#dacfba); background:#fcf9f0; }
+.visit-outline summary { min-height:46px; padding:12px 18px; cursor:pointer; font-size:14px; font-weight:700; }
+.visit-outline summary::marker { color:#806030; }
+.visit-outline[open] summary { border-bottom:1px solid var(--line,#dacfba); }
+.visit-stations { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; padding:14px; margin:0; }
+.visit-stations li { margin:0; min-width:0; }
+.visit-stations a { display:flex; align-items:flex-start; gap:10px; min-height:54px; padding:11px; text-decoration:none; border:1px solid transparent; font-size:14px; line-height:1.8; }
+.visit-stations a:hover { background:#f0e7d5; border-color:#d2bb91; }
+.visit-station-number { flex:0 0 27px; min-height:27px; border:1px solid #c9b48c; text-align:center; border-radius:50%; line-height:25px; font-size:13px; }
+.visit-stations .is-visited .visit-station-number { background:#e4d0a7; color:#233e32; }
+.visit-stations a[aria-current="step"] { background:#15372d; color:#fff4de; border-color:#15372d; }
+.visit-stations a[aria-current="step"] .visit-station-number { background:#e4c48b; color:#15372d; }
+.visit-in-step { margin-top:18px; }
+.visit-progress-copy { font-size:14px; color:#62583e; margin:6px 0 16px; }
+.visit-listen-link { display:flex; width:fit-content; margin-top:16px; gap:8px; }
+.visit-listen-link::before { content:'▷'; font-family:serif; font-size:19px; text-decoration:none; }
+.visit-step-nav { align-items:stretch; gap:18px; }
+.visit-step-nav>a { max-width:48%; min-height:48px; display:flex; align-items:center; font-size:14px; }
+.visit-step-nav>a:first-child { padding-block:10px; }
+.visit-step-nav>a.solid { text-align:start; padding:12px 18px; }
+.visit-ending { padding:48px 0 30px; scroll-margin-top:105px; }
+.visit-ending:focus { outline:none; }
+.visit-ending h2 { font:700 clamp(34px,4vw,58px)/1.45 var(--display,serif); max-width:800px; margin:10px 0 18px; }
+.visit-ending>p:not(.eyeline) { max-width:760px; font-size:18px; line-height:2; }
+.visit-ending .visit-completion { font-size:14px!important; color:#62583e; padding:16px 20px; border-inline-start:3px solid #b38c4c; background:#eee7d7; }
+.visit-related { margin-block:24px; padding-block:18px; border-block:1px solid var(--line,#dacfba); }
+.visit-related a { display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:700; }
+.visit-ending>.visit-stations,.visit-ending>nav>.visit-stations { padding:0; margin-block:24px; }
+.visit-end-actions { margin-top:28px; }
+.visit-end-actions>a { min-height:44px; display:inline-flex; align-items:center; font-size:14px; }
+.visit-context { width:min(88%,1176px); margin:24px auto; position:sticky; top:82px; z-index:15; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px 24px; padding:14px 20px; border:1px solid #cbb68e; border-inline-start:3px solid #9a763c; background:#f8f2e6; box-shadow:0 3px 12px #16382b0b; color:#203b31; }
+.visit-context>div { min-width:0; flex:1 1 280px; }
+.visit-context small { display:block; font-size:14px; color:#70582f; line-height:1.8; }
+.visit-context .visit-return { display:inline-block; font-size:14px; font-weight:700; text-underline-offset:5px; }
+.visit-continue { font-size:14px; font-weight:700; min-height:44px; display:flex; align-items:center; max-width:430px; }
+.visit-audio-status { padding:12px 16px; font-size:14px; border-inline-start:3px solid #a58146; background:#eee6d6; }
+.visit-tour-lead { font-size:16px!important; max-width:760px; }
+.visit-chapters button { min-height:46px; }
+.visit-context :focus-visible,.visit-stations a:focus-visible,.visit-route-actions a:focus-visible,.visit-outline summary:focus-visible,.visit-end-actions a:focus-visible { outline:3px solid #b27d30; outline-offset:3px; }
+.visit-context [hidden],.visit-route-card [hidden],.visit-ending [hidden],.visit-chapters[hidden],.visit-audio-status[hidden] { display:none!important; }
+@media(max-width:800px) {
+ .visit-context { top:72px; }
+ .visit-stations { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .visit-route-card .pathchoice { grid-template-columns:28% minmax(0,1fr); }
+ .visit-route-actions { gap:4px 20px; }
+ .visit-step-nav>a { max-width:100%; flex:1 1 240px; }
+ .visit-ending { padding-top:30px; }
+}
+@media(max-width:560px) {
+ .visit-stations { grid-template-columns:1fr; gap:3px; padding:8px; }
+ .visit-stations a { min-height:46px; padding:9px; }
+ .visit-context { position:static; width:89%; padding:12px 15px; gap:8px; }
+ .visit-context>div { flex-basis:100%; }
+ .visit-continue { width:100%; padding-top:6px; border-top:1px solid #dacfba; }
+ .visit-ending>p:not(.eyeline) { font-size:16px; }
+ .visit-end-actions { align-items:stretch; }
+ .visit-end-actions>a.solid { width:100%; }
+}
+@media print {
+ .visit-context,.visit-route-actions,[data-visit-step-status],.visit-end-actions { display:none!important; }
+ .visit-ending { break-before:page; }
+ .visit-outline { break-inside:avoid; }
+}

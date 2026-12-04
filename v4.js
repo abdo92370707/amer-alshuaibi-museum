@@ -65,6 +65,9 @@
   const audio = q('#biography-audio');
   if (audio && stops.length) {
     const scenes = stops.map((button, index) => q('#stop' + index));
+    const chapterControls = q('.visit-chapters');
+    const chapterStatus = q('[data-visit-audio-status]');
+    if (chapterControls) chapterControls.hidden = false;
     let pendingTime = null;
     let loading = false;
     function show(time) {
@@ -85,7 +88,28 @@
         if (!loading) { loading = true; audio.load(); }
       }
     }
-    stops.forEach(button => button.addEventListener('click', () => seek(Number(button.dataset.time))));
+    function choose(index, updateAddress) {
+      const button = stops[index];
+      if (!button) return;
+      seek(Number(button.dataset.time));
+      if (chapterStatus) {
+        chapterStatus.hidden = false;
+        chapterStatus.textContent = 'المحطة المختارة: ' + button.textContent.trim() + '. يمكنك تشغيل التسجيل من هنا.';
+      }
+      if (updateAddress) {
+        const address = new URL(location.href);
+        address.hash = 'stop' + index;
+        try { history.replaceState(history.state, '', address); } catch { /* Choosing a chapter does not require history access. */ }
+      }
+    }
+    function chapterFromAddress() {
+      const match = /^#stop([0-5])$/.exec(location.hash);
+      if (!match || !stops[Number(match[1])]) return false;
+      choose(Number(match[1]), false);
+      return true;
+    }
+    stops.forEach((button, index) => button.addEventListener('click', () => choose(index, true)));
+    addEventListener('hashchange', chapterFromAddress);
     audio.addEventListener('loadedmetadata', () => {
       loading = false;
       if (pendingTime !== null) seek(pendingTime);
@@ -93,7 +117,7 @@
     audio.addEventListener('error', () => { loading = false; pendingTime = null; });
     audio.addEventListener('timeupdate', () => { if (pendingTime === null) show(audio.currentTime); });
     audio.addEventListener('seeked', () => show(audio.currentTime));
-    show(0);
+    if (!chapterFromAddress()) show(0);
   }
 
   for (const chart of all('.atlas-chart')) {
