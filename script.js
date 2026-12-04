@@ -3,13 +3,13 @@
   document.documentElement.classList.add('js', 'js-enabled');
   const menu = document.getElementById('museum-menu');
   const mixer = document.querySelector('.mixer');
-  const disclosures = [menu, mixer];
+  const disclosures = [menu, mixer].filter(Boolean);
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     for (const panel of disclosures) {
       if (!panel.open) continue;
       panel.open = false;
-      panel.querySelector('summary').focus();
+      panel.querySelector('summary')?.focus();
     }
   });
   document.addEventListener('pointerdown', event => {
@@ -37,6 +37,18 @@
   const toggle = document.getElementById('audio-toggle');
   const state = document.getElementById('audio-state');
   const slider = document.getElementById('audio-volume');
+  const otherMedia = () => [...document.querySelectorAll('audio,video')].filter(media => media !== audio);
+  // A newly selected recording takes precedence, including when this script is
+  // shared by a page that has no background-music controls.
+  document.addEventListener('play', event => {
+    const chosen = event.target;
+    if (!(chosen instanceof HTMLMediaElement) || chosen === audio) return;
+    otherMedia().forEach(media => { if (media !== chosen && !media.paused) media.pause(); });
+  }, true);
+  const pauseRecordings = () => otherMedia().forEach(media => { if (!media.paused) media.pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseRecordings(); });
+  window.addEventListener('pagehide', pauseRecordings);
+  if (!audio || !toggle || !state || !slider) return;
   const volumeKey = 'amer_museum_volume';
   const passageKey = 'amer_museum_hall_passage';
   const fadeTime = 230;
@@ -59,7 +71,7 @@
     return level / 100 * (isNarrating() ? narrationGain : 1);
   }
   function paint(notice) {
-    const playing = active && !audio.paused;
+    const playing = active && !audio.paused && !audio.error;
     toggle.setAttribute('aria-pressed', String(playing));
     toggle.setAttribute('aria-label', playing ? 'إيقاف موسيقى المتحف' : 'تشغيل موسيقى المتحف');
     const playingState = !level ? 'صامتة' : isNarrating() ? 'مخفّضة' : 'تعمل';
@@ -126,7 +138,10 @@
       }
       const resume = context && context.state === 'suspended' ? context.resume() : undefined;
       await Promise.all([audio.play(),resume]);
-      if (id !== request) return;
+      if (id !== request) {
+        if (!active) audio.pause();
+        return;
+      }
       ramp(targetGain(),fadeTime);
       paint();
     } catch {
@@ -140,7 +155,8 @@
   paint();
   toggle.addEventListener('click', () => { if(active) silence(true); else void play(); });
   slider.addEventListener('input', () => {
-    level=Math.min(40,Math.max(0,Number(slider.value)));
+    const value = Number(slider.value);
+    level = Number.isFinite(value) ? Math.min(40, Math.max(0, value)) : 16;
     updateSlider();
     if (active) ramp(targetGain(),0);
     paint();
@@ -162,7 +178,7 @@
     const media = event.target;
     if (!(media instanceof HTMLMediaElement) || media === audio) return;
     if (media === guide) {
-      if (hasOtherMedia() || document.hidden) guide.pause();
+      if (document.hidden) guide.pause();
       else mixNarration();
       return;
     }
@@ -179,7 +195,7 @@
   document.addEventListener('auxclick',recording);
   function pausePageMedia() {
     silence(false);
-    if (guide && !guide.paused) guide.pause();
+    pauseRecordings();
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausePageMedia(); });
   window.addEventListener('pagehide', pausePageMedia);

@@ -4,6 +4,7 @@
   const dialog = hall.querySelector('.photo-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const links = Array.from(hall.querySelectorAll('.photo-open'));
+  if (!links.length) return;
   const close = dialog.querySelector('[data-close]');
   const img = dialog.querySelector('.lightbox-media img');
   const title = dialog.querySelector('#photo-title');
@@ -15,6 +16,7 @@
   const digits = new Intl.NumberFormat('ar-OM-u-nu-arab');
   let selected = 0;
   let opener;
+  let overflow;
 
   function show(index) {
     selected = (index + links.length) % links.length;
@@ -39,6 +41,8 @@
       opener = link;
       show(i);
       dialog.showModal();
+      overflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
       close.focus();
     });
   });
@@ -46,7 +50,13 @@
   dialog.querySelector('[data-previous]').addEventListener('click', () => show(selected - 1));
   dialog.querySelector('[data-next]').addEventListener('click', () => show(selected + 1));
   dialog.addEventListener('close', () => {
-    if (opener) opener.focus({preventScroll:true});
+    document.documentElement.style.overflow = overflow || '';
+    if (opener?.isConnected) opener.focus({preventScroll:true});
+  });
+  img.addEventListener('error', () => {
+    const preview = links[selected].querySelector('img');
+    const fallback = preview.currentSrc || preview.src;
+    if (img.src !== fallback) img.src = fallback;
   });
   dialog.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
@@ -55,8 +65,12 @@
     } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       show(selected + (event.key === 'ArrowLeft' ? 1 : -1));
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      show(event.key === 'Home' ? 0 : links.length - 1);
     } else if (event.key === 'Tab') {
-      const focusable = Array.from(dialog.querySelectorAll('button,a[href]'));
+      const focusable = Array.from(dialog.querySelectorAll('button:not([disabled]),a[href]')).filter(element => !element.hidden && element.getClientRects().length);
+      if (!focusable.length) return;
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === focusable[0]) {
         event.preventDefault();

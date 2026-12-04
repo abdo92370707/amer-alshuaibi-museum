@@ -1,9 +1,10 @@
 'use strict';
 
 function searchWords(value) {
-  return value.normalize('NFKC')
+  return value.normalize('NFKD')
     .replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g, '')
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x660))
     .replace(/[^\u0621-\u063a\u0641-\u064a\d\u0660-\u0669a-z ]/gi, ' ')
     .trim().toLowerCase().split(/\s+/).filter(Boolean);
 }
@@ -43,9 +44,9 @@ function enablePoetry(hall) {
     choices.forEach(item => { item.row.hidden = !visible.includes(item); });
     clear.hidden = !field.value;
     empty.hidden = Boolean(visible.length);
-    status.textContent = !terms.length ? '' : (
-      visible.length === 2 ? 'عُثر على مقتطفين.' : visible.length ? 'عُثر على مقتطف واحد.' : empty.textContent
-    );
+    status.textContent = !terms.length ? '' : (visible.length
+      ? 'المقتطفات المطابقة: ' + visible.length.toLocaleString('ar-OM') + '.'
+      : empty.textContent);
     if (!visible.includes(selected)) {
       const next = visible.find(item => item.link.hash === location.hash) || visible[0];
       display(next);
@@ -70,7 +71,7 @@ function enablePoetry(hall) {
     display(deepLink || visible[0]);
   }
   choices.forEach(item => item.link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     activate(item, true);
   }));
@@ -105,8 +106,8 @@ function enableGenealogy(hall) {
       const selection = window.getSelection();
       const range = document.createRange();
       range.selectNodeContents(text);
-      selection.removeAllRanges();
-      selection.addRange(range);
+      selection?.removeAllRanges();
+      selection?.addRange(range);
       let copied = false;
       try { copied = document.execCommand('copy'); } catch { /* Selection remains available. */ }
       status.textContent = copied ? 'نُسخ نص النسب كاملًا.' : 'حُدّد نص النسب. اختر «نسخ» من قائمة الجهاز أو استخدم اختصار النسخ.';
@@ -119,20 +120,21 @@ function enableGenealogy(hall) {
     const all = controls.querySelector('.col-expand');
     const live = branch.querySelector('.col-branch-status');
     const step = 3;
-    let shown = step;
+    let shown = Math.min(step, rows.length);
     function render(announce) {
       rows.forEach((row, index) => { row.hidden = index >= shown; });
       const complete = shown >= rows.length;
       const moveFocus = complete && document.activeElement === more;
       more.hidden = complete;
       all.textContent = complete ? 'اختصار السلسلة' : 'عرض السلسلة كاملة';
+      all.setAttribute('aria-expanded', String(complete));
       if (moveFocus) all.focus();
       if (announce) {
         live.textContent = 'الأسماء الظاهرة ' + shown.toLocaleString('ar-OM') + ' من ' + rows.length.toLocaleString('ar-OM') + '.';
       }
     }
     more.addEventListener('click', () => { shown = Math.min(rows.length, shown + step); render(true); });
-    all.addEventListener('click', () => { shown = shown === rows.length ? step : rows.length; render(true); });
+    all.addEventListener('click', () => { shown = shown === rows.length ? Math.min(step, rows.length) : rows.length; render(true); });
     controls.hidden = false;
     render(false);
   });

@@ -5,14 +5,23 @@
   const count = document.querySelector('[data-catalogue-count]');
   const empty = document.querySelector('[data-catalogue-empty]');
   const params = ['q', 'type', 'topic', 'year'];
-  const fold = text => text.normalize('NFKC').replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06edـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').toLowerCase().trim();
+  const fold = text => text.normalize('NFKD').replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06edـ]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x660)).toLowerCase().trim();
   const search = new Map(records.map(r => [r, fold(r.textContent)]));
 
   function showTarget() {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const element = document.getElementById(id);
-    if (element && element.matches('details.ar-record, details.ar-leaf') && !element.hidden) element.open = true;
+    if (!element || !element.matches('details.ar-record, details.ar-leaf')) return;
+    const record = element.closest('.ar-record');
+    if (record?.hidden && form) {
+      for (const key of params) form.elements[key].value = '';
+      filter(true);
+    }
+    if (record) record.open = true;
+    element.open = true;
   }
 
   function filter(writeURL) {
@@ -20,7 +29,7 @@
     let visible = 0;
     for (const record of records) {
       const match = (!form.elements.type.value || record.dataset.kind === form.elements.type.value)
-        && (!form.elements.topic.value || record.dataset.topic.split(' ').includes(form.elements.topic.value))
+        && (!form.elements.topic.value || (record.dataset.topic || '').split(' ').includes(form.elements.topic.value))
         && (!form.elements.year.value || record.dataset.year === form.elements.year.value)
         && query.every(word => search.get(record).includes(word));
       record.hidden = !match;
@@ -35,8 +44,9 @@
         if (value) url.searchParams.set(key, value);
         else url.searchParams.delete(key);
       }
-      const anchor = document.getElementById(url.hash.slice(1));
-      if (anchor && anchor.hidden) url.hash = '';
+      let anchor;
+      try { anchor = document.getElementById(decodeURIComponent(url.hash.slice(1))); } catch { /* Ignore an invalid fragment. */ }
+      if (anchor && (anchor.hidden || anchor.closest('.ar-record')?.hidden)) url.hash = '';
       history.replaceState(history.state, '', url);
     }
   }
