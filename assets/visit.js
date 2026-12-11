@@ -1,5 +1,5 @@
 'use strict';
-(() => {
+window.MuseumPages.register('assets/visit.js', page => {
   const routes = {"life":{"label":"من حلفا إلى بيمبا","short":"السيرة","stations":[{"id":"life-1","title":"قرية حلفا"},{"id":"life-2","title":"تلميذ يرد اسمه في ترجمة أستاذه"},{"id":"life-3","title":"قاضٍ في جزيرة بيمبا"},{"id":"life-4","title":"تاريخ على هامش مخطوط"},{"id":"life-5","title":"الديوان بعد رحيل صاحبه"}]},"law":{"label":"كيف أجاب القاضي؟","short":"القضاء","stations":[{"id":"law-1","title":"سؤال من قاضٍ إلى قاضٍ"},{"id":"law-2","title":"مَن ينفق على أسرة الغائب؟"},{"id":"law-3","title":"متى يرجع صاحب الحق على المدين الأول؟"},{"id":"law-4","title":"كيف وصلت إلينا هذه المراسلات؟"}]},"poem":{"label":"المطوّع شاعرًا","short":"الشعر","stations":[{"id":"poem-1","title":"يُرسل سلامه مع الريح"},{"id":"poem-2","title":"حين يحفظ الشعر ذاكرة المرض"},{"id":"poem-3","title":"من الصفحة إلى الأداء"}]}};
   const key = 'museum.visit.v1';
   const legacyKey = 'museum.path.v5';
@@ -126,7 +126,7 @@
         window.scrollTo({top: 0, behavior: 'instant'});
       }
     }
-    document.addEventListener('click', event => {
+    page.listen(document, 'click', event => {
       const link = event.target.closest('[data-visit-restart]');
       if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
       const name = link.dataset.visitRestart;
@@ -138,9 +138,9 @@
       if (fragment() === first) render(true);
       else location.hash = first;
     });
-    addEventListener('hashchange', () => render(true));
-    addEventListener('pageshow', () => render(false));
-    addEventListener('storage', event => {
+    page.listen(window, 'hashchange', () => render(true));
+    page.listen(window, 'pageshow', () => render(false));
+    page.listen(window, 'storage', event => {
       if (event.key !== key) return;
       state = readState();
       summaries(fragment());
@@ -177,7 +177,7 @@
   main.prepend(bar);
 
   const base = new URL('.', location.href);
-  const pages = new Set(['index.html','biography.html','atlas.html','jurisprudence.html','poetry.html','genealogy.html','gallery.html','archive.html','credits.html','tour.html','pemba.html','research.html','questions.html','search.html','en.html']);
+  const pages = new Set(['index.html','biography.html','atlas.html','jurisprudence.html','poetry.html','genealogy.html','gallery.html','archive.html','credits.html','tour.html','pemba.html','questions.html','search.html','en.html']);
   main.querySelectorAll('a[href]').forEach(link => {
     if (bar.contains(link)) return;
     const raw = link.getAttribute('href');
@@ -189,4 +189,4 @@
     if (!destination.searchParams.has('from')) destination.searchParams.set('from', station.id);
     link.href = destination.href;
   });
-})();
+});

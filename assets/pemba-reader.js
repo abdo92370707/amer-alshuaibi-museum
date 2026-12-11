@@ -1,5 +1,5 @@
 /* Progressive reading layers for the existing map viewer in museum.js. */
-(() => {
+window.MuseumPages.register('assets/pemba-reader.js', page => {
   'use strict';
   const desk = document.getElementById('reading-desk');
   const lens = document.getElementById('lens');
@@ -96,8 +96,8 @@
     sync(true, true);
   }));
 
-  window.addEventListener('hashchange', () => sync(true));
-  window.addEventListener('pageshow', () => sync(Boolean(hashId())));
+  page.listen(window, 'hashchange', () => sync(true));
+  page.listen(window, 'pageshow', () => sync(Boolean(hashId())));
   const fit = document.getElementById('fit');
   if (fit) fit.addEventListener('click', () => sync());
   lens.addEventListener('keydown', event => {
@@ -154,4 +154,4 @@
   if (help) help.hidden = false;
   activate(activePanel);
   sync(true);
-})();
+});

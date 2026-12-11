@@ -1,5 +1,5 @@
 'use strict';
-(() => {
+window.MuseumPages.register('assets/search.js', page => {
   const form = document.getElementById('museum-search-form');
   const input = document.getElementById('museum-search-query');
   const scope = document.getElementById('museum-search-scope');
@@ -142,12 +142,12 @@
   });
   input.addEventListener('input', () => {
     clearTimeout(timer);
-    timer = setTimeout(() => { visible = 12; render(); }, 140);
+    timer = page.timeout(() => { visible = 12; render(); }, 140);
   });
   scope.addEventListener('change', () => { clearTimeout(timer); visible = 12; render(); });
   form.addEventListener('reset', () => {
     clearTimeout(timer);
-    requestAnimationFrame(() => { visible = 12; render(); input.focus(); });
+    page.frame(() => { visible = 12; render(); input.focus(); });
   });
   more.addEventListener('click', () => {
     const firstNew = visible;
@@ -155,8 +155,8 @@
     render(false);
     list.children[firstNew]?.querySelector('a')?.focus({ preventScroll: true });
   });
-  addEventListener('popstate', restore);
+  page.listen(window, 'popstate', restore);
   form.hidden = false;
   fallback.hidden = true;
   restore();
-})();
+});

@@ -23,8 +23,8 @@ SKIP_CLASSES = {
     "breadcrumbs", "room-turn", "col-bio-tools", "guide-actions", "col-record-actions", "col-tree-actions",
     "col-copy-status", "col-branch-status", "ar-filter", "ar-count", "ar-empty", "sr-only", "skip-link", "diwan-tools",
 }
-EXCLUDED_FILES = {"404.html", "search.html"}
-PAGE_ORDER = ["biography.html", "atlas.html", "jurisprudence.html", "poetry.html", "diwan.html", "genealogy.html", "gallery.html", "archive.html", "paths.html", "pemba.html", "tour.html", "questions.html", "research.html", "credits.html", "en.html", "index.html"]
+EXCLUDED_FILES = {"404.html", "search.html", "research.html"}
+PAGE_ORDER = ["biography.html", "atlas.html", "jurisprudence.html", "poetry.html", "diwan.html", "genealogy.html", "gallery.html", "archive.html", "paths.html", "pemba.html", "tour.html", "questions.html", "credits.html", "en.html", "index.html"]
 
 
 @dataclass

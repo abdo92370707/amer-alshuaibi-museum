@@ -1,4 +1,5 @@
 'use strict';
+window.MuseumPages.register('collections.js', page => {
 
 function searchWords(value) {
   return value.normalize('NFKD')
@@ -85,8 +86,8 @@ function enablePoetry(hall) {
     event.preventDefault();
     if (visible.length) activate(visible.includes(selected) ? selected : visible[0], true);
   });
-  window.addEventListener('popstate', fromAddress);
-  window.addEventListener('hashchange', fromAddress);
+  page.listen(window, 'popstate', fromAddress);
+  page.listen(window, 'hashchange', fromAddress);
   form.hidden = false;
   fromAddress();
 }
@@ -144,3 +145,4 @@ const poetryHall = document.querySelector('.col-poetry');
 if (poetryHall) enablePoetry(poetryHall);
 const genealogyHall = document.querySelector('.col-genealogy');
 if (genealogyHall) enableGenealogy(genealogyHall);
+});

@@ -141,6 +141,14 @@ details[open] .chevron { transform: translateY(2px) rotate(135deg); }
 .footer-main p { font-size: 11px; color: #c8cbb6; margin: 7px 0; }
 .footer-main nav { display: flex; flex-wrap: wrap; align-items: center; }
 .footer-main nav a { font-size: 12px; margin-inline-start: 14px; padding-block: 10px; color: #e4cf9f; }
+/* Small, self-contained links: no icon fonts or external requests. */
+.footer-social { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; margin-block-start: 22px; padding-block-start: 20px; border-top: 1px solid #ffffff26; }
+.footer-social a { display: grid; place-items: center; inline-size: 48px; block-size: 48px; color: #fff; border-radius: 50%; text-decoration: none; }
+.footer-social a:hover { background: #ffffff12; color: #fff; }
+.footer-social a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.footer-social svg { display: block; inline-size: 24px; block-size: 24px; fill: currentColor; }
+.footer-wikipedia { display: block; font: 400 32px/1 Georgia, "Times New Roman", serif; }
+
 @media (max-width: 900px) {
   .mast-inner { min-height: 72px; width: 94%; }
   .primary > * + * { margin-inline-start: 18px; }

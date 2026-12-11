@@ -1,4 +1,4 @@
-(() => {
+window.MuseumPages.register('atlas.js', page => {
   const room = document.querySelector('.atlas-room');
   if (!room) return;
   const dialog = room.querySelector('.atlas-dialog');
@@ -8,7 +8,7 @@
     if (entry && entry.matches('.atlas-directory details')) entry.open = true;
   };
   openFromHash();
-  window.addEventListener('hashchange', openFromHash);
+  page.listen(window, 'hashchange', openFromHash);
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const close = dialog.querySelector('.atlas-close');
   let trigger;
@@ -53,4 +53,4 @@
     const b = dialog.getBoundingClientRect();
     if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close();
   });
-})();
+});

@@ -1,5 +1,5 @@
 'use strict';
-(() => {
+window.MuseumPages.register('assets/diwan-index.js', page => {
   const input = document.getElementById('diwan-find');
   if (!input) return;
   const items = Array.from(document.querySelectorAll('.diwan-links li'));
@@ -23,4 +23,4 @@
   input.addEventListener('input', filter);
   clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
   filter();
-})();
+});

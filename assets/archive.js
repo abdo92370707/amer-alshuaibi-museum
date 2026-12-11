@@ -1,4 +1,4 @@
-(() => {
+window.MuseumPages.register('assets/archive.js', page => {
   'use strict';
   const records = Array.from(document.querySelectorAll('.ar-record'));
   const form = document.querySelector('[data-catalogue-filter]');
@@ -70,9 +70,9 @@
     form.addEventListener('input', () => filter(true));
     form.addEventListener('change', () => filter(true));
     form.addEventListener('submit', ev => { ev.preventDefault(); filter(true); });
-    form.addEventListener('reset', () => requestAnimationFrame(() => filter(true)));
+    form.addEventListener('reset', () => page.frame(() => filter(true)));
   }
-  window.addEventListener('hashchange', showTarget);
-  window.addEventListener('popstate', restore);
+  page.listen(window, 'hashchange', showTarget);
+  page.listen(window, 'popstate', restore);
   restore();
-})();
+});

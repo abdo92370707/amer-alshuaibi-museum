@@ -1,6 +1,6 @@
 'use strict';
 
-(() => {
+window.MuseumPages.register('assets/biography-explorer.js', page => {
   const explorer = document.querySelector('.bio-explorer');
   if (!explorer) return;
 
@@ -97,13 +97,13 @@
 
   previous.addEventListener('click', () => select(current - 1, { historyMode: 'push', focus: 'panel' }));
   next.addEventListener('click', () => select(current + 1, { historyMode: 'push', focus: 'panel' }));
-  window.addEventListener('hashchange', fromAddress);
-  window.addEventListener('popstate', fromAddress);
-  mobile.addEventListener('change', setOrientation);
+  page.listen(window, 'hashchange', fromAddress);
+  page.listen(window, 'popstate', fromAddress);
+  page.listen(mobile, 'change', setOrientation);
 
   explorer.classList.add('is-enhanced');
   controls.hidden = false;
   explorer.querySelector('.bio-keyboard-note').hidden = false;
   select(Math.max(0, tabs.findIndex(tab => tab.hash === location.hash)));
   setOrientation();
-})();
+});

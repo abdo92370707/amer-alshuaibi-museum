@@ -1,5 +1,5 @@
 'use strict';
-(() => {
+window.MuseumPages.register('v4.js', page => {
   const all = selector => [...document.querySelectorAll(selector)];
   const q = selector => document.querySelector(selector);
   const norm = value => value.toLowerCase().normalize('NFKD')
@@ -38,7 +38,7 @@
       });
     }
     q('#print')?.addEventListener('click', () => window.print());
-    addEventListener('hashchange', () => {
+    page.listen(window, 'hashchange', () => {
       let id;
       try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
       const target = articles.find(article => article.id === id);
@@ -55,7 +55,7 @@
           await navigator.clipboard.writeText(url.href);
           button.textContent = 'نُسخ الرابط';
           clearTimeout(timer);
-          timer = setTimeout(() => { button.textContent = original; }, 2500);
+          timer = page.timeout(() => { button.textContent = original; }, 2500);
         } catch { window.prompt('انسخ الرابط', url.href); }
       });
     }
@@ -109,7 +109,7 @@
       return true;
     }
     stops.forEach((button, index) => button.addEventListener('click', () => choose(index, true)));
-    addEventListener('hashchange', chapterFromAddress);
+    page.listen(window, 'hashchange', chapterFromAddress);
     audio.addEventListener('loadedmetadata', () => {
       loading = false;
       if (pendingTime !== null) seek(pendingTime);
@@ -164,4 +164,4 @@
     });
     list.before(select, output);
   }
-})();
+});

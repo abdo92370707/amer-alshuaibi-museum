@@ -1,4 +1,4 @@
-(() => {
+window.MuseumPages.register('assets/gallery.js', page => {
   const hall = document.querySelector('.photo-hall');
   if (!hall) return;
   const dialog = hall.querySelector('.photo-dialog');
@@ -86,4 +86,4 @@
     const bounds = dialog.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
-})();
+});

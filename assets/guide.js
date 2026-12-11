@@ -1,5 +1,5 @@
 'use strict';
-(() => {
+window.MuseumPages.register('assets/guide.js', page => {
   const player = document.getElementById('biography-audio');
   const stop = document.querySelector('[data-guide-stop]');
   const retry = document.querySelector('[data-guide-retry]');
@@ -31,4 +31,4 @@
   });
   player.addEventListener('ended', () => { status.textContent = 'اكتملت قراءة السيرة.'; });
   player.addEventListener('error', displayError);
-})();
+});

@@ -1,5 +1,5 @@
 'use strict';
-(() => {
+window.MuseumPages.register('museum.js', page => {
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
   const num = value => value.toLocaleString('ar-EG');
@@ -59,8 +59,8 @@
       }
     }
     route(false);
-    addEventListener('hashchange', () => route(true));
-    addEventListener('pageshow', () => route(false));
+    page.listen(window, 'hashchange', () => route(true));
+    page.listen(window, 'pageshow', () => route(false));
   }
 
   const sheet = $('#sheet');
@@ -96,6 +96,13 @@
   }
   function draw(value, x = .5, y = .5) {
     zoom = Math.min(24, Math.max(1, Number.isFinite(value) ? value : 1));
+    // The full scan is needed only when the visitor starts inspecting its details.
+    if (zoom > 1 && sheet.dataset.fullSrc) {
+      const preview = sheet.src;
+      sheet.addEventListener('error', () => { sheet.src = preview; }, {once: true});
+      sheet.src = sheet.dataset.fullSrc;
+      delete sheet.dataset.fullSrc;
+    }
     viewport = {width: lens.clientWidth, height: lens.clientHeight};
     const height = Math.min(viewport.height, viewport.width * 4473 / 2496) * zoom;
     sheet.style.height = height + 'px';
@@ -171,13 +178,13 @@
   lens.addEventListener('pointerup', endDrag);
   lens.addEventListener('pointercancel', endDrag);
   lens.addEventListener('lostpointercapture', endDrag);
-  addEventListener('hashchange', locate);
+  page.listen(window, 'hashchange', locate);
   function resize() {
     if (viewport.width === lens.clientWidth && viewport.height === lens.clientHeight) return;
     const position = center(viewport);
     draw(zoom, ...position);
   }
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(lens);
-  else addEventListener('resize', resize);
+  if ('ResizeObserver' in window) page.observe(new ResizeObserver(resize), lens);
+  else page.listen(window, 'resize', resize);
   locate();
-})();
+});

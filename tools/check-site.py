@@ -22,7 +22,8 @@ import xml.etree.ElementTree as ET
 
 BASE_URL = "https://abdo92370707.github.io/amer-alshuaibi-museum/"
 BASE = urlsplit(BASE_URL)
-NOINDEX = {"404.html", "search.html"}
+REDIRECTS = {"research.html": "archive.html"}
+NOINDEX = {"404.html", "search.html", *REDIRECTS}
 # museum.js interprets these hashes as views of the same historical map.
 STATE_FRAGMENTS = {"pemba.html": {"wete", "grid", "mark"}}
 
@@ -183,13 +184,14 @@ def main():
                 stats["json_ld_blocks"] += 1
             except ValueError as exception:
                 fail(name, f"invalid JSON-LD block {index}: {exception}")
-        if name != "404.html" and page.canonical != [canonical_for(name)]:
-            fail(name, f"expected canonical {canonical_for(name)}, got {page.canonical}")
+        expected_canonical = canonical_for(REDIRECTS.get(name, name))
+        if name != "404.html" and page.canonical != [expected_canonical]:
+            fail(name, f"expected canonical {expected_canonical}, got {page.canonical}")
         if name == "404.html" and page.canonical:
             fail(name, "404 must not canonicalize to an existing content page")
         has_noindex = "noindex" in re.split(r"[\s,]+", page.meta("robots").lower())
         if has_noindex != (name in NOINDEX):
-            fail(name, "noindex is required only for search.html and 404.html")
+            fail(name, "noindex is required for search, error and retired redirect pages")
         if not page.meta("description"):
             fail(name, "missing page description")
         html = next((element for element in page.elements if element.tag == "html"), None)
@@ -200,7 +202,7 @@ def main():
                 stats["images"] += 1
                 if "alt" not in element.attrs:
                     fail(name, f"image at line {element.line} lacks alt")
-            for attribute in ("href", "src", "poster"):
+            for attribute in ("href", "src", "poster", "data-full-src"):
                 check_reference(element.attrs.get(attribute), name)
             for candidate in (element.attrs.get("srcset") or "").split(","):
                 if candidate.strip():
