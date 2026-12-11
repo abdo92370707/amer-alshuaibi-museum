@@ -141,13 +141,18 @@ details[open] .chevron { transform: translateY(2px) rotate(135deg); }
 .footer-main p { font-size: 11px; color: #c8cbb6; margin: 7px 0; }
 .footer-main nav { display: flex; flex-wrap: wrap; align-items: center; }
 .footer-main nav a { font-size: 12px; margin-inline-start: 14px; padding-block: 10px; color: #e4cf9f; }
-/* Small, self-contained links: no icon fonts or external requests. */
-.footer-social { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; margin-block-start: 22px; padding-block-start: 20px; border-top: 1px solid #ffffff26; }
-.footer-social a { display: grid; place-items: center; inline-size: 48px; block-size: 48px; color: #fff; border-radius: 50%; text-decoration: none; }
-.footer-social a:hover { background: #ffffff12; color: #fff; }
-.footer-social a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.footer-social svg { display: block; inline-size: 24px; block-size: 24px; fill: currentColor; }
-.footer-wikipedia { display: block; font: 400 32px/1 Georgia, "Times New Roman", serif; }
+/* The entrance arch and warm metal palette carry through to the museum links. */
+.footer-social { display: flex; justify-content: center; align-items: start; flex-wrap: wrap; gap: clamp(4px, 1.2vw, 16px); margin-block-start: 24px; padding-block-start: 24px; border-top: 1px solid #be985d40; }
+.footer-social a { display: flex; flex-direction: column; align-items: center; gap: 8px; inline-size: 64px; min-block-size: 82px; padding: 2px 0 4px; color: #d6bf91; border-radius: 4px; text-decoration: none; }
+.footer-social-mark { display: grid; place-items: center; inline-size: 48px; block-size: 54px; border: 1px solid #be985d85; border-radius: 24px 24px 4px 4px; background: #be985d08; transition: background .18s, color .18s, border-color .18s, transform .18s; }
+.footer-social-label { font-size: 13px; line-height: 1.5; white-space: nowrap; }
+.footer-social a:hover { color: #f3dfb9; }
+.footer-social a:hover .footer-social-mark, .footer-social a:focus-visible .footer-social-mark { color: #122d27; background: #d6bf91; border-color: #d6bf91; transform: translateY(-2px); }
+.footer-social a:focus-visible { outline: 2px solid #d6bf91; outline-offset: 4px; }
+.footer-social svg { display: block; inline-size: 22px; block-size: 22px; fill: currentColor; }
+.footer-social svg.footer-youtube { inline-size: 25px; block-size: 25px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.footer-wikipedia { display: block; font: 400 29px/1 Georgia, "Times New Roman", serif; }
+@media (prefers-reduced-motion: reduce) { .footer-social-mark { transition: none; } .footer-social a:hover .footer-social-mark, .footer-social a:focus-visible .footer-social-mark { transform: none; } }
 
 @media (max-width: 900px) {
   .mast-inner { min-height: 72px; width: 94%; }
