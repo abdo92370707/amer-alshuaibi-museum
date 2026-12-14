@@ -170,3 +170,12 @@ dialog.obj-dialog.photo-dialog{
   .photo-hall #scene-wete img{aspect-ratio:4/5}
   .obj-book .obj-plate{padding:1.2rem 0 0}
 }
+
+/* The online label describes details reaching all four edges of each frame. */
+.photo-hall .photo-set figure[id^=scene-] a.photo-open,
+.photo-hall .photo-set figure[id^=scene-] a.photo-open picture{height:auto;align-self:center}
+.photo-hall .photo-set figure[id^=scene-] a.photo-open picture img{height:auto;aspect-ratio:auto;object-fit:contain}
+.photo-hall #scene-falaj .magnify,.photo-hall #scene-harbor .magnify{inset-inline-end:auto;inset-inline-start:14px;top:14px;bottom:auto}
+.photo-hall #scene-harbor .obj-summon{display:none}
+.photo-hall #scene-falaj .obj-summon{display:none}
+@media(max-width:660px){.photo-hall #scene-harbor .magnify{top:6px;inset-inline-start:6px}}

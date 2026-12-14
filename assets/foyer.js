@@ -114,7 +114,7 @@ window.MuseumPages.register('assets/foyer.js',page=>{
   motion();
   const buttons=hero.querySelector('.scene-buttons');
   buttons.hidden=false;
-  const photos=[['settlement','بيوت عند سفح الجبل',1280],['falaj','الفلج بين النخيل',1280],['canyon','الممرّ المائي',1024]];
+  const photos=[['settlement','جبال وادي بني خالد',1280],['falaj','نخيل الوادي',1280],['canyon','الماء بين الصخور',1024]];
   const credit=hero.querySelector('#scene-source');
   const scene=hero.querySelector('.vista-scene');
   let index=0, version=0;

@@ -10,9 +10,9 @@ window.MuseumPages.register('museum.js', page => {
   const landscape = $('#land');
   if (landscape) {
     const scenes = [
-      ['settlement', 'بيوت عند سفح الجبل', 1280],
-      ['falaj', 'الفلج بين النخيل', 1280],
-      ['canyon', 'الممرّ المائي', 1024]
+      ['settlement', 'جبال وادي بني خالد', 1280],
+      ['falaj', 'نخيل الوادي', 1280],
+      ['canyon', 'الماء بين الصخور', 1024]
     ];
     let current = 0;
     for (const [id, direction] of [['back5', -1], ['next5', 1]]) {
