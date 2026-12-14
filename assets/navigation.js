@@ -73,7 +73,7 @@
   const audio = document.getElementById('museum-audio');
   const dock = header.querySelector('.sound-dock');
   if (!audio || !dock) return;
-  const scriptNames = new Set(['script.js', 'v4.js', 'museum.js', 'atlas.js', 'collections.js', 'assets/archive.js', 'assets/biography-explorer.js', 'assets/diwan-index.js', 'assets/gallery.js', 'assets/guide.js', 'assets/pemba-reader.js', 'assets/search-index.js', 'assets/search.js', 'assets/visit.js']);
+  const scriptNames = new Set(['script.js', 'v4.js', 'museum.js', 'atlas.js', 'collections.js', 'assets/archive.js', 'assets/biography-explorer.js', 'assets/diwan-index.js', 'assets/objects.js', 'assets/geo.js', 'assets/foyer.js', 'assets/living.js', 'assets/guide.js', 'assets/pemba-reader.js', 'assets/search-index.js', 'assets/search.js', 'assets/visit.js']);
   const toPage = address => {
     if (new URL(address).origin !== root.origin) return false;
     const name = nameOf(address) || (new URL(address).pathname === root.pathname ? 'index.html' : '');
@@ -100,6 +100,7 @@
       if (!link) {
         link = document.createElement('link');
         syncAttributes(link, source);
+        if (source.getAttribute('href') === 'entry.css') { link.media = 'all'; link.removeAttribute('onload'); }
         link.href = href;
         pending.push(new Promise((resolve, reject) => {
           const finish = error => {
@@ -175,7 +176,7 @@
       if (Array.isArray(saved)) { window.scrollTo({left: saved[0], top: saved[1], behavior: 'instant'}); return; }
       let id;
       try { id = decodeURIComponent(address.hash.slice(1)); } catch { id = ''; }
-      const target = id && document.getElementById(id);
+      const target = id && (document.querySelector('#lens') && ['wete','grid','mark'].includes(id) ? document.getElementById('lens') : document.getElementById(id));
       if (target && !target.hidden) target.scrollIntoView({block: 'start', behavior: 'instant'});
       else window.scrollTo({top: 0, left: 0, behavior: 'instant'});
     });

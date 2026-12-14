@@ -77,7 +77,7 @@ window.MuseumPages.register('museum.js', page => {
   if (!layout || !title || !body || !scale || !zoomIn || !zoomOut || !fit || !expand) return;
   const base = [title.textContent, body.textContent];
   const spots = {
-    wete: [.522, .481, 9, 'ويتة على الساحل الغربي', 'ابحث عن كلمة WETE قرب الخط الأزرق. يربط هذا الاسم ما نقرأه في سيرة الشيخ ببلدة على الساحل. لا تكفي الورقة لتعيين كشكاش بدقة.'],
+    wete: [.522, .481, 9, 'ويتة على الساحل الغربي', 'ابحث عن كلمة WETI قرب الخط الأزرق. يربط هذا الاسم ما نقرأه في سيرة الشيخ ببلدة على الساحل. لا تكفي الورقة لتعيين كشكاش بدقة.'],
     grid: [.56, .57, 3.6, 'كيف تُقرأ الخطوط؟', 'تُقسّم الخطوط الزرقاء المساحة إلى أوراق مسح مرقّمة. لاحظ اختلافها عن الخط الداكن المتعرّج الذي يرسم الساحل.'],
     mark: [.805, .874, 10, 'علامتان لفهرسة الورقة', 'تظهر أسفل الورقة علامة WOMAT 97. ولطلب هذه الخريطة استخدم رقم الحفظ الوارد في فهرس المكتبة البريطانية، WOOS/10/1.']
   };
@@ -100,7 +100,14 @@ window.MuseumPages.register('museum.js', page => {
     if (zoom > 1 && sheet.dataset.fullSrc) {
       const preview = sheet.src;
       sheet.addEventListener('error', () => { sheet.src = preview; }, {once: true});
-      sheet.src = sheet.dataset.fullSrc;
+      const detail = new Image();
+      detail.src = sheet.dataset.fullSrc;
+      const ready = () => {
+        if (!page.signal.aborted && zoom > 1) { sheet.src = detail.src; }
+        else if (!page.signal.aborted) sheet.dataset.fullSrc = detail.src;
+      };
+      if (detail.decode) detail.decode().then(ready, () => { sheet.dataset.fullSrc = detail.src; });
+      else detail.onload = ready;
       delete sheet.dataset.fullSrc;
     }
     viewport = {width: lens.clientWidth, height: lens.clientHeight};

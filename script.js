@@ -61,7 +61,7 @@
   };
   try {
     const stored = localStorage.getItem(volumeKey);
-    if (stored !== null && /^\d{1,2}$/.test(stored)) level = Math.min(40, Number(stored));
+    if (stored !== null && /^\d{1,3}$/.test(stored)) level = Math.min(100, Number(stored));
     // Remove the obsolete reload-and-resume marker; a fresh visit always starts silent.
     sessionStorage.removeItem('amer_museum_hall_passage');
   } catch { /* Preferences are optional. */ }
@@ -151,7 +151,7 @@
     const summary = document.querySelector('.mixer summary');
     summary.setAttribute('aria-label', text.volume);
     summary.title = text.volume;
-    const label = document.querySelector('.mix-panel');
+    const label = document.querySelector('.mix-panel, .song-level');
     const labelText = [...label.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
     if (labelText) labelText.textContent = text.volume;
     document.querySelector('.mixer').open = false;
@@ -161,7 +161,7 @@
   toggle.addEventListener('click', () => { if (active) silence(true); else void play(); });
   slider.addEventListener('input', () => {
     const value = Number(slider.value);
-    level = Number.isFinite(value) ? Math.min(40, Math.max(0, value)) : 16;
+    level = Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 16;
     updateSlider();
     if (active) ramp(targetGain(), 0);
     paint();

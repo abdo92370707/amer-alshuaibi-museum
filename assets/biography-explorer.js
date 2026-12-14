@@ -13,17 +13,7 @@ window.MuseumPages.register('assets/biography-explorer.js', page => {
   const position = explorer.querySelector('.bio-reader-position');
   if (!tabs.length || panels.some(panel => !panel) || !controls || !previous || !next || !position) return;
 
-  const mobile = window.matchMedia('(max-width: 760px)');
   let current = 0;
-
-  function keepTabVisible(tab) {
-    if (!mobile.matches) return;
-    const rail = list.getBoundingClientRect();
-    const item = tab.getBoundingClientRect();
-    // Move only the horizontal rail; the visitor keeps their place in the page.
-    if (item.left < rail.left + 8) list.scrollLeft += item.left - rail.left - 8;
-    else if (item.right > rail.right - 8) list.scrollLeft += item.right - rail.right + 8;
-  }
 
   function select(index, { historyMode = null, focus = null } = {}) {
     if (index < 0 || index >= tabs.length) return;
@@ -46,7 +36,7 @@ window.MuseumPages.register('assets/biography-explorer.js', page => {
         // A restricted preview may deny URL updates; the reading panel still works.
       }
     }
-    keepTabVisible(tabs[index]);
+    list.style.setProperty('--bio-progress', index / Math.max(tabs.length - 1, 1));
     if (focus === 'tab') tabs[index].focus({ preventScroll: true });
     if (focus === 'panel') {
       panels[index].focus({ preventScroll: true });
@@ -62,10 +52,7 @@ window.MuseumPages.register('assets/biography-explorer.js', page => {
 
   list.setAttribute('role', 'tablist');
   list.setAttribute('aria-label', 'محطات حياة الشيخ وأثره');
-  function setOrientation() {
-    list.setAttribute('aria-orientation', mobile.matches ? 'horizontal' : 'vertical');
-    keepTabVisible(tabs[current]);
-  }
+  list.setAttribute('aria-orientation', 'horizontal');
 
   tabs.forEach((tab, index) => {
     tab.parentElement.setAttribute('role', 'presentation');
@@ -81,8 +68,8 @@ window.MuseumPages.register('assets/biography-explorer.js', page => {
     tab.addEventListener('keydown', event => {
       let target = index;
       // In the horizontal RTL rail, moving left advances through the story.
-      if (event.key === 'ArrowDown' || (mobile.matches && event.key === 'ArrowLeft')) target = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowUp' || (mobile.matches && event.key === 'ArrowRight')) target = (index + tabs.length - 1) % tabs.length;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') target = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowUp' || event.key === 'ArrowRight') target = (index + tabs.length - 1) % tabs.length;
       else if (event.key === 'Home') target = 0;
       else if (event.key === 'End') target = tabs.length - 1;
       else if (event.key === ' ' || event.key === 'Enter') {
@@ -99,11 +86,11 @@ window.MuseumPages.register('assets/biography-explorer.js', page => {
   next.addEventListener('click', () => select(current + 1, { historyMode: 'push', focus: 'panel' }));
   page.listen(window, 'hashchange', fromAddress);
   page.listen(window, 'popstate', fromAddress);
-  page.listen(mobile, 'change', setOrientation);
+
 
   explorer.classList.add('is-enhanced');
   controls.hidden = false;
   explorer.querySelector('.bio-keyboard-note').hidden = false;
   select(Math.max(0, tabs.findIndex(tab => tab.hash === location.hash)));
-  setOrientation();
+
 });

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 800" preserveAspectRatio="none">
+<defs>
+ <pattern id="petal" patternUnits="userSpaceOnUse" width="80" height="80">
+ <g fill="none" stroke="#ddb775" stroke-width="1">
+  <path d="M0 0H23L57 34V46L23 80H0V57L34 23H46L80 57V80H57L23 46V34L57 0H80V23L46 57H34L0 23Z"/>
+  <path d="M0 15L15 0 40 25 65 0 80 15 55 40 80 65 65 80 40 55 15 80 0 65 25 40Z"/>
+  <path d="M0 0L40 40 80 0M0 80L40 40 80 80" opacity=".4"/>
+ </g></pattern>
+ <linearGradient id="wood"><stop stop-color="#081c1d"/><stop offset=".6" stop-color="#133b38"/><stop offset="1" stop-color="#061e1f"/></linearGradient>
+ <path id="a" d="M30 800V335C30 173 143 182 250 56C357 182 470 173 470 335V800"/>
+</defs><rect width="500" height="800" fill="url(#wood)"/><rect width="500" height="800" fill="url(#petal)" opacity=".16"/>
+<g stroke="#c6a568" fill="none"><use href="#a" stroke-width="11" stroke="#0b2727"/><use href="#a" stroke-width="2"/><use href="#a" transform="translate(12 14) scale(.952 1)" />
+<path d="M6 0V800M494 0V800M18 0V800M482 0V800"/><path d="M200 390 250 340 300 390 250 440Z M215 355H285V425H215Z"/><circle cx="250" cy="390" r="25" stroke-width="4"/></g>
+</svg>

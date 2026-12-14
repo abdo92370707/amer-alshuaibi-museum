@@ -1,0 +1,40 @@
+/* The doors, cornice and the shared sound controls */
+:root{--brass:#edc789;--lapis:#0d2929;--bone:#fff5df}
+html{scroll-padding-top:var(--museum-header-offset)}
+.masthead{background:linear-gradient(110deg,#0c2726,#102f2d 65%,#0a2425);border-bottom:1px solid #d8b87c55}
+.masthead::after{content:"";position:absolute;bottom:0;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent 8%,#edcf9780,transparent 88%);pointer-events:none}
+.mast-inner{width:min(91%,1570px)}
+.head-link{position:relative}
+.head-link::after,.hall-picker summary::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--brass);bottom:1px;transform:scaleX(0);transition:transform .28s ease;transform-origin:right}
+.head-link:hover::after,.head-link[aria-current=page]::after,.hall-picker[open] summary::after{transform:scaleX(1)}
+.identity img,.hall-icon,.tile-arrow,.mixer summary svg,.inklink,.room-turn a,.menu-sheet a{transition:transform .38s cubic-bezier(.21,.88,.3,1),color .25s,background-color .25s}
+.identity:hover img{transform:rotate(-10deg)}
+.hall-tile:hover .hall-icon{transform:translateY(-3px) scale(1.06)}
+.mixer[open] summary svg{transform:rotate(90deg)}
+.menu-sheet{max-height:calc(100svh - 120px);overflow-y:auto;overscroll-behavior:contain}
+.hall-picker[open] .menu-sheet,.mixer[open] .listening{animation:unfold .26s ease-out}
+.menu-sheet a:hover,.menu-sheet a:focus-visible{transform:translateX(-3px);color:#fff5d3;background:#23504a}
+.listening{position:absolute;left:0;top:calc(100% + 13px);min-width:min(274px,89vw);padding:17px 20px;color:var(--bone);background:linear-gradient(140deg,#153e39,#081e20);border:1px solid #af9463;box-shadow:0 12px 40px #02131655;max-height:calc(100svh - 88px);overflow:auto;font-size:14px}
+.listening strong{display:block;color:#ffda9d;font:700 25px/1.4 var(--display);margin-bottom:7px}
+.listening input{accent-color:#f0ce92;width:100%;display:block;min-height:32px;direction:ltr;margin:0}
+.listening button{border:1px solid #d9c29380;border-radius:2px;background:#ffffff08;color:inherit;min-height:44px;width:100%;font-size:14px}
+.listening button[aria-pressed=true],.listening button:hover{background:var(--brass);color:#102923}
+.tide-controls{padding-block:14px 10px;border-block:1px solid #e4d4b02e;margin:10px 0 14px}
+.tide-controls label{display:block;margin-top:6px}
+:lang(en) .listening{left:auto;right:0}
+.carved-portal{position:fixed;inset:0;pointer-events:none;display:flex;direction:ltr;z-index:2147480;contain:strict}
+.carved-portal i{width:50%;background:#12322f url(door.svg) center /100% 100% no-repeat;animation:doorway .59s cubic-bezier(.2,.8,.24,1) both}
+.carved-portal i+i{--side:101%}
+.lit-object{animation:disclose .68s cubic-bezier(.2,.72,.21,1)}
+@keyframes doorway{0%{transform:translateX(0)}100%{transform:translateX(var(--side,-101%))}}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px)}}
+@keyframes disclose{from{opacity:.7;translate:0 9px}}
+:where(a,button,input,summary):focus-visible{outline:3px solid #d19546;outline-offset:3px;box-shadow:0 0 0 3px #0a3126}
+@media(min-width:1000px) and (max-height:720px){.mast-inner{min-height:68px}}
+@media(max-width:580px){.mast-inner{width:92%}.mixer summary,#audio-toggle{min-width:42px}.listening{position:fixed;left:4%;top:65px}.page-english .listening{right:4%;left:auto}}
+@media(max-height:500px){.masthead{position:relative}.listening{position:fixed;left:4%;top:52px}.menu-sheet{position:fixed;top:64px;inset-inline:5%;width:90%;max-height:calc(100svh - 80px)}:root{--museum-header-offset:18px}}
+html.motion-low,html.motion-low *{scroll-behavior:auto!important}
+html.motion-low *,html.motion-low *::before,html.motion-low *::after{animation:none!important;transition:none!important}
+html.motion-low .carved-portal{display:none}
+@media(prefers-reduced-motion:reduce){html,html *{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.carved-portal,.motion-switch{display:none!important}}
+@media print{.carved-portal,.motion-switch,.scene-buttons,.chapter-jump{display:none!important}}
