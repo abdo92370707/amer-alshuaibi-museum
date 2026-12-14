@@ -1,0 +1,29 @@
+// Line drawings for the five chapters. Strokes inherit the visitor's contrast palette.
+const drawings = [
+  '<path d="M1 34 13 18l4 5L28 8l16 22 5-6 12 10M7 34l7-10 3 4 8-11-4 12 10-13-3 10 5-5 8 13M35 18l11 16m4-6 5 6M3 37h25m6 0h22M10 40h8m6 0h21"/><circle cx="45" cy="12" r="5"/>',
+  '<path d="M3 31q23 6 52-1l-5 7H13Zm26-1 3-23M13 26 41 3M16 25Q24 23 41 6L40 29Q31 24 16 25Zm-5 3 13-8-5 9Zm32-4 10-7-3 10-7 2Zm-1 4 9-13M2 40q4-2 8 0t8 0 8 0 8 0 8 0 8 0 8 0"/>',
+  '<path d="M30 8v28m-10 4h20m-17-1 4-4h6l4 4M6 16q6-5 12-3t12-2q6 4 12 2t12 3M13 14 4 29h18zm34 0-9 15h18zM4 29q9 12 18 0m16 0q9 12 18 0M30 1l-3 5 3 3 3-3zM13 15v14m34-14v14"/>',
+  '<path d="M16 41Q26 21 50 5M22 31q-1-14 11-21l-1 5 6-8q7-4 18-5l-5 12-9 3h7l-6 6-12 2 7 1q-4 5-16 5M7 30h8m-7 0v4l-3 2v5h12v-5l-3-2v-4M23 40q4-4 10-1t10-1 10 1"/>',
+  '<path d="M30 12Q20 4 7 7v28q13-2 23 5 10-7 23-5V7q-13-3-23 5v28M6 11H2v28q13-3 25 2m27-30h4v28q-13-3-25 2M11 13q7-1 15 3m-15 2q7-1 15 3m-15 2q7-1 15 3m-15 2q7-1 15 3m23-18q-7-1-15 3m15 2q-7-1-15 3m15 2q-7-1-15 3m15 2q-7-1-15 3"/>'
+];
+const illustration=i=>`<svg class="etch" viewBox="0 0 60 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${drawings[i]}</svg>`;
+const marks={
+ arrow:'<path d="M2 12h20m-7-7 7 7-7 7"/>',
+ back:'<path d="M22 12H2m7-7-7 7 7 7"/>',
+ ext:'<path d="M5 19 19 5M6 5h13v13"/>',
+ play:'<path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/>',
+ pause:'<path stroke-width="4" d="M8 5v14m8-14v14"/>',
+ menu:'<path d="M2 6h20M2 12h20M2 18h20"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.7"/><path d="m16 16 6 6"/>',
+ plus:'<path d="M3 12h18M12 3v18"/>',minus:'<path d="M3 12h18"/>',
+ fit:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',
+ cross:'<path d="M4 4l16 16m0-16L4 20"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-11v1"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.8" ry="10"/><path d="M2 12h20"/>',
+ guide:'<path d="M3 17v-5a9 9 0 0 1 18 0v5M3 14h4v7H5q-2 0-2-2zm18 0h-4v7h2q2 0 2-2z"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/>',
+ star:'<path fill="currentColor" stroke="none" d="M12 0q1 11 12 12-11 1-12 12Q11 13 0 12 11 11 12 0"/>',
+ audio:[5,12,19,9,16,11,4].map((h,i)=>`<path style="--i:${i}" d="M${i*3.6+1} ${12-h/2}v${h}"/>`).join('')
+};
+const icon=n=>`<svg class="ico ${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${marks[n]}</svg>`;
+const seal=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" stroke="#e6be7e" stroke-width="1.45" aria-hidden="true"><g transform="translate(40 40)">${Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45})"><path d="M0-38 11-19 0-6-11-19Z M0-29 5-19 0-11-5-19Z"/><path d="m0-23 2 4-2 4-2-4z" fill="#e6be7e"/><path d="M-12-29-6-28M12-29 6-28"/></g>`).join('')}<circle r="3" fill="#e6be7e"/></g></svg>`;

@@ -1,72 +1,57 @@
-# متحف الشيخ العلّامة عامر الشعيبي الرقمي
+# متحف الشيخ عامر بن سليمان بن خلفان الشعيبي الرقمي
 
-متحف أسري مستقل لسيرة الشيخ عامر بن سليمان بن خلفان الشعيبي وأثره، من وادي بني خالد إلى شرق أفريقيا.
+## بين ضفّتين · Between Two Shores
 
-**زيارة المتحف:** https://abdo92370707.github.io/amer-alshuaibi-museum/
+[شاهد الجولة بالصور · Preview the exhibition](REVIEW.md)　·　[Download ZIP](https://github.com/abdo92370707/amer-alshuaibi-museum/archive/refs/heads/exhibition/two-shores.zip)
 
-## التراث الحيّ | الإصدار التاسع
+![مدخل متحف الشيخ عامر الشعيبي · Museum entrance](docs/entrance-ar.jpg)
 
-يتتبّع المدخل حكايةً من حلفا إلى ويتة. تتدرج الزيارة من المشهد المعاصر إلى رسم جغرافي ثم إلى خريطة أرشيفية. يفتح [معرض الصور](gallery.html) اثني عشر مشهدًا من وادي بني خالد وبيمبا. يضم [الأرشيف](archive.html) عدسة لفحص الوثائق، وتُفصّل [صفحة الحقوق](credits.html) مصادرها. يبدأ الصوت متوقفًا، ويمكن للزائر تشغيل مقطوعة «بين ضفّتين» وصوت الموج كلًّا على حدة.
+هذه نسخة مستقلة من المتحف الأسري. افتح [المدخل العربي](index.html) أو [المدخل الإنجليزي](en.html) بعد فكّ الضغط. أبقِ الملفات والمجلّدات معًا. يمكن زيارة القاعات وقراءة النصوص والاستماع إلى التسجيل دون اتصال. تتطلب روابط الكتب والمقالات الخارجية اتصالًا بالإنترنت.
 
-- ينظّم `assets/navigation.js` تحميل ملفات كل قاعة والتخلّص من مستمعات أحداثها. تبقى لوحة الصوت والمشغّل في المستند عند الانتقال الداخلي.
-- تنفذ `assets/foyer.js` و`assets/living.js` حركة المدخل والقاعات، و`assets/geo.js` إضاءة الخريطة، و`assets/objects.js` فحص الصور والصفحات. تحتوي `entry.css` على تنسيقات المدخل المجمّعة، ويحتوي `index.html` على التنسيقات الحرجة لأعلى الصفحة. يُراعى تحديثهما معًا عند تغيير المدخل.
-- يفصل الأطلس بين مواقع السيرة وخط السفر الذي لا تحدده المصادر. نقلنا التهجئة WETI كما تظهر على ورقة المسح. أبقينا الرابط القديم `#wete` صالحًا.
-- يمكن إضافة وثيقة مع بيانات المصدر والمؤلف والتاريخ والترخيص باستخدام نمط البطاقات في `archive.html`. يتطلب إظهار منزلق المقارنة الفوتوغرافية إثبات تطابق المشهد وتوفير حقوق الصورتين ووصفهما وتاريخهما.
+في [قاعة الصور](gallery.html) تنقّل بالسحب أو بمفتاحَي السهمين. اختر الصورة لفحص التفاصيل، أو افتح «كل الصور» للوصول إلى الفهرس.
 
-## مكونات الزيارة
+تبدأ الزيارة بلا صوت. من رمز الموجة يمكنك تشغيل مقطوعة «بين ضفّتين» أو محاكاة الموج أو السرد العربي. في [الجولة المسموعة](tour.html) يفتح رمز الزوايا عرضًا غامرًا بنص متزامن. يختار الزائر العربية أو الإنجليزية للنص، ويبقى التسجيل العربي نفسه.
 
-- القاعات السبع: السيرة، الأطلس، القضاء والفقه، الديوان، النسب، الصور، والوثائق.
-- ثلاثة مسارات موضوعية، وجولة مسموعة بتسجيل Charon المعتمد.
-- خريطة تاريخية لبيمبا مع أدوات التكبير وموضع ويتة وبيانات الحفظ.
-- بحث موحّد في الصفحات والفقرات، ومقدمة باللغة الإنجليزية.
-- فهرس مختار من ١٨ عنوانًا من الديوان، بروابط إلى صفحات القارئ لدى المصدر.
+ترد الأسانيد في القاعات و[المراجع](references.html) و[سجل الحقوق](credits.html). اللوحة البحرية رسم معاصر تخيّلي. الصور الحديثة للمكان، والوثائق اللاحقة لوفاة الشيخ شواهد على جغرافيته. لا يُستنتج منها وجه الشيخ أو بيته أو الطريق الذي سلكه. حُفظ نص النسب كما أقرّته الأسرة، وتبقى عناوين الفهرس مختارات فقط.
 
-## تحديث تجربة الزيارة — الإصدار الثامن
+## Visiting
 
-تستمر الموسيقى بين قاعات المتحف بعد تشغيلها بيد الزائر، مع إبقاء اختيار الإيقاف اليدوي. أزيل دفتر البحث من الواجهة والفهرسة، وأضيفت روابط X وويكيبيديا وYouTube والمدونة المؤرشفة إلى التذييل. تعرض خريطة بيمبا نسخة صغيرة أولًا، ثم تحمل الأصل عند التكبير.
+Extract the archive with its folder structure intact. Open [en.html](en.html) or [index.html](index.html). A local web server is optional. The HTML, scripts, fonts, images and sound files travel together. External sources, library scans and recordings on other sites need internet access.
 
-- [التغييرات والتحقق في الإصدار الثامن](RELEASE-V8.md)
+- Follow the five chapters or choose [one of three trails](en-paths.html). Use the range control in chapter two to move across the panorama. A trail remembers your last selected stop in this browser when local storage is available.
+- In the [photography gallery](en-gallery.html), swipe horizontally or use the left and right arrow keys to turn to the next wall. Open the frame to examine its details. The all-photographs link reaches the flat index.
+- In the [audio tour](en-tour.html), select a passage to start there. The corners icon opens the immersive view. Six English passages follow the Arabic narration. Cue timings are approximate. The voice is synthetic Charon, as documented in the existing collection.
+- Open [the survey](en-pemba.html), choose WETI and inspect the label. Drag or use the arrow keys to pan, pinch or use + and − to zoom, and press Home to fit. Escape closes a viewer. The two maps below the reader show the town at different scales.
+- [Museum search](en-search.html) accepts both languages. The Arabic poem excerpts are accompanied by interpretive English notes. The legal index describes historical questions and links to the Arabic printed pages. The museum does not offer legal advice.
 
-## تطبيق المراجع المتحفية — الإصدار السابع
+## Architecture and maintenance
 
-أصبحت الزيارة تبدأ باختيار واضح، ثم تقود إلى سيرة من ست محطات تربط الزمن بالمكان والدليل. تحتفظ المسارات الثلاثة بموضع مستقل لكل مسار، وتعيد الزائر من المادة أو الفصل الصوتي إلى محطته. وتفصل منضدة خريطة بيمبا بين ما يظهر على الأصل، وقراءة المتحف، وبيانات المصدر.
+The checked-in site is ready to serve at the existing GitHub Pages project path. The build has no package dependencies. Node.js is needed only for regeneration and the drift check. Python runs the static checks. From the repository root run
 
-- [المراجع المتحفية وما طُبّق منها](MUSEUM-REFERENCES.md)
-- [سجل الإصدار السابع ونتائج التحقق](RELEASE-V7.md)
-- [سجل الإصدار السادس](RELEASE-V6.md)
-
-## صيانة المحتوى
-
-الموقع ملفات HTML وCSS وJavaScript ثابتة. الخطوط والصور ومواد العرض المستخدمة محلية؛ لا يحتاج الموقع إلى خطوة تثبيت حزم لتشغيله. توثيق حقوق الصور والصوت في `credits.html` وملفات الملاحظات التابعة للأصول.
-
-بعد تغيير نصوص الصفحات، أعد بناء فهرس البحث وشغّل فحص الموقع:
-
-```bash
-python tools/check-site.py --rebuild-search
-```
-
-للتحقق دون تعديل الفهرس:
-
-```bash
+```sh
+node tools/build.mjs
 python tools/check-site.py
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-ولنتيجة قابلة للمعالجة آليًا:
+The optional browser suite uses Python Playwright with the Chrome channel installed. Supply a local axe-core script to include automated accessibility checks.
 
-```bash
-python tools/check-site.py --json
+```sh
+python tools/browser_test.py
+python tools/browser_test.py --axe path/to/axe.min.js --shots path/to/output
 ```
 
-الأداتان تستعملان مكتبة Python القياسية؛ تتطلبان Python 3.10 أو أحدث. ملف `assets/search-index.js` ناتج مولّد، ويُحدَّث بواسطة `tools/build-search-index.py` بعد تعديل HTML.
+| Source | Responsibility |
+| --- | --- |
+| `exhibit/catalogue.js` | Family text, Arabic excerpts, photographic metadata, rights, focal points, selected titles, questions and external URLs |
+| `exhibit/story.js` | Chapter pairs ordered English then Arabic, source labels, guide translation and timing |
+| `exhibit/views.js` | Bilingual HTML shared by the static generator and the browser |
+| `exhibit/gallery.js` and `exhibit/rooms.css` | A perspective room of twelve walls, full-frame prints, keyboard and touch controls |
+| `exhibit/visit.js` | Navigation, history, search, optional storage, sound mixing, image inspection and chapter interactions |
+| `exhibit/identity.js` and `exhibit/museum.css` | Rosette, chapter drawings, type, motion, layout and print treatment |
+| `tools/build.mjs` | Generates 21 routes in each language, favicon and sitemap |
+| `tools/check-site.py` | Validates pages, local references, search targets, canonical URLs, site map and preservation manifest |
 
-الفحص البنيوي يتحقق من الملفات والروابط الداخلية والعناوين والمعرّفات وبيانات المشاركة والفهرسة. لا يثبت سلامة الروابط الخارجية أو جودة العرض والصوت في المتصفح؛ تُفحص هذه الأجزاء عند إجراء تعديل يمسها.
+Edit the sources above and regenerate. The two-language page names and alternate links come from one route table. Keep exact quotations, date uncertainty, credits and conditions of reuse with their objects. The preservation manifest covers the 68 original assets including fonts, licences and maps. Text line endings are normalised for cross-platform verification. Never regenerate a preservation hash to silence a failed check without verifying its source.
 
-## ضوابط التحرير
-
-يُحافظ على نص النسب. تُسند المعلومات الجديدة إلى مصادرها، وتُحفظ صيغ التقريب والاختلاف بين المراجع. تُعرض الصور المعاصرة بوصفها معاصرة. لا تُنسب صورة شخص إلى الشيخ دون دليل. عند إضافة عنوان للديوان، يُطابق بعنوان صفحته ويُذكر نطاق التحقق؛ لا يُسمّى الفهرس المختار فهرسًا كاملًا.
-
-تبقى طبعات الديوان مرتبة بسنواتها الموثّقة؛ أي ترقيم نهائي للطبعات يحتاج مقابلة النسخ. تُراجع المراجع الأصلية قبل تعديل البيانات التاريخية.
-
-## النشر
-
-GitHub Pages ينشر الموقع من الفرع المعتمد في إعدادات المستودع. يجب اجتياز الفحص المحلي ومراجعة الأجزاء المتأثرة في المتصفح قبل تحديث فرع النشر، ثم التحقق من نجاح عملية النشر ومن النسخة العامة. تظل الفروع السابقة نقاطًا مرجعية محفوظة.
+The legacy site is preserved by commit `8bee047`. The documentation for earlier releases describes those versions. See [curatorial and technical notes](EXHIBITION.md) for design references, the historical review and release limits. The archive is an independent family project. No affiliation with the museums named in the notes is implied.

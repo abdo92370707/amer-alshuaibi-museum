@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate this static museum with Python's standard library only.
+"""Validate this static museum with Python and Node.js.
 
 This checks files and markup, not rendered layout or external source availability.
-Run: python tools/check-site.py --rebuild-search
+Run: python tools/check-site.py
 """
 
 from __future__ import annotations
@@ -23,9 +23,7 @@ import xml.etree.ElementTree as ET
 BASE_URL = "https://abdo92370707.github.io/amer-alshuaibi-museum/"
 BASE = urlsplit(BASE_URL)
 REDIRECTS = {"research.html": "archive.html"}
-NOINDEX = {"404.html", "search.html", *REDIRECTS}
-# museum.js interprets these hashes as views of the same historical map.
-STATE_FRAGMENTS = {"pemba.html": {"wete", "grid", "mark"}}
+NOINDEX = {"404.html", "search.html", "en-search.html", *REDIRECTS}
 
 
 @dataclass
@@ -91,6 +89,7 @@ def canonical_for(name: str) -> str:
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--rebuild-search", action="store_true", help="Refresh the generated local search index before checking it.")
@@ -160,9 +159,7 @@ def main():
         if fragment and anchor and file.suffix == ".html":
             stats["fragment_references"] += 1
             name = str(file.relative_to(root))
-            if anchor in STATE_FRAGMENTS.get(name, set()):
-                stats["intentional_state_links"] += 1
-            elif name not in pages or anchor not in pages[name].ids:
+            if name not in pages or anchor not in pages[name].ids:
                 fail(owner, f"missing fragment target: {reference}")
 
     for name, page in pages.items():
@@ -245,28 +242,25 @@ def main():
     if not robots.exists() or "Sitemap: " + BASE_URL + "sitemap.xml" not in robots.read_text(encoding="utf-8"):
         fail("robots.txt", "missing expected sitemap declaration")
 
-    builder = root / "tools/build-search-index.py"
-    if builder.is_file():
-        command = [sys.executable, str(builder), "--root", str(root)]
-        if not args.rebuild_search:
-            command.append("--check")
-        result = subprocess.run(command, capture_output=True, text=True, check=False)
-        if result.returncode:
-            fail("assets/search-index.js", (result.stderr or result.stdout).strip())
-        try:
-            source = (root / "assets/search-index.js").read_text(encoding="utf-8")
-            index = json.loads(source.split("window.MUSEUM_SEARCH_INDEX = ", 1)[1].rsplit(";", 1)[0])
-            if {page["id"] for page in index["pages"]} != indexable:
-                fail("assets/search-index.js", "indexed page coverage does not match indexable content pages")
-            for entry in index["entries"]:
-                check_reference(entry["href"], "search.html")
-            stats["search_pages"] = len(index["pages"])
-            stats["search_entries"] = len(index["entries"])
-            stats["search_bytes"] = len(source.encode("utf-8"))
-        except (OSError, ValueError, KeyError, IndexError, TypeError) as exception:
-            fail("assets/search-index.js", f"invalid index: {exception}")
+    # The runtime search reads both language versions of the curated entries.
+    # The Node check also compares every page with its source templates.
+    validation = subprocess.run(["node", "tools/build.mjs", "--check"], cwd=root, capture_output=True, text=True, encoding="utf-8")
+    if validation.returncode:
+        fail("exhibit", validation.stderr or validation.stdout)
     else:
-        fail("tools/build-search-index.py", "missing search builder")
+        for entry in json.loads(validation.stdout):
+            check_reference(entry, "search.html")
+            stats["search_entries"] += 1
+    import hashlib
+    manifest = json.loads((root / "tools/original-assets.json").read_text(encoding="utf-8"))
+    for name, digest in manifest.items():
+        asset = root / name
+        actual = asset.read_bytes() if asset.is_file() else b""
+        if asset.suffix in (".txt", ".svg", ".css"):
+            actual = actual.replace(b"\r\n", b"\n")
+        if hashlib.sha256(actual).hexdigest() != digest:
+            fail(name, "missing or changed original asset")
+        stats["preserved"] += 1
 
     summary = {
         "status": "FAIL" if errors else "PASS",
@@ -285,7 +279,7 @@ def main():
     else:
         print(f"{summary['status']}: {len(pages)} HTML pages; {len(indexable)} indexable pages; {len(verification)} verification file.")
         print(f"Checked {stats['local_references']} local references, {stats['fragment_references']} fragment links, {len(script_files)} local scripts, {len(css_files)} stylesheets, {stats['images']} image alt attributes, {stats['json_ld_blocks']} JSON-LD blocks.")
-        print(f"Sitemap: {stats['sitemap_urls']} URLs. Search: {stats['search_pages']} pages / {stats['search_entries']} entries / {stats['search_bytes']:,} bytes.")
+        print(f"Sitemap: {stats['sitemap_urls']} URLs. Search: {stats['search_entries']} links. Preserved: {stats['preserved']} assets.")
         for message in errors:
             print("ERROR: " + message)
         print(summary["scope"])
