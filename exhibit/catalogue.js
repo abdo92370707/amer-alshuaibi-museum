@@ -392,6 +392,14 @@ const catalogue = {
       ]
     },
     {
+      "page": "83",
+      "url": "https://lib.ibadi.net/books/2443/p/83",
+      "title": [
+        "Wisdom",
+        "نشيد الحِكَم"
+      ]
+    },
+    {
       "page": "86",
       "url": "https://lib.ibadi.net/books/2443/p/86",
       "title": [
@@ -555,7 +563,7 @@ const catalogue = {
     },
     {
       "title": [
-        "A third party’s claim to goods and recourse to the seller",
+        "A third party’s claim to property and recourse to the seller",
         "استحقاق المبيع ومطالبة البائع"
       ],
       "url": "https://alsaidia.com/sites/default/files/%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA_%D8%A3%D8%A8%D9%8A_%D8%B3%D8%B9%D9%8A%D8%AF_%D8%A7%D9%84%D9%83%D8%AF%D9%85%D9%8A_%284%29.pdf#page=441",

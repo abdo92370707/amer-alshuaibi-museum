@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img">
+<title>شرق عُمان · رسم جغرافي معاصر</title>
+<desc>سواحل من Natural Earth بمقياس ١ إلى ١٠ ملايين، بإسقاط أسطواني متساوي التباعد. الزخرفة مستوحاة من الخرائط البحرية.</desc>
+<defs>
+  <radialGradient id="ocean" cx=".43" cy=".33" r=".81"><stop stop-color="#28635f"/><stop offset=".6" stop-color="#134541"/><stop offset="1" stop-color="#092a2b"/></radialGradient>
+  <linearGradient id="vellum" x2=".72" y2=".88"><stop stop-color="#b79966"/><stop offset=".24" stop-color="#d9bf8d"/><stop offset=".48" stop-color="#ecd6a5"/><stop offset=".78" stop-color="#cdae78"/><stop offset="1" stop-color="#f4deae"/></linearGradient>
+  <pattern id="wave" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M1 7q5 -4 10 0t10 0M23 18q5 -4 10 0t10 0" fill="none" stroke="#baead9" opacity=".11"/></pattern>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0v4" stroke="#6f4e20" stroke-width=".75" opacity=".26"/></pattern>
+  <path id="land" fill-rule="evenodd" d="M-79.38,791.70L-79.38,-66.30L282.70,-66.30L285.09,-48.09L308.06,-24.67L309.55,-21.51L311.64,-9.89L313.17,-7.18L314.84,-5.32L324.91,2.82L344.12,14.05L356.33,23.26L365.26,33.92L371.66,46.01L384.70,79.37L386.02,84.99L388.81,92.54L395.36,97.70L408.40,104.84L422.75,127.84L424.78,134.12L429.63,140.07L444.72,154.40L456.05,160.35L464.34,167.67L472.62,172.43L474.67,174.30L475.02,178.39L472.85,179.38L469.80,178.55L467.51,177.22L467.57,182.71L470.21,185.20L474.55,185.69L479.84,185.20L507.62,175.57L517.25,179.51L531.81,190.53L534.02,190.74L539.68,189.96L541.68,190.53L542.68,192.34L543.36,196.52L544.32,198.52L544.27,199.63L543.85,201.41L544.15,203.72L546.56,206.52L548.38,207.56L550.67,208.42L553.07,208.96L555.31,209.18L556.60,207.24L554.25,203.02L549.02,197.06L550.55,191.79L554.37,191.69L561.59,190.53L571.28,193.15L579.09,203.25L584.32,216.34L586.20,228.05L579.09,291.95L574.36,309.12L567.14,324.45L546.56,353.69L535.81,362.87L529.76,369.44L527.06,376.31L526.09,385.36L519.48,404.02L517.81,422.86L514.28,430.62L499.98,436.71L495.58,443.52L489.65,457.76L461.11,496.73L450.18,531.80L443.31,547.99L409.54,602.29L406.84,614.81L405.66,618.26L402.76,620.99L351.93,643.85L341.44,650.22L301.07,683.64L252.29,735.66L237.46,759.02L233.79,762.54L228.86,766.11L223.19,774.34L214.02,791.70Z"/>
+</defs>
+<rect width="100%" height="100%" fill="url(#ocean)"/>
+<rect width="100%" height="100%" fill="url(#wave)"/>
+<g stroke-linejoin="round">
+ <use href="#land" fill="none" stroke="#94bec4" stroke-width="21" opacity=".12"/>
+ <use href="#land" fill="none" stroke="#94bec4" stroke-width="13" opacity=".2"/>
+ <use href="#land" fill="url(#vellum)" stroke="#ffe6b7" stroke-width="2"/>
+ <use href="#land" fill="url(#hatch)"/>
+</g>
+<g fill="none" stroke="#5e411c" opacity=".18" stroke-width="1"><circle cx="320" cy="320" r="186"/><circle cx="320" cy="320" r="279"/><circle cx="320" cy="320" r="372"/><circle cx="320" cy="320" r="465"/><path d="M320 -150V790" transform="rotate(0 320 320)"/><path d="M320 -150V790" transform="rotate(15 320 320)"/><path d="M320 -150V790" transform="rotate(30 320 320)"/><path d="M320 -150V790" transform="rotate(45 320 320)"/><path d="M320 -150V790" transform="rotate(60 320 320)"/><path d="M320 -150V790" transform="rotate(75 320 320)"/><path d="M320 -150V790" transform="rotate(90 320 320)"/><path d="M320 -150V790" transform="rotate(105 320 320)"/><path d="M320 -150V790" transform="rotate(120 320 320)"/><path d="M320 -150V790" transform="rotate(135 320 320)"/><path d="M320 -150V790" transform="rotate(150 320 320)"/><path d="M320 -150V790" transform="rotate(165 320 320)"/></g><g transform="translate(555 542)" fill="#eac38d" stroke="#eac38d">
+ <circle r="42" fill="none" stroke-width="1"/><circle r="39" fill="none" stroke-width=".4"/>
+ <path d="M0 -55 6 -6 39 0 6 6 0 52 -6 6 -39 0 -6 -6Z" fill="#13605d"/>
+ <path d="M0 -55V0H-8ZM0 52V0H8ZM0 0H-39L0 6ZM0 0H39L0 -6Z"/>
+ <circle r="4" fill="#392918"/></g>
+</svg>

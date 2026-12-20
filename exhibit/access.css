@@ -1,0 +1,55 @@
+/* Reading options complement system text zoom, native forced colors and reduced motion. */
+header button.skip{min-width:0;min-height:0;max-width:85vw}
+header button.skip:focus{width:max-content;height:auto;min-height:48px}
+.readingPrefs .quietMode{width:100%;padding:.5rem .2rem;min-height:58px;font-size:1.02rem;border-bottom:1px solid var(--line)}
+.readingPrefs p{margin:1rem 0;font-size:.94rem}
+.readingPrefs .primary{margin-block-start:1.6rem;min-width:8rem}
+.prefLink,.screenText{display:flex;align-items:center;gap:.7rem;min-height:46px;color:var(--gold);font-size:.94rem;text-align:start}
+.prefLink:hover,.screenText:hover{color:var(--ink)}
+.menu .prefLink{margin-block:0 .85rem}
+.mixer .prefLink .ico{width:1rem}
+footer nav button{text-align:start}
+.stillGuide{width:var(--content);margin:2rem auto;border-block:1px solid var(--line)}
+.stillGuide .screenText{justify-content:space-between;width:100%;padding-block:.9rem}
+.stillGuide>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 6%;padding-block:1.8rem 2.6rem}
+.stillGuide article{min-width:0;overflow-wrap:anywhere}
+.stillGuide .etch{width:60px}
+.stillGuide :is(h2,blockquote){font-size:clamp(30px,2.85vw,52px);margin-block:.4em}
+.stillGuide .action{margin-top:.85rem}
+@media(max-width:760px){.stillGuide>div{grid-template-columns:minmax(0,1fr);gap:2.4rem}}
+html[data-large] main :is(.story,.desk,.lead,.records,.timeline,.verses,.theatre,.photolist,.document,.lifePaper,.verdict,.dilemma,.handed,.farewell,.exchange,.oralHistory,.copyTable,.notes,.leafBody,.savedList,.soundStudies,.researchList,.coastText,.filmSources,.planVisit,.editionWitness,.returnStory,.stillGuide,.exchange,.kinship) :is(p,summary),
+html[data-large] :is(.cue span,.recordGroup summary,.gloss p,.savedTitle,.topics a,.kinReadout,.notes p,dialog p,.story p,.caseFile p,.readingCaveat,.story summary,.room details p,.biography p,.homecoming .lastLight,.leafBody p){
+ font-size:clamp(20px,1.32vw,24px);line-height:1.95
+}
+html[data-large] main :is(p:lang(ar),.cue span:lang(ar),.handed p,.leafBody p:lang(ar),.ruling p,.room details p:lang(ar)){line-height:2.1}
+html[data-large] main :is(.refs a,.sourceTools button,.room .action,.story .action,.story .backLink,article .ref,.readingShortcuts .action,summary,.topics a,.filters button,.circumstances button,.shelfTab,.lifePaper button,.answerText){font-size:17px}
+html[data-large] :is(.list article span,.list article bdi){font-size:1.55rem}
+html[data-large] .caption #cueText{font-size:clamp(17px,2vw,24px)}
+html[data-large] main .over{font-size:14px;letter-spacing:.06em}
+html[data-large] main .over:lang(ar){letter-spacing:0}
+html[data-large] .sourceTools{flex-wrap:wrap}
+html[data-large] :is(.cited,.recordGroup,.library,.oral,.copyTable,.story) :is(p,a,button,summary){overflow-wrap:anywhere}
+html[data-contrast]{--ink:#fff;--gold:#ffdc9c;--pale:#fff9e5;--secondary:#fff;--bg:#02090a;--deep:#020708;--line:#dfca9d85}
+html[data-contrast] main :is(p,.leafBody p,.story p,.refs,.story small,.cue,.filmText p,.theatre .caption p,.savedList p,.houseHint,.salonText p,.lastLight){color:var(--ink)}
+html[data-contrast] :is(.lifePaper,.readingTable,.leaf) p{color:#160e06}
+html[data-contrast] :is(.lifePaper,.leaf) :is(button,.ref,a,.over,.band){color:#391900}
+html[data-contrast] :is(.lifePaper,.leaf) button:disabled{opacity:.66}
+html[data-contrast] :is(.salonPanel,.filmText,.invitation,.ode,.theatre .caption){background:#030d11db;box-shadow:0 0 14px 15px #030d11db}
+html[data-contrast] main :is(.ref,.backLink,.action){text-decoration:underline;text-underline-offset:4px}
+html[data-contrast] :is(.leaf,.lifePaper){background-color:#fff7e4}
+@media(forced-colors:active){
+ .ico,.etch,.roleDial .ico{color:ButtonText}
+ .stillWater figure,.film .frames,.film .shoreCuts,.painting,.salonBackdrop{display:none}
+ .primary,.pill,.quietMode,.round,button,.places a,.coastPick,.leaf,.lifePaper{border:1px solid ButtonText}
+ .lifePaper{background:Canvas;color:CanvasText}
+ button[aria-pressed=true],.places a[aria-current],.coastPick.on,.current{border:2px solid Highlight;text-decoration:underline}
+ .quietMode[aria-pressed=true]:before{content:"✓";display:grid;place-items:center;border:none;transform:none}
+}
+
+/* Offline edition, below the visitor controls. */
+#audition{max-width:48rem;margin:3rem auto;padding:1.3rem 0;border-block:1px solid currentColor}
+#audition summary{min-height:44px;cursor:pointer;display:list-item}
+#audition p{margin:1em 0}
+#audition label{display:block}
+#localGuide{display:block;width:100%;max-width:100%;min-height:48px;padding:10px 0;font:inherit;color:inherit}
+#localGuide::file-selector-button{padding:8px 12px;cursor:pointer}

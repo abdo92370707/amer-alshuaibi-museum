@@ -1,0 +1,426 @@
+{
+  "historical": "assets/maps/pemba.webp",
+  "newVector": "exhibit/objects/pemba-coast.svg",
+  "viewBox": [
+    0,
+    0,
+    2496,
+    4473
+  ],
+  "portraitWindow": [
+    480,
+    1180,
+    1620,
+    2900
+  ],
+  "suggestedWideWindow": [
+    0,
+    1180,
+    2496,
+    2900
+  ],
+  "mapping": {
+    "originLonLat": [
+      39.73,
+      -5.05
+    ],
+    "matrixSVG": [
+      4223.4226413,
+      -29.3947071,
+      -47.1498568,
+      -4178.6485491,
+      1321.3624673,
+      2111.0185771
+    ],
+    "formula": "x=a*(lon-39.73)+c*(lat+5.05)+e, y=b*(lon-39.73)+d*(lat+5.05)+f, in native image px from top left",
+    "controls": 13,
+    "fitRmsPx": 4.78,
+    "note": "Approximate visual comparison only. Residuals are internal to the fit on 13 selected coastal landmarks, not claims of geographic accuracy. Labels and modern points are different objects. The blue lines bound other sheets.",
+    "portraitCornersLonLat": [
+      [
+        39.53329,
+        -4.82581
+      ],
+      [
+        39.91683,
+        -4.82851
+      ],
+      [
+        39.90909,
+        -5.52246
+      ],
+      [
+        39.52554,
+        -5.51976
+      ]
+    ],
+    "inputs": [
+      {
+        "caption": "north-west cape",
+        "lonLat": [
+          39.682161,
+          -4.864522
+        ],
+        "historicPX": [
+          1109,
+          1340
+        ],
+        "fitResidualPx": [
+          1.6,
+          -2.6
+        ]
+      },
+      {
+        "caption": "north-east cape",
+        "lonLat": [
+          39.865483,
+          -4.887001
+        ],
+        "historicPX": [
+          1884,
+          1425
+        ],
+        "fitResidualPx": [
+          1.9,
+          0.9
+        ]
+      },
+      {
+        "caption": "Fundo northern end",
+        "lonLat": [
+          39.662087,
+          -5.007002
+        ],
+        "historicPX": [
+          1036,
+          1937
+        ],
+        "fitResidualPx": [
+          -3.5,
+          -3.7
+        ]
+      },
+      {
+        "caption": "Kojani northern end",
+        "lonLat": [
+          39.858807,
+          -5.040874
+        ],
+        "historicPX": [
+          1865,
+          2066
+        ],
+        "fitResidualPx": [
+          -0.1,
+          3.1
+        ]
+      },
+      {
+        "caption": "Kokota northern end",
+        "lonLat": [
+          39.646227,
+          -5.132281
+        ],
+        "historicPX": [
+          974,
+          2458
+        ],
+        "fitResidualPx": [
+          -2.6,
+          -0.7
+        ]
+      },
+      {
+        "caption": "Kokota southern end",
+        "lonLat": [
+          39.637812,
+          -5.153804
+        ],
+        "historicPX": [
+          934,
+          2544
+        ],
+        "fitResidualPx": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "caption": "Mesali northern end",
+        "lonLat": [
+          39.604886,
+          -5.23423
+        ],
+        "historicPX": [
+          809,
+          2884
+        ],
+        "fitResidualPx": [
+          -7.4,
+          0.5
+        ]
+      },
+      {
+        "caption": "Mesali southern end",
+        "lonLat": [
+          39.597533,
+          -5.247416
+        ],
+        "historicPX": [
+          768,
+          2941
+        ],
+        "fitResidualPx": [
+          3.2,
+          -1.2
+        ]
+      },
+      {
+        "caption": "Makongwe western end",
+        "lonLat": [
+          39.604556,
+          -5.375542
+        ],
+        "historicPX": [
+          802,
+          3472
+        ],
+        "fitResidualPx": [
+          4.9,
+          3.0
+        ]
+      },
+      {
+        "caption": "Makongwe eastern end",
+        "lonLat": [
+          39.632386,
+          -5.382287
+        ],
+        "historicPX": [
+          921,
+          3500
+        ],
+        "fitResidualPx": [
+          3.8,
+          2.4
+        ]
+      },
+      {
+        "caption": "western offshore tip",
+        "lonLat": [
+          39.562676,
+          -5.402491
+        ],
+        "historicPX": [
+          634,
+          3587
+        ],
+        "fitResidualPx": [
+          -2.7,
+          1.9
+        ]
+      },
+      {
+        "caption": "south-west island tip",
+        "lonLat": [
+          39.650312,
+          -5.486585
+        ],
+        "historicPX": [
+          1001,
+          3940
+        ],
+        "fitResidualPx": [
+          4.4,
+          -2.3
+        ]
+      },
+      {
+        "caption": "main island southern end",
+        "lonLat": [
+          39.725312,
+          -5.473807
+        ],
+        "historicPX": [
+          1328,
+          3887
+        ],
+        "fitResidualPx": [
+          -6.5,
+          -4.9
+        ]
+      }
+    ]
+  },
+  "anchors": {
+    "Wete": {
+      "geoNames": "https://www.geonames.org/148842/wete.html",
+      "lat": -5.05589,
+      "lon": 39.72938,
+      "historicalLabel": "WETI",
+      "historicalLabelXY": [
+        1305,
+        2152
+      ],
+      "modernPointXY": [
+        1319.0,
+        2135.6
+      ],
+      "oldRegionalAtlasXY": [
+        260.76,
+        149.493
+      ]
+    },
+    "Mesali Island": {
+      "geoNames": "https://www.geonames.org/154140/mesali-island.html",
+      "lat": -5.24006,
+      "lon": 39.60406,
+      "historicalLabel": "Misale",
+      "historicalLabelXY": [
+        810,
+        2930
+      ],
+      "modernPointXY": [
+        798.4,
+        2908.9
+      ],
+      "oldRegionalAtlasXY": [
+        230.763,
+        193.477
+      ]
+    },
+    "Fundo Island": {
+      "geoNames": "https://www.geonames.org/159984/fundo-island.html",
+      "lat": -5.05,
+      "lon": 39.65,
+      "historicalLabel": "FUNDU",
+      "historicalLabelXY": [
+        973,
+        2132
+      ],
+      "modernPointXY": [
+        983.5,
+        2113.4
+      ],
+      "oldRegionalAtlasXY": [
+        241.759,
+        148.087
+      ]
+    },
+    "Chake Chake": {
+      "geoNames": "https://www.geonames.org/160677/chake-chake.html",
+      "lat": -5.24586,
+      "lon": 39.76659,
+      "historicalLabel": "CHAKI CHAKI",
+      "historicalLabelXY": [
+        1532,
+        2916
+      ],
+      "modernPointXY": [
+        1485.1,
+        2928.4
+      ],
+      "oldRegionalAtlasXY": [
+        269.667,
+        194.862
+      ],
+      "transcription": "CHAKI [C]HAKI",
+      "note": "The blue sheet boundary obscures the beginning of the second word. Chaki Chaki appears among GeoNames 160677 variants."
+    }
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "USGS_ISID": 319151
+    },
+    {
+      "layer": 0,
+      "USGS_ISID": 329771
+    },
+    {
+      "layer": 0,
+      "USGS_ISID": 329767
+    },
+    {
+      "layer": 0,
+      "USGS_ISID": 329761
+    },
+    {
+      "layer": 0,
+      "USGS_ISID": 329742
+    },
+    {
+      "layer": 0,
+      "USGS_ISID": 329739
+    },
+    {
+      "layer": 0,
+      "USGS_ISID": 329746
+    },
+    {
+      "layer": 0,
+      "USGS_ISID": 329774
+    },
+    {
+      "layer": 0,
+      "USGS_ISID": 329757
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 52014
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 52016
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 51995
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 51818
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 51843
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 51745
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 52001
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 51988
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 51996
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 51943
+    },
+    {
+      "layer": 1,
+      "USGS_ISID": 52177
+    }
+  ],
+  "sources": {
+    "historic": "https://commons.wikimedia.org/wiki/File:Survey_of_Pemba_Island,_Zanzibar_Protectorate._Diagram_of_Pemba_Island_(WOOS-10-1).jpg",
+    "modern": "https://www.arcgis.com/home/item.html?id=6225f763b397489887ea3c9b99d1d283",
+    "service": "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/Global_Islands/FeatureServer/",
+    "credit": "USGS Global Islands, Sayre et al. (2018), USGS linework derived from 2014 Landsat imagery. Selected polygons transformed for comparison.",
+    "dataset": "https://www.usgs.gov/publications/global-islands",
+    "article": "https://doi.org/10.1080/1755876X.2018.1529714",
+    "dataTerms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "publicDomain": "https://www.aag.org/wp-content/uploads/2021/12/A_New_Map_of_Global_Islands_lo-1.pdf",
+    "geonames": "https://download.geonames.org/export/dump/TZ.zip",
+    "geoNamesLicense": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "originalHash": "cca8fcbe7761e5c8cf9ee8be08c7dd72247ed0a996feefe66d8667150f163ea4"
+}

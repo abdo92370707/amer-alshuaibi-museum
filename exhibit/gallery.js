@@ -30,7 +30,7 @@ function galleryHTML({ar,pick,btn,round,t,n,link}){
  </section>`;
 }
 
-function mountGallery({page,hash,listen,open,href}){
+function mountGallery({page,hash,listen,open,href,sound}){
  const photos=catalogue.photos, count=photos.length;
  const $=s=>document.querySelector(s), stage=$('.rotunda'),hall=$('.hall'),circle=$('.circle');
  const walls=Array.from(circle.children);
@@ -60,6 +60,7 @@ function mountGallery({page,hash,listen,open,href}){
  }
  function present(update=true){
    const i=bounded(step),p=photos[i],k=+ar;
+   sound.place(i===11?'market':i>=8?'shore':'wadi');
    const pos='view-'+(i+1);
    clearTimeout(timer);
    illuminate(i,true);

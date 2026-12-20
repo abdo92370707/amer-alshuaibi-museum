@@ -14,6 +14,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
 parser.add_argument('--engine', choices=['chrome', 'chromium', 'webkit', 'firefox'], default='chrome')
 parser.add_argument('--shots', type=Path)
+parser.add_argument('--suite', choices=['all', 'original', 'heritage'], default='all')
+parser.add_argument('--match', action='append', help='Run scenarios whose names contain one of these strings')
 args = parser.parse_args()
 if args.shots:
     args.shots.mkdir(exist_ok=True, parents=True)
@@ -50,6 +52,8 @@ def expect(ok, message):
 
 
 def test(browser, name, fn, *, touch=False, motion='reduce', js=True):
+    if args.match and not any(s.casefold() in name.casefold() for s in args.match):
+        return
     size = {'width': 390, 'height': 844} if touch else {'width': 1366, 'height': 850}
     t = browser.new_page(viewport=size, reduced_motion=motion, java_script_enabled=js,
                          has_touch=touch, is_mobile=touch and args.engine != 'firefox')
@@ -70,7 +74,7 @@ def test(browser, name, fn, *, touch=False, motion='reduce', js=True):
     t.external = outside
     try:
         fn(t)
-        if name != 'performance player':
+        if name not in ('performance player', 'soundscapes and external performance'):
             expect(not outside, f'Unexpected third-party requests: {outside}')
         print('PASS', name, flush=True)
     except Exception as exc:
@@ -154,7 +158,8 @@ def dock(t):
         t.set_viewport_size({'width':w, 'height':h})
         for name in ['index.html', 'en.html', 'en-chapter-1.html', 'chapter-1.html']:
             goto(t, name)
-            t.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+            # The exhibition now continues below the chapter rail.
+            t.evaluate("document.querySelector('.rail').scrollIntoView({block:'end'})")
             t.wait_for_timeout(45)
             data = t.evaluate("""()=>{
               const box=dock.getBoundingClientRect(),rail=document.querySelector('.rail').getBoundingClientRect();
@@ -219,6 +224,57 @@ def search(t):
     expect(t.locator('.list article:visible').get_attribute('id') == 'q3', 'source question in index')
 
 
+def early_search(t):
+    # Fetch the real interface first, then release it after a first-time visitor has typed.
+    pending = []
+    t.route('**/exhibit/visitor.js*', lambda route: pending.append((route, route.fetch())))
+    t.goto(base + 'search.html', wait_until='commit')
+    field = t.locator('[data-field]')
+    field.fill('طريق')
+    field.fill('الأغنام')
+    for request, response in pending:
+        request.fulfill(response=response)
+    expect(t.locator('.result').first.get_attribute('href') == 'jurisprudence.html#law-2',
+           'first typed query survives deferred scripts')
+    expect(field.input_value() == 'الأغنام', 'search text unchanged')
+
+
+def search_groups(t):
+    requested = []
+    t.on('request', lambda r: requested.append(r.url) if '/modules/find.js?' in r.url else None)
+    load(t, 'index.html')
+    expect(not requested, 'entrance has no search download')
+    goto(t, 'search.html')
+    field = t.locator('[data-field]')
+    field.fill('ب')
+    more = t.locator('[data-more]')
+    more.wait_for(state='visible')
+    expect(t.locator('.result').count() == 12, 'short first list')
+    more.focus()
+    t.keyboard.press('Enter')
+    expect(t.locator('.result').count() == 24, 'next twelve')
+    expect(t.evaluate('document.activeElement===document.querySelectorAll(".result")[12]'),
+           'focus goes to the first additional result')
+    expect(t.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), 'fits mobile display')
+    t.keyboard.press('Enter')
+    t.go_back()
+    expect(t.locator('.result').count() == 24 and field.input_value() == 'ب', 'Back restores expanded results')
+    t.click('header .lang')
+    expect(t.locator('.result').count() == 24, 'translation keeps the expanded list')
+    expect(len(requested) == 1, 'one index for the visit')
+    field.fill('437')
+    t.locator('.result').first.wait_for(state='visible')
+    expect(t.locator('.result').count() <= 12, 'new query resets expanded list')
+    field.fill('')
+    expect(not t.locator('.result').count() and not more.count(), 'clear the list')
+    # A partial offline copy may have lost its precomputed index.
+    t.route('**/exhibit/modules/find.js*', lambda route: route.abort())
+    load(t, 'en-search.html')
+    field.fill('مال المفقود')
+    expect(t.locator('.result').first.get_attribute('href') == 'en-jurisprudence.html#law-2',
+           'local fallback reaches the same record')
+
+
 def objects(t):
     load(t, 'chapter-2.html')
     command(t, 'find-map')
@@ -233,6 +289,7 @@ def objects(t):
     t.keyboard.press('+')
     expect(t.inner_text('.zoom output') == '1350%', 'keyboard zoom')
     t.keyboard.press('Escape')
+    t.wait_for_function("!document.querySelector('dialog').open", timeout=1500)
     expect(t.evaluate("document.activeElement.dataset.do==='find-map'"), 'return to chapter at point of departure')
     t.click('.clue a')
     expect(t.is_visible('#sheet-plate') and t.locator('.caseFile:visible').count()==1, 'plate selected')
@@ -275,6 +332,10 @@ def objects(t):
 
 
 def direct_entries(t):
+    load(t, 'biography.html#timeline')
+    expect(t.locator('#timeline.target article').count() >= 5, 'older timeline link reaches the biography')
+    load(t, 'index.html#selected-objects')
+    expect(t.locator('#selected-objects.target a').count() == 3, 'older collection link reaches the three entrance questions')
     # The URL identifies a view. Opening one should not hide the introduction
     # and controls or first scroll to an object and then jump back.
     t.add_init_script("""window.initialScroll=0;
@@ -327,11 +388,23 @@ def film(t):
     expect(t.evaluate('scrollY<2 && voice.paused && score.paused'), 'quiet direct entry')
     expect(t.is_visible('[data-scene="1"]') and not t.is_visible('.film.running'), 'reduced motion uses manual scenes')
     shot(t,'sea')
+    lights = t.is_visible('[data-do=filmLight]')
+    if lights:
+        t.locator('.windPower input').press('End')
+        command(t, 'filmLight')
+        expect(t.locator('.lightStudy').inner_text().strip() == 'الليل', 'evening light')
+        expect(t.locator('.windPower input').input_value() == '100', 'strong wind')
+        shot(t, 'night')
     command(t,'filmPlay')
     t.wait_for_function("parseFloat(document.querySelectorAll('.strip')[1].style.getPropertyValue('--progress'))>1")
     command(t,'filmPlay')
     t.click('header .lang')
     expect(t.is_visible('[data-scene="1"]') and t.is_visible('.film:not(.running)'), 'preserve paused scene across languages')
+    if lights:
+        expect(t.locator('.lightStudy').inner_text().strip() == 'Night', 'retain light across languages')
+        expect(t.locator('.windPower input').input_value() == '100', 'retain wind across languages')
+        command(t, 'filmLight')
+        expect(t.locator('.lightStudy').inner_text().strip() == 'Daylight', 'daylight')
     command(t,'filmNext')
     expect(t.is_visible('[data-scene="2"]'), 'advance')
     t.keyboard.press('ArrowLeft')
@@ -341,7 +414,8 @@ def film(t):
         expect(t.locator('.filmText section:visible').count()==1, 'exactly one active scene')
         expect(t.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), 'film width')
     t.click('.filmText section:visible a')
-    expect(t.url.endswith('en-recordings.html'), 'last scene leads to performances')
+    expect(t.url.endswith('en-homecoming.html'), 'last scene leads to the final listening room')
+    expect(t.locator('.farewell .oral a[href*="_QzGLRtiQdg"]').count() == 1, 'named farewell recording')
     t.go_back()
     expect(t.is_visible('[data-scene="5"]'), 'restore scene on Back')
     command(t,'ambience')
@@ -395,6 +469,8 @@ def preferences(t):
 
 
 def plain(t):
+    load(t, 'search.html')
+    expect(t.locator('.plainIndex a:visible').count()==28, 'browse every room without scripts')
     load(t, 'en-documents.html')
     expect(t.locator('.caseFile:visible').count()==4, 'all four records as plain HTML')
     load(t,'voyage.html')
@@ -409,18 +485,24 @@ def plain(t):
 
 try:
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel='chrome') if args.engine == 'chrome' else getattr(pw, args.engine).launch()
+        browser = pw.chromium.launch(channel='chrome', args=['--enable-unsafe-swiftshader']) if args.engine == 'chrome' else getattr(pw, args.engine).launch()
         print(args.engine, browser.version, flush=True)
-        test(browser, 'two narrators', sound)
-        test(browser, '24 touch layouts and resume', dock, touch=True)
-        test(browser, 'bilingual retrieval', search)
-        test(browser, 'source reading', objects, touch=True)
-        test(browser, 'direct entrances', direct_entries, touch=True)
-        test(browser, 'performance player', performance, touch=True)
-        test(browser, 'film', film, touch=True)
-        test(browser, 'WebGL fallback', fallback)
-        test(browser, 'motion and focus', preferences, touch=True, motion='no-preference')
-        test(browser, 'no scripts', plain, js=False)
+        if args.suite in ('original', 'all'):
+            test(browser, 'two narrators', sound)
+            test(browser, '24 touch layouts and resume', dock, touch=True)
+            test(browser, 'bilingual retrieval', search)
+            test(browser, 'early search entry', early_search, touch=True)
+            test(browser, 'search groups and offline fallback', search_groups, touch=True)
+            test(browser, 'source reading', objects, touch=True)
+            test(browser, 'direct entrances', direct_entries, touch=True)
+            test(browser, 'performance player', performance, touch=True)
+            test(browser, 'film', film, touch=True)
+            test(browser, 'WebGL fallback', fallback)
+            test(browser, 'motion and focus', preferences, touch=True, motion='no-preference')
+            test(browser, 'no scripts', plain, js=False)
+        if args.suite in ('heritage', 'all'):
+            from heritage_cases import exhibition_cases
+            exhibition_cases(browser, test, load, goto, command, shot, args.engine)
         browser.close()
 finally:
     server.shutdown()

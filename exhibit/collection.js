@@ -45,7 +45,7 @@ const performances=[
 // The publication day is shown in Muscat time, not the performance date.
 const publishedOn=(p,ar)=>{
  const month=+p.published.slice(5,7),day=+p.published.slice(-2),year=p.published.slice(0,4);
- const name=({1:['January','يناير'],2:['February','فبراير'],12:['December','ديسمبر']})[month][+ar];
+ const name=(ar?'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر':'January February March April May June July August September October November December').split(' ')[month-1];
  const stamp=(ar?'نُشر في ':'Published ')+day+' '+name+' '+year;
  return '<time datetime="'+p.published+'">'+(ar?stamp.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):stamp)+'</time>';
 };
@@ -58,7 +58,7 @@ const topicWords = {
  'jurisprudence#law-2':'الأغنام اغنام الأغنام الغنم غنم أغنامه الماشية the sheep flock missing family his family man question lost absent dependants dependents a buyer the judge reply price of livestock sheep sale مال الغائب بيع الوكيل أسرة الغائب مال المفقود نفقة النفقة عيال ثمن الأغنام قضية الغنم المفقود زوجة عيال الثالثة السؤال الثالث عائلة الغائب جواب القاضي مسألة الأغنام مواشي 436 437',
  'pemba#wete':'ويته ويتة Wete Weti ويتي ويتيه بيمبا Pemba الخريطة historical map',
  'poetry#excerpt-nizwa':'ريح الكوس الكوس الأشخرة شعر نشيد المحبين المحبّين المطوع wind Al Kaws song of the lovers Al Ashkharah',
- 'chapter-5#dates':'وفاة الشيخ الوفاة وفاة تاريخ الموت توفي تقييد خط يد 1908 1909 death manuscript date',
+ 'chapter-5#dates':'وفاة الشيخ الوفاة وفاة تاريخ الموت توفي تقييد خط يد 1908 1909 1896 1317 1326 1327 death manuscript date',
  'genealogy#lineage-text':'Amir Amer Alshuaibi Al Shuaibi al-shuaybi al-shu’aibi الشعيبي الشعيبى بن خلفان نسب العائلة',
  'biography':'الشيخ عامر بن سليمان بن خلفان الشعيبي سيرة الشيخ المطوع حلفا حلفاء Alshuaibi Amir Amer biographical timeline',
  'atlas#place-kishkash':'كشكاش كشكش كيشكاش kishkash keshkash',
@@ -79,6 +79,7 @@ function collections(ui){
    <div class="objectSource"><span>${pick(d.origin)}</span>
    ${out(recordSource(d),printed?t('Printed page ','ص ')+n(d.folio)+' · PDF '+n(d.folio+1):t('Source & rights','المصدر والحقوق'))}
    ${printed?`<small>${t('Detail of the printed edition. The Sheikh’s handwriting has not been established.','تفصيل من الطبعة المنشورة، ولا يثبت أنّ الأصل بخطّ الشيخ.')}</small>`:''}</div>
+   ${btn('citeObject-doc'+d.id,icon('copy')+t('Copy citation','نسخ الإحالة'),'citeBtn')}
    ${mode?'':action(d.link,pick(d.cta),d.target)}</div>`;
  };
  function documents(){
@@ -103,9 +104,12 @@ function collections(ui){
     <div class="refs">${out(printedLink(436),t('Question · p. 436','السؤال · ص ٤٣٦'))}${out(printedLink(437),t('Reply · p. 437','الجواب · ص ٤٣٧'))}</div></div>`;
  }
  function dates(){
-   return `<div class="twoDates"><div><b>${n(1908)}</b><p>${t('The entry for his teacher in the Dictionary lists Amer among his pupils with this year. Al-Araimi gives July 1908, the date the museum favours.','يذكر «معجم القضاة العمانيين» هذه السنة إلى جانب اسم عامر بين تلامذة شيخه السَمَي. ويورد العريمي يوليو ١٩٠٨م، وهو ما يرجّحه المتحف.')}</p>${refs('lexicon','atheer')}</div>
-   <div><b>${n(1909)}</b><p>${t('The biographical entry for Amer himself in the Dictionary of Omani Judges gives this year. We retain the discrepancy.','تَرِد هذه السنة في ترجمة الشيخ عامر نفسه في «معجم القضاة العمانيين». نُبقي هذا الاختلاف ظاهرًا للقارئ.')}</p>${ref('lexicon')}</div></div>
-   <p>${t('The entry for Amer in Atheer reproduces a handwritten note. Its manuscript is not held here.','في ترجمة عامر بمقال أثير صورة التقييد. المخطوطة ليست في حوزة المتحف.')}</p>${out(catalogue.urls.atheer,t('View the note in Atheer','شاهد التقييد في أثير'))}`;
+   return `<div class="twoDates"><div><b>${n(1908)}</b><p>${t('The entry for his teacher in the Dictionary of Omani Judges (vol. II, p. 58) dates Amer’s death to this year. Al Shabiba and Al-Araimi both give July 1908. The museum follows this reading.','في ترجمة معلّمه في «معجم القضاة العمانيين» (ج٢، ص ٥٨) جاء بعد اسم عامر تاريخ وفاته سنة ١٣٢٦هـ / ١٩٠٨م. وتذكر الشبيبة والعريمي شهر يوليو من تلك السنة. وهي الرواية التي يرجّحها المتحف.')}</p>
+   <div class="refs">${out(teacherEntry,t('Teacher · p. 58','المعلّم · ص ٥٨'))}${out(familySourceURL,t('Al Shabiba','الشبيبة'))}${ref('atheer')}</div></div>
+    <div><b>${n(1909)}</b><p>${t('In the same volume, Amer’s own entry on page 28 gives a different year. This date also appears in al-Saadi’s dictionary of jurists.','وفي الجزء نفسه، تذكر ترجمة الشيخ عامر في الصفحة ٢٨ سنة ١٣٢٧هـ / ١٩٠٩م. وتَرِد هذه السنة أيضًا في «معجم الفقهاء والمتكلمين الإباضية» للسعدي.')}</p><div class="refs">${out(judgesEntry,t('Amer · p. 28','عامر · ص ٢٨'))}${out('https://pdf.ibadi.net/1727/01.pdf#page=549',t('Jurists · p. 222','الفقهاء · ص ٢٢٢'))}</div></div></div>
+    <p>${t('Page 17 of the 2009 Diwan reports an earlier year. It pairs 1317 AH with 1896 CE. These years do not correspond. We leave the printed dates as they stand.','وتنقل مقدّمة الديوان في طبعة ٢٠٠٩م تاريخًا أسبق. تجمع الصفحة ١٧ بين ١٣١٧هـ و١٨٩٦م، وهما تاريخان لا يتوافقان. نقلناهما كما طُبعا.')}</p>
+    ${action('library',t('Read the introduction · p. 17','راجع المقدّمة · ص ١٧'),'d17')}
+    <p>${t('Al-Araimi reproduces a handwritten note in Atheer. Its manuscript is not held here.','نشر العريمي في أثير صورة تقييد بخط اليد. لا يحتفظ المتحف بأصل المخطوطة.')}</p>${out(catalogue.urls.atheer,t('See the note in Atheer','شاهد التقييد في أثير'))}`;
  }
  // Keep the family text intact. The two readings are editorial glosses.
  function wind(){
@@ -117,7 +121,8 @@ function collections(ui){
    return `<div class="stanza"><blockquote lang="ar" dir="rtl">${layers.map((_,i)=>'<span data-couplet="'+i+'">'+lines.slice(2*i,2*i+2).join('<br>')+'</span>').join('')}</blockquote>
     <div class="readingSteps" role="group" aria-label="${t('Explore the verse','تأمّل الأبيات')}">${layers.map(([label],i)=>btn('verse-'+i,label,'pill')).join('')}</div>
     <div class="gloss" aria-live="polite">${layers.map(([,meaning],i)=>'<p data-gloss="'+i+'">'+meaning+'</p>').join('')}</div></div>
-    <div class="refs">${ref('nizwa')}${out(catalogue.poems.find(p=>Number(p.page)===121).url,t('The Diwan · p. 121','الديوان · ص ١٢١'))}</div>
+    ${sourceTools('verse1',ui)}
+    <div class="refs">${ref('nizwa')}${out('https://lib.ibadi.net/books/2443/p/122',t('Lines in the Diwan · p. 122','موضع الأبيات في الديوان · ص ١٢٢'))}</div>
     <div class="actions">${action('poetry',t('Read both excerpts','اقرأ المقطوعتين'),'excerpt-nizwa')}</div>`;
  }
  function chapterPiece(i){
@@ -128,7 +133,7 @@ function collections(ui){
     case 1:return `<div class="clue">${btn('find-map',icon('plus')+t('Find WETI on the survey','اعثر على ويتة في الخريطة'),'action')}${path('plate',t('WETI in print','ويتة في كتاب'))}</div>`;
     case 2:return fold('answer',t('How did the judge reply?','كيف أجاب الشيخ؟'),reply()+path('reply',t('Examine the printed line','افحص السطر في قاعة الوثائق')));
     case 3:return fold('wind',t('Follow the wind through the verse','تتبّع الريح في الأبيات'),wind());
-    case 4:return fold('dates',t('Why are two years recorded?','لماذا اختلف تاريخ الوفاة؟'),dates());
+    case 4:return fold('dates',t('Why do the dates differ?','لماذا اختلف تاريخ الوفاة؟'),dates());
    }
  }
  // The current recording owns the fragment. Assigning the same URL to a
@@ -146,11 +151,81 @@ function collections(ui){
      </div>
      <div class="editionInfo">${publishedOn(current,ar)} <span dir="ltr">${timer(current.seconds)}</span></div>
      <div class="videoLinks">${out('https://www.youtube.com/watch?v='+current.id,t('Watch on YouTube','شاهد على يوتيوب'))}${out(current.url,t('Read in the Diwan · p. ','اقرأ في الديوان · ص ')+n(current.page))}</div>
-     <p class="privacy">${t('The channel supplies the performances. Opening its player connects to YouTube and pauses the museum soundtrack. The channel does not identify the singer or the performance date in the video description.','من قناة الديوان. لم يرد اسم المؤدّي أو تاريخ الأداء في وصف التسجيل. عند فتح المشغّل يتصل المتصفح بيوتيوب ويتوقّف صوت المتحف مؤقتًا.')}</p>${ref('family')}</section>
+     <p class="privacy">${t('The channel supplies the performances. Opening its player connects to YouTube and pauses the museum soundtrack. The channel does not identify the singer or the performance date in the video description.','من قناة الديوان. لم يرد اسم المؤدّي أو تاريخ الأداء في وصف التسجيل. عند فتح المشغّل يتصل المتصفح بيوتيوب ويتوقّف صوت المتحف مؤقتًا.')}</p>${ref('family')}${action('library',t('On the reading desk','على طاولة القراءة'),'d'+current.page)}${sourceTools('track'+current.page,{btn,t})}</section>
      <nav class="takes" aria-label="${t('Recordings','التسجيلات')}">${performances.map((p,i)=>link('recordings',`<small>${count(i)}</small><span>${mediaTitle(p,ar)}</span><small>${t('p. ','ص ')}${n(p.page)}</small>${icon('audio')}`,'take'+(current===p?' on':''),'track-'+p.page)).join('')}</nav>
     </div>
     <noscript><style>.takes{display:none}</style><div class="plainAudio">${performances.map(p=>'<article'+(p===current?'':' id="track-'+p.page+'"')+'><h2>'+mediaTitle(p,ar)+'</h2>'+out('https://www.youtube.com/watch?v='+p.id,t('On YouTube','على يوتيوب'))+'　'+out(p.url,t('Page ','صفحة ')+n(p.page))+'</article>').join('')}</div></noscript>
-    ${action('poetry',t('Return to the Diwan','العودة إلى الديوان'))}`;
+    ${action('family',t('More voices from the family channel','مزيد من أصوات قناة الديوان'),'listening')}${action('poetry',t('Return to the Diwan','العودة إلى الديوان'))}`;
  }
  return {documents,recordings,chapterPiece,reply,entry};
+}
+
+
+// Four marginal readings. Keep the inherited text intact, including every space
+// and diacritic. The snippets from the printed edition identify readings only.
+const windWords=[
+ ['يا',['A voice turned towards the sea','نداء إلى البحر'],['In the family text, “yā” stands on its own. The editor prints it joined to the name of the wind on pp. 21 and 26. In the song on p. 122, an initial “wa” carries the call on from the preceding lines.','استقلّت «يا» في نصّ الأسرة. وُصلت باسم الريح في الصفحتين ٢١ و٢٦ من الديوان. وفي النشيد على الصفحة ١٢٢ تقدّمتها واو، فكأنّ النداء يأتي على نَفَس ما قبله.'],[21,26,122]],
+ ['ورثمين',['The first drops','أوّل المطر'],['The editor hears the beginning of rain in this word. Picture the moisture left between stones. The poet gives his messenger a way through the mountains.','يربط المحقّق اللفظة بالطلّ وأوّل المطر. تخيّل بللًا خفيفًا يتركه الهواء بين الحجارة. كأنّ الشاعر يفتح لرسوله دربًا بين الجبال.'],[26,122]],
+ ['إلى',['Just before sleep','على حافّة النوم'],['The third half-line begins with “idhā” on p. 21, with “ilā” on pp. 26 and 122. The family text also has “ilā”. In the editor’s note, the people the wind may find are still drifting off to sleep.','تبدأ العبارة في الصفحة ٢١ بلفظ «اذا»، وفي الصفحتين ٢٦ و١٢٢ بلفظ «إلى»، كما في رواية الأسرة. وعن «غفاي» يشرح المحقّق أنهم في أوّل النعاس، قبل أن يستغرقوا في النوم.'],[21,26,122]],
+ ['زقري',['A call almost unheard','صوتٌ يكاد يخفى'],['How softly can a wind call? The editor describes a voice slowed and softened so that those who would reproach the lovers might not hear. Return to the first word and try reading the lines again in that voice.','كيف تُنادي الريح برفق؟ يشرح المحقّق أنّ الشاعر يريد لصوتها أن يتمهّل ويتذلّل حتى لا يشعر به العاذلون. عُد إلى أوّل النداء وجرّب أن تقرأه بهذا الصوت.'],[26,122]]
+];
+function closeReading({ar,t,pick,n,action,link,btn,ref,out}){
+ const poem=catalogue.verses[1].split('<br>').map((line,i)=>{
+  const word=windWords[i][0];
+  if(!line.startsWith(word+' '))throw Error('Check the text of the Kaws verse');
+  return `<span><a data-ink="${i}" href="#margin-${i}" aria-controls="margin-${i}">${word}</a>${line.slice(word.length)}</span>`;
+ }).join('');
+ const flourish=`<svg viewBox="0 0 440 88" preserveAspectRatio="none" class="mist" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".75">${Array.from({length:12},(_,i)=>`<path d="M-6 ${44+i*3} Q64 ${12+i*4} 141 ${40+i} T268 ${32+i*2} C347 ${6+i*5} 397 ${72-i*3} 452 ${35+i*2}"/>`).join('')}</svg>`;
+ const set=[['21','يالكوس','اذا'],['26','يالكوس','إلى'],['122','ويالكوس','إلى']];
+ return `<section class="windLeaf" id="excerpt-nizwa">
+  <div class="poemSide" id="one-word">
+   <div class="over">${t('Song of the Lovers　/　Family wording','نشيد المحبّين　/　برواية الأسرة')}</div>
+   <h2>${t('A message for the wind','رسالةٌ تحملها الريح')}</h2>
+   <p>${t('Choose a marked word to follow the editor’s notes.','اختر كلمةً تحتها خط لتقرأ في حواشي الديوان.')}</p>
+   <blockquote dir="rtl" lang="ar">${poem}</blockquote>
+   ${ar?'':`<p>Amer calls on the Kaws wind from Al Ashkharah and asks it to rouse the beloved.</p>`}
+   <div class="refs">${ref('nizwa')}${link('atlas',t('Al Ashkharah','الأشخرة'),'ref','places-in-verse')}</div>${sourceTools('verse1',{btn,t})}
+  </div>
+  <div class="marginNotes">
+   <div aria-live="polite" aria-atomic="true">
+    ${windWords.map(([word,name,copy,pages],i)=>`<article id="margin-${i}">
+      <div class="folioTop"><span>${t('Museum reading · Diwan, 2009','قراءة المتحف · ديوان ٢٠٠٩')}</span><bdi>${n(i+1)} / ${n(4)}</bdi></div>
+      <div lang="ar" dir="rtl" class="inkWord">${word}</div>${flourish}
+      <h3>${pick(name)}</h3>
+      <p>${pick(copy)}</p>
+      <div class="marginCites">${pages.map(x=>out(leafLink('d',x),t('p. ','ص ')+n(x))).join('')}</div></article>`).join('')}
+   </div>
+   <div class="marginPager" hidden>${btn('inkBack',icon('back')+t('Previous','السابق'),'backLink')}${btn('inkNext',t('Next word','الكلمة التالية')+icon('arrow'),'backLink')}</div>
+  </div></section>
+  <details class="variantsTable" id="variants">
+   <summary>${t('Three appearances in a single edition','ثلاثة مواضع في طبعة واحدة')}</summary>
+   <p>${t('Compare the opening and the start of the third half-line. These short readings follow the printed spelling, without vocalisation. They do not establish a preferred version.','قارن أوّل النداء وبداية الشطر الثالث. أثبتنا الكلمات القصيرة هنا برسمها في المطبوع دون ضبط، ولا نرجّح روايةً على أخرى.')}</p>
+   <table><thead><tr><th scope="col">${t('Diwan','الديوان')}</th><th scope="col">${t('Call','النداء')}</th><th scope="col">${t('Third half-line','الشطر الثالث')}</th></tr></thead>
+    <tbody>${set.map(([pg,a,b])=>`<tr><th scope="row">${out(leafLink('d',pg),t('p. ','ص ')+n(pg))}</th><td lang="ar" dir="rtl">${a}</td><td lang="ar" dir="rtl">${b}</td></tr>`).join('')}</tbody></table>
+   ${action('library',t('Read at the library desk','افتح طاولة القراءة'),'d122')}
+  </details>`;
+}
+function mountWords({main,on,section}){
+ const words=Array.from(main.querySelectorAll('[data-ink]')),notes=Array.from(main.querySelectorAll('.marginNotes article'));
+ if(!words.length)return;
+ const page=main.querySelector('.marginPager'),sheet=main.querySelector('.marginNotes');
+ let chosen=Number(section.match(/^margin-([0-3])$/)?.[1]??history.state?.windWord??1);
+ function select(i,reveal){
+  chosen=i;
+  notes.forEach((note,j)=>{note.hidden=i!==j;words[j].setAttribute('aria-current',String(i===j))});
+  if(reveal){
+   history.replaceState({...history.state,windWord:chosen},'');
+   const box=sheet.getBoundingClientRect();
+   if((box.bottom>innerHeight&&box.top>innerHeight*.3)||box.top<0)sheet.scrollIntoView({block:box.height>innerHeight?'start':'center'});
+  }
+ }
+ page.hidden=false;select(chosen,false);
+ for(const w of words)on(w,'click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();select(+w.dataset.ink,true);
+ });
+ on(page,'click',e=>{
+  const op=e.target.closest('button')?.dataset.do;
+  if(op)select((chosen+(op==='inkNext'?1:3))%4,true);
+ });
 }

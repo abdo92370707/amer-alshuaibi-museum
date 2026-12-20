@@ -86,6 +86,7 @@ with sync_playwright() as pw:
         route('en-weti');cmd('look-plate');cmd('plus');shot('plate');cmd('close')
     def search():
         route('en-search');tab.fill('[data-field]','وِيتَة')
+        tab.locator('.result').first.wait_for(state='visible')
         check(tab.locator('.result').count()>=3,'Arabic diacritic search in English')
         click('.result');tab.go_back()
         check(tab.input_value('[data-field]')=='وِيتَة','restore search')
@@ -125,7 +126,7 @@ with sync_playwright() as pw:
               if(document.documentElement.scrollWidth>innerWidth+1||!document.querySelector('h1')||document.dir!==(ar?'rtl':'ltr'))
                  bad.push([key,ar,document.documentElement.scrollWidth]);
               }return bad}""")
-            check(not bad,'48 layouts at '+str(width)+'px '+str(bad))
+            check(not bad,str(tab.evaluate('pages.length * 2'))+' layouts at '+str(width)+'px '+str(bad))
         size(390,844);route('index');shot('arphone');cmd('menu');shot('navphone');click('dialog a[href="archive.html"]')
         check(not tab.locator('dialog').is_visible(),'mobile menu selection')
         route('en');shot('enphone');route('en-poetry');shot('poetryphone');route('en-pemba');cmd('look-map');shot('mapphone');cmd('close')

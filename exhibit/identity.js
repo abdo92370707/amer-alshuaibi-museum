@@ -8,6 +8,13 @@ const drawings = [
 ];
 const illustration=i=>`<svg class="etch" viewBox="0 0 60 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${drawings[i]}</svg>`;
 const marks={
+ arch:'<path d="M2 21h20M4 20V5h16v15M7 20v-7q0-3 5-6 5 3 5 6v7M4 3h16M5 13h3m8 0h3"/>',
+ compass:'<circle cx="12" cy="12" r="9.5"/><path d="m16.5 6-2.6 7.6L7 18l3-8z"/>',
+ turnL:'<path d="M18 18v-5q0-4-4-4H5m4-4L5 9l4 4"/>',
+ turnR:'<path d="M6 18v-5q0-4 4-4h9m-4-4 4 4-4 4"/>',
+ up:'<path d="m6 14 6-6 6 6"/>',down:'<path d="m6 10 6 6 6-6"/>',
+ save:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+ share:'<path d="M12 15V3m-4 4 4-4 4 4M5 11H3v10h18V11h-2"/>',
  arrow:'<path d="M2 12h20m-7-7 7 7-7 7"/>',
  back:'<path d="M22 12H2m7-7-7 7 7 7"/>',
  ext:'<path d="M5 19 19 5M6 5h13v13"/>',

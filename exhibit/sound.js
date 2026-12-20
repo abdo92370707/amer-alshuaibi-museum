@@ -2,46 +2,20 @@
 // owns a player, so replacing a view cannot tear down a playing track.
 function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
  const music=$('#score'),voice=$('#voice');
- let ctx,scoreMix,air,sea,land,ambient=false,setting=Math.max(0,Math.min(100,Number(get('volume')??24)||0))/100;
+ let ctx,scoreMix,sceneScale=1,queued=false,entered,manualBed=null,ambient=false,setting=Math.max(0,Math.min(100,Number(get('volume')??24)||0))/100;
  let chosen=get('guide'), locale=chosen==='ar'||chosen==='en'?chosen:document.documentElement.lang;
  let generation=0,dismissed=false,waiting=false,requests={},position=0,context='home',resume=[],held=null;
- const track=()=>guideTracks[locale];
+ const rehearsals=new Map();
+ let selection=0;
+ const track=()=>rehearsals.get(locale)||guideTracks[locale];
  const direct=local||!window.fetch||!window.AudioContext||'webkitShowPlaybackTargetPicker' in voice;
- const fallback=[];
- let fade=0,fadeTo='',directRetry=false,showResume=false,loadPosition,confirmPosition;
+ const rates=[.8,1,1.2,1.5];
+ let speed=rates.includes(+get('speed'))?+get('speed'):1;
+ voice.defaultPlaybackRate=speed;voice.playbackRate=speed;
+ let directRetry=false,showResume=false,loadPosition,confirmPosition;
  // currentTime can be zero or belong to the previous language while a clip loads.
  let pending=false;
  const clock=()=>pending?position:voice.currentTime;
- // When Web Audio is unavailable, these two small renders are played through
- // native media elements. Their envelopes crossfade without restarting each view.
- function renderedBeds(){
-   if(fallback.length)return;
-   for(const name of ['grove','ocean']){
-     const clip=new Audio();clip.preload='none';clip.loop=true;clip.volume=0;clip.src=press+name+'.mp3';
-     clip.addEventListener('error',report);fallback.push(clip);
-   }
- }
- function nativeMix(vol,water){
-   if(!fallback.length)return;
-   const desired=water?[0,vol]:[vol,0],key=desired.join(':');
-   if(!ambient||document.hidden){
-     cancelAnimationFrame(fade);fadeTo='';
-     for(const clip of fallback){clip.pause();clip.volume=0}
-     return;
-   }
-   if(fadeTo===key)return;
-   fadeTo=key;cancelAnimationFrame(fade);
-   const start=performance.now(),before=fallback.map(c=>c.volume);
-   for(const clip of fallback)if(clip.paused)clip.play().catch(e=>{
-     if(e.name!=='AbortError'){ambient=false;report();paint()}
-   });
-   function frame(now){
-     const q=Math.min(1,Math.max(0,(now-start)/530));
-     fallback.forEach((clip,i)=>clip.volume=before[i]+q*(desired[i]-before[i]));
-     if(q<1)fade=requestAnimationFrame(frame);
-   }
-   fade=requestAnimationFrame(frame);
- }
  const cue=()=>Math.max(0,track().times.filter(x=>x<=clock()+.02).length-1);
  const sounding=()=>waiting||!voice.paused;
  const report=()=>{
@@ -56,36 +30,41 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
        scoreMix=gain;music.volume=1;
      }
    }
-   if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(report);
+   if(!document.hidden&&(ctx.state==='suspended'||ctx.state==='interrupted'))ctx.resume().catch(report);
  }
- function bed(){
-   setup();if(air)return;
-   const buffer=ctx.createBuffer(1,ctx.sampleRate*8,ctx.sampleRate),data=buffer.getChannelData(0);
-   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
-   air=ctx.createBufferSource();air.buffer=buffer;air.loop=true;
-   function layer(kind,hz,gain,speed,amount){
-     const filter=ctx.createBiquadFilter(),lfo=ctx.createOscillator(),level=ctx.createGain(),swell=ctx.createGain(),out=ctx.createGain();
-     filter.type=kind;filter.frequency.value=hz;filter.Q.value=.65;
-     level.gain.value=gain;lfo.frequency.value=speed;swell.gain.value=amount;out.gain.value=0;
-     air.connect(filter).connect(level).connect(out).connect(ctx.destination);
-     lfo.connect(swell).connect(level.gain);lfo.start();return out.gain;
-   }
-   sea=[layer('lowpass',760,.42,.102,.32),layer('bandpass',1800,.07,.096,.063)];
-   land=[layer('lowpass',460,.28,.074,.14),layer('bandpass',2700,.034,.192,.015),layer('bandpass',4700,.018,1.8,.009)];
-   air.start();
+ const soundField=createSoundField({local,getContext:()=>{setup();return ctx},fail:()=>{
+  ambient=false;manualBed=null;report();paint();
+ }});
+ function currentBed(){
+  if(manualBed!==null)return manualBed;
+  if(context==='tour')return [0,0,2,1,1,3][cue()]??0;
+  return placeBed(context);
+ }
+ function mood(){
+  const i=currentBed(),p=current();if(!p)return;
+  const label=$('[data-now-sound]');if(label)label.textContent=atmospheres[i][1][+p.ar];
+  all('.soundStudies [data-do^="sample-"]').forEach((b,k)=>{
+   const selected=ambient&&k===i;
+   if(b.getAttribute('aria-pressed')===String(selected))return;
+   b.setAttribute('aria-pressed',String(selected));$('.round',b).innerHTML=icon(selected?'pause':'play');
+  });
  }
  function mix(){
    const vol=setting*(sounding()?.19:1);
    if(scoreMix)scoreMix.gain.setTargetAtTime(vol,ctx.currentTime,.085);
    else music.volume=vol;
-   const water=['home','chapter-2','chapter-4','pemba','weti','atlas','ocean','shore','beach','gallery'].includes(context);
-   nativeMix(vol,water);
-   if(!air)return;
-   for(const [group,factor] of [[land,water?0:1],[sea,water?1:0]]){
-     for(const target of group)target.setTargetAtTime(ambient&&factor?vol*.72:0,ctx.currentTime,ambient?.42:.045);
+   music.muted=setting===0;
+   // A room may choose its exhibit during mount. Commit the final choice once per event.
+   if(!queued){
+    queued=true;queueMicrotask(()=>{
+     queued=false;
+     const gain=setting*(sounding()?.19:1)*(music.paused?.97:.56)*sceneScale;
+     soundField(currentBed(),Math.min(gain,1),ambient,!!held||document.hidden);
+    });
    }
+   mood();
  }
- function place(key){context=key;mix()}
+ function place(key,scale=1){context=key;sceneScale=scale;manualBed=null;mix()}
  function play(el){
    if(el===music){
      if(!music.hasAttribute('src'))music.src=music.dataset.src;
@@ -110,6 +89,7 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
      if(loadPosition)voice.removeEventListener('loadedmetadata',loadPosition);
      if(confirmPosition)voice.removeEventListener('seeked',confirmPosition);
      if(changed)voice.src=url;
+     voice.playbackRate=speed;
      const at=position;
      let retries=2;
      // Some WebKit backends report the requested time at loadedmetadata, then
@@ -141,7 +121,7 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
      else voice.pause();
      paint();
    }
-   if(direct||directRetry){start(item.src);return}
+   if(direct||directRetry||item.private){start(item.src);return}
    paint();
    requests[locale]??=fetch(item.src).then(r=>{if(!r.ok)throw Error();return r.blob()})
     .then(data=>URL.createObjectURL(data)).catch(()=>item.src);
@@ -170,6 +150,7 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
    $('[data-duration]').textContent=timer(track().seconds);
    const image=$('#tourImage img'),lang=+p.ar;
    if(image.dataset.cue===String(i)&&image.dataset.audio===locale)return;
+   mix();
    image.dataset.cue=String(i);image.dataset.audio=locale;
    const photo=catalogue.photos[[4,2,3,8,10,1][i]];
    if(image.getAttribute('src')!==photo.image)image.src=photo.image;
@@ -193,25 +174,64 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
    mix();const {t}=p,active=!music.paused||sounding()||ambient,show=!dismissed&&p.key!=='tour'&&(sounding()||(!voice.ended&&(showResume||clock()>.05)));
    $('[data-sound]').textContent=active?t('Sound on','الصوت يعمل'):t('Sound off','الصوت مغلق');
    $('.sound').classList.toggle('playing',active);
-   $('.sound').setAttribute('aria-label',$('[data-sound]').textContent+' · '+t('Sound settings','إعدادات الصوت'));
+   $('.sound').setAttribute('aria-label',$('[data-sound]').textContent+' · '+t('Sound and reading settings','إعدادات الصوت والقراءة'));
    for(const [cmd,playing,name] of [['music',!music.paused,t('music','الموسيقى')],['waves',ambient,t('place sounds','أجواء المكان')],['narrate',sounding(),t('narration','السرد')]]){
      all('[data-do="'+cmd+'"]').forEach(b=>{
        b.innerHTML=icon(playing?'pause':'play');b.title=(playing?t('Pause ','إيقاف '):t('Play ','تشغيل '))+name;
        b.setAttribute('aria-label',b.title);
      });
    }
+   all('[data-do="ambience"]').forEach(b=>b.setAttribute('aria-pressed',String(ambient)));
+   all('.audioChoice [data-do]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.do.slice(6))===speed)));
    all('[data-volume]').forEach(b=>b.value=setting*100);
    all('.languageBar button').forEach(b=>{
      b.lang=b.dataset.do.slice(-2);b.setAttribute('aria-pressed',String(b.lang===locale));
    });
-   all('[data-guide]').forEach(s=>s.textContent=track().name+' · '+timer(track().seconds));
+   all('[data-guide]').forEach(s=>s.textContent=(track().private?t('Private rehearsal','تجربة محلية'):track().name)+' · '+timer(track().seconds));
    dock.hidden=!show;
    if($('.invitation .listen'))$('.invitation .listen').hidden=show;
    updateTime();
  }
+ function rehearse({t}){
+   const panel=$('#audition');if(!local||!panel)return;
+   panel.hidden=false;
+   const input=$('#localGuide'),forget=$('#clearGuides'),status=$('#guideStatus');
+   function present(){
+    const list=Array.from(rehearsals.keys()).map(l=>l==='ar'?t('Arabic','العربية'):t('English','الإنجليزية'));
+    forget.hidden=!list.length;
+    status.textContent=list.length?t('Private rehearsal · ','تجربة محلية · ')+list.join(' / '):t('Using published guides.','الدليلان المنشوران قيد الاستخدام.');
+   }
+   function resetVoice(l){
+    resume=resume.filter(a=>a!==voice);if(held)held.guide=false;
+    generation++;waiting=false;voice.pause();showResume=false;dismissed=false;
+    locale=l;chosen=l;
+    const image=$('#tourImage img');if(image)delete image.dataset.cue;
+    requestVoice(0,false);present();
+   }
+   input.onchange=async()=>{
+    const file=input.files[0];input.value='';if(!file)return;
+    const seq=++selection;
+    try{
+     const item=await readRehearsal(file);
+     if(seq!==selection||!panel.isConnected)return;
+     const old=rehearsals.get(item.language);
+     rehearsals.set(item.language,{...item,private:true,src:URL.createObjectURL(file)});
+     resetVoice(item.language);if(old)URL.revokeObjectURL(old.src);
+    }catch{
+     if(seq===selection)status.textContent=t('Choose a complete studio WAV for this edition.','اختر ملف WAV كاملًا من مكتب إعداد هذا الإصدار.');
+    }
+   };
+   forget.onclick=()=>{
+    selection++;
+    const urls=Array.from(rehearsals.values(),item=>item.src);
+    rehearsals.clear();resetVoice(locale);urls.forEach(u=>URL.revokeObjectURL(u));input.focus();
+   };
+   present();
+ }
  function enter(page){
    if(!chosen&&!sounding()&&!clock()&&locale!==(page.ar?'ar':'en'))language(page.ar?'ar':'en',false);
-   place(page.key);
+   if(entered!=='tour'||page.key!=='tour'||manualBed===null)place(page.key);
+   entered=page.key;if(local&&entered==='tour')rehearse(page);
    dock.innerHTML=page.link('tour','<span>'+labels.tour[+page.ar]+'</span><small data-clock dir="ltr"></small>')+'<button type="button" data-do="narrate"></button>';
    dock.setAttribute('role','group');dock.setAttribute('aria-label',labels.tour[+page.ar]);
    const slot=$('.invitation .actions');
@@ -222,25 +242,31 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
    paint();
  }
  function toggleAmbient(){
-   if(!air&&!fallback.length){try{bed()}catch{renderedBeds()}}
-   ambient=!ambient;paint();
+   ambient=!ambient;if(!ambient)manualBed=null;paint();
  }
  function silence(){
-   dismissed=true;held=null;resume=[];music.pause();ambient=false;endVoice();
+   dismissed=true;held=null;resume=[];music.pause();ambient=false;manualBed=null;endVoice();
    dock.hidden=true;if($('.invitation .listen'))$('.invitation .listen').hidden=false;
  }
  function hold(){
    if(held)return;
-   const before={music:!music.paused,guide:sounding(),ambient,dismissed};
-   silence();held=before;
+   held={music:!music.paused,guide:sounding(),ambient,manualBed,dismissed};
+   music.pause();endVoice();
  }
  function release(){
    if(!held)return;const s=held;held=null;dismissed=s.dismissed;
    if(s.music)play(music);
    if(s.guide)requestVoice();
-   ambient=s.ambient;paint();
+   ambient=s.ambient;manualBed=s.manualBed;paint();
  }
  function command(type,arg){
+   if(type==='speed'&&rates.includes(+arg)){
+    speed=Number(arg);voice.defaultPlaybackRate=speed;voice.playbackRate=speed;set('speed',String(speed));paint();
+   }
+   if(type==='sample'&&atmospheres[+arg]){
+    const same=ambient&&currentBed()===+arg;
+    ambient=!same;manualBed=ambient?+arg:null;paint();
+   }
    if(type==='language')language(arg);
    if(type==='music'){if(music.paused)play(music);else music.pause()}
    if(type==='waves'||type==='ambience')toggleAmbient();
@@ -252,7 +278,7 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
  function visibility(){
    if(document.hidden){
      resume=[music,voice].filter(el=>!el.paused);resume.forEach(a=>a.pause());
-     nativeMix(0,false);
+     mix();
      if(ctx?.state==='running')ctx.suspend().catch(()=>{});
    }else{
      if(ctx&&(ambient||resume.length))setup();
@@ -263,7 +289,18 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
  for(const a of [voice,music]){
    for(const ev of ['play','pause','ended','loadedmetadata'])a.addEventListener(ev,paint);
    a.addEventListener('error',()=>{
-     if(a===voice&&voice.src.startsWith('blob:')&&!directRetry){
+     if(a===voice&&local&&track().private){
+       const p=current();if(!p)return;
+       const message=p.t('Local playback is unavailable in this browser. Try desktop Chrome or Firefox.','التشغيل المحلي غير متاح في هذا المتصفح. جرّب Chrome أو Firefox على الحاسوب.');
+       const slot=$('#guideStatus');
+       if(slot)slot.textContent=message;
+       const url=track().src;
+       rehearsals.delete(locale);pending=false;position=0;endVoice();showResume=false;
+       if($('#clearGuides'))$('#clearGuides').hidden=!rehearsals.size;
+       if($('#tourImage img'))delete $('#tourImage img').dataset.cue;
+       requestVoice(0,false);URL.revokeObjectURL(url);tell(message);return;
+     }
+     if(a===voice&&!local&&voice.src.startsWith('blob:')&&!directRetry){
        directRetry=true;requestVoice(position,!dismissed&&showResume);return;
      }
      a.pause();report();paint();

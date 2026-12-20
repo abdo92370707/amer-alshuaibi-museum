@@ -1,76 +1,100 @@
 # بين ضفّتين · Between Two Shores
 
-هذه نسخة المراجعة الثالثة لمتحف الشيخ عامر بن سليمان بن خلفان الشعيبي. بعد [تنزيل الفرع](https://github.com/abdo92370707/amer-alshuaibi-museum/archive/refs/heads/exhibition/two-shores.zip) وفكّ ضغطه، افتح `index.html` بالعربية أو `en.html` بالإنجليزية. التقطت الصور أدناه من واجهة المتحف.
+النسخة الرابعة لمتحف الشيخ عامر بن سليمان بن خلفان الشعيبي. بعد [تنزيل الفرع](https://github.com/abdo92370707/amer-alshuaibi-museum/archive/refs/heads/exhibition/two-shores.zip) وفكّ ضغطه، افتح `index.html` بالعربية أو `en.html` بالإنجليزية. الصور أدناه لقطات من الواجهة.
 
-Extract the review branch and open the Arabic or English entrance in a browser. Browse in silence, follow a five-chapter route, or begin with the film. The review branch is separate from the public museum.
+Extract the review branch and open the Arabic or English entrance in a browser. External libraries and performances still require access to their publishers. The family museum’s public site is separate.
 
-## من حلفا إلى ويتة · The entrance
+## عند المدخل · Two entrances
 
-![المدخل العربي للمتحف وفصول الرحلة الخمسة](docs/entrance-ar.jpg)
+![مدخل الشيخ عامر الشعيبي بالعربية وفي أسفله الفصول الخمسة](docs/entrance-ar.jpg)
 
-![English entrance and chapter navigation](docs/entrance-en.jpg)
+![English entrance with links to the guide, film and hall](docs/entrance-en.jpg)
 
-لوحة المدخل تخيّل فنّي معاصر أُنتج بمساعدة الذكاء الاصطناعي. تشرح علامة المعلومات طبيعتها. إذا توقّفت في أحد الفصول، يظهر رابط للعودة إليه في المدخل عند السماح بالتخزين المحلي.
+لوحة المدخل تخيّل معاصر. في حرف العين شراع وبدن سفينة. تقود علامة المعلومات إلى وصف العمل. تبدأ الزيارة في صمت.
 
-## الشعار · The emblem
+## تحت العقود · House of Memory
 
-![حرف العين في اسم عامر والشراع في فراغه](docs/emblem.jpg)
+![دار الذاكرة قبل بدء الجولة بين اللوحات والخزانتين](docs/hall.jpg)
 
-رُسمت العين مع النجمة للمتحف الرقمي. تحتفظ الأيقونة الصغيرة بفراغ الحرف في المتصفح، ويستقرّ الرمز كاملًا داخل المساحة الوسطى عند قص أيقونة الهاتف.
+يستطيع الزائر أن يختار محطة أو يستدير ويتحرّك في القاعة. تعرض الصور الثابتة البطاقات والروابط نفسها. استُلهم تصميم المكان من عمارة عُمان وزنجبار ولا يمثّل مبنًى من حياة الشيخ.
 
-The symbol reads in the same direction beside either wordmark. Select the header or footer identity to return to the entrance without interrupting the audio guide.
+## ضوء المحيط · The passage
 
-## وراء الأفق · Six scenes
+![غيّر قوّة الريح ثم اختر مشهدًا ضوئيًا آخر](docs/cinematic.jpg)
 
-![مشهد البحر المصمّم للعرض السينمائي. لا يحدّد طريقًا تاريخيًا](docs/cinematic.jpg)
+![The same water in the moonlight study](docs/lighting.jpg)
 
-The sea is a contemporary WebGL study. In the third scene, follow the four letters WETI from a harbour photograph into the documentary collection. Pause at any point or step through all six scenes using the controls. Sound is optional.
+The 82-second film moves from the valley to the eastern shore of Oman, the ocean and Pemba. Wind and lighting are adjustable in the WebGL study. The third scene links the letters WETI with the survey sheet. The fourth links a question to an actual printed line. The film gives no invented sailing itinerary.
 
-## سؤال إلى القاضي · Reading a printed answer
+## بين خريطتين · One island on two maps
 
-![العبارة في طبعة ٢٠١١ إلى جانب نقلها وشرحها](docs/documents.jpg)
+![فاصل متحرّك بين فهرس أوراق المسح ورسم الساحل الحديث](docs/coast.jpg)
 
-ابحث عن «الأغنام» لقراءة سؤال أسرة الغائب. افتح سطر الجواب في قاعة الوثائق ثم قارن بصفحتَي الكتاب. يعرض المتحف شرحًا تحريريًا لمسألة تاريخية، والعبارة المصوّرة من طبعة ٢٠١١.
+حرّك الفاصل، واختر ويتة أو فوندو أو ميسالي أو تشاكي تشاكي. قارن الاسم على الورقة بالموضع في الرسم الحديث. يشرح [سجلّ المحاذاة](docs/cartography.md) سبب عدم استخدام هذا العرض لقياس تغيّر الساحل.
 
-Searching for *sheep* takes the reader to question three. The notes distinguish the printed words, a transcription and an editorial interpretation. The original volume opens at the cited pages.
+## سؤال المشتري · A case and its evidence
 
-## اسم البلدة · WETI in two sources
+![سؤال المشتري بعد اختيار الوكيل الثقة](docs/judgement.jpg)
 
-![The lettering WETI enlarged on the Pemba survey](docs/survey.jpg)
+![المقتطف المطبوع من جواب المسألة الثالثة في قاعة الوثائق](docs/documents.jpg)
 
-Choose WETI in the crossing chapter. Move between the 1911–1912 survey and the 1909 book plate within the same viewer. The marker identifies a town. The exact court location and passage across the ocean remain open.
+Consider who should receive the price of the sheep. Try all three circumstances, then distinguish the editorial reading from the phrase in the 2011 edition. The scale is a contemporary illustration.
 
-## قاعة الصور · Twelve walls
+## من جمع الأبيات؟ · A story passed down
 
-![The photography gallery with its direct index](docs/gallery.jpg)
+![باب رمزي يفتح على صورة حديثة للوادي ورواية عودة الشيخ](docs/family.jpg)
 
-Swipe on a phone or use the arrow keys. Open a print for the image, author and licence. The index below the gallery provides a direct path to every photograph.
+ترد حكاية الباب في مقدّمة المحقّق ضمن ما تداوله الناس. وتقدّم الصفحة ٥٦ شهادةً من نوع آخر كتبها حفيد الشيخ عن تتبّع الشعر وجمعه. تعرض القاعة النسب والأخبار المنشورة والقصائد المتبادلة وتسجيلات من قناة الديوان.
 
-## من البيت إلى الإنشاد · Verse and voice
+## على طاولة القراءة · Poems and replies
 
-![التسجيلات المنشورة في قناة الديوان وإحالاتها إلى الكتاب](docs/recordings.jpg)
+![The bilingual reading desk open at the grandson’s preface](docs/library.jpg)
 
-في الفصل الرابع تتبّع نداء الريح في «نشيد المحبّين». تضمّ قاعة التسجيلات سبعة أناشيد أخرى من [قناة الديوان](https://www.youtube.com/@omany707) مع أرقام صفحاتها. تتّصل نافذة المشاهدة بيوتيوب بطلب الزائر. التاريخ المبين هو تاريخ نشر التسجيل في القناة.
+![نص الأسرة إلى جوار قراءة كلمة ورثمين](docs/reading.jpg)
 
-![The fourth English passage and a contemporary photograph of Wete harbour](docs/listening.jpg)
+The desk pairs a bilingual index with direct references to scans. Compare two PDFs from your own device or open a source at the external library. In the poetry room, select a word in the Kaws verse and compare three settings of the lines in the same edition. Source records can be saved, organised and exported.
 
-Both guides are contemporary synthetic recordings. The six text passages and their spoken versions can be selected independently. The interface and reading direction can change while a voice continues. Test the optional music and place sounds with the mixer.
+## أصوات الزيارة · Listening
 
-## على الهاتف · Phone layouts
+![الجولة المسموعة بلغتيها مع ست محطات متزامنة](docs/listening.jpg)
 
-| العربية | English | الجولة المسموعة |
+![Poetry performances from the Diwan channel](docs/recordings.jpg)
+
+الدليلان اصطناعيان معاصران. يمكنك الاستماع إلى الدليل العربي وأنت تقرأ الإنجليزية، والعكس. أما التسجيلات التي نشرتها القناة فتُفتح عند الطلب. اختيار مشغّل خارجي يوقف صوت المتحف مؤقتًا.
+
+## عند الغروب · Return
+
+![العودة إلى وادي بني خالد مع نداء الكوس](docs/return.jpg)
+
+The light over the 2023 photograph can be changed or the original opened for comparison. The Kaws lines and the channel recording of a different poem retain separate labels. Visitors can save the opening, create a visit for someone else or follow the verse into the Diwan.
+
+## على الهاتف · Mobile views
+
+| المدخل | القاعة | المسألة |
 | --- | --- | --- |
-| ![المدخل العربي على الهاتف](docs/phone-ar.jpg) | ![English mobile entrance](docs/phone-en.jpg) | ![الجولة بالعربية في العرض الغامر](docs/phone-tour.jpg) |
+| ![Arabic entrance](docs/phone-ar.jpg) | ![The first stop in the gallery](docs/phone-hall.jpg) | ![سؤال الأسرة](docs/phone-scales.jpg) |
+| ![English entrance](docs/phone-en.jpg) | ![مشهد الليل](docs/phone-light.jpg) | ![القاعة الأخيرة](docs/phone-homecoming.jpg) |
 
-The phone captures use a 390 × 844 CSS pixel viewport. They are browser simulations.
+## Review evidence
 
-## What was checked
+- [Installation, maintenance and test commands](README.md) cover the static build, preserved collection and browser scenarios. [Exhibition notes](EXHIBITION.md) identify the evidence, artistic work, tools and credits.
+- The static check covers 60 exhibition pages, a redirect, a missing-page response, the verification file, the sitemap and 68 protected assets. The 488 search targets include individual sources and page references.
+- The staged interface passed 24 scripted scenarios each in Chrome, Firefox and Playwright WebKit on Windows. These include script-free routes, disabled WebGL, delayed arrival, language switching, sound continuity, map and image controls, the case study, verse annotations, two reader documents, a shared trail, delayed search entry, expanded results, local fallback and citation exports. External video playback is isolated behind a test frame.
+- The 60 visitor pages were checked at widths of 320, 390, 768 and 1440 CSS pixels. Automated axe-core checks at 390 and 1440 found no confirmed violations for the A and AA rule sets selected. An additional pass used larger text, higher contrast and low-data mode at 320, 390 and 1120. These checks cannot establish full accessibility conformance.
+- The [field guide](docs/visitor-review.md) describes the outstanding physical-device, visitor, screen-reader and specialist sessions. The results above are laboratory checks. No human review, deployment approval or rights clearance for new material is implied.
 
-- Static checks cover 48 bilingual visitor pages, the redirect and the error page. The separate ownership verification file stays in the repository. All 68 original asset checks passed.
-- Chrome, Firefox and WebKit automated runs covered voice changes while playing and paused, all five chapter links during narration, 24 touch layouts per engine, search ranking, the document viewer, the optional video frame, motion preferences, focus restoration, no WebGL and no JavaScript. The interaction tests isolate external players. A separate network check played the opening seconds of *Song of the Sea* in the embedded channel player.
-- All 48 pages were checked in Chrome at 320, 390, 768 and 1440 CSS pixels. A further route test covered 820 and 1024. No page-level horizontal overflow was found. The selected axe-core A and AA rules returned no confirmed violations at 390 and 1440. Automated results cannot establish accessibility conformance.
-- The Chrome checks exercised local HTTP and extracted-file playback. Local assets are sufficient for the guide, photographs, captions and text. The readings, external catalogues and recordings hosted elsewhere depend on network availability and service policies.
-- Chrome read the two manifests, the launch language and three shortcuts in both deployment paths. The saved-site icon was measured against the circular mask area. A physical home-screen installation was not performed.
-- [Visitor review](docs/visitor-review.md) describes the proposed human sessions, including local pronunciation, specialist reading of the legal answer, screen readers and physical devices. No human sessions or specialist approvals are claimed.
+## Entrance measurements
 
-See the [installation and test instructions](README.md) and [curatorial notes](EXHIBITION.md) for the sources, limits and production credits.
+تخصّ هذه الأرقام صفحة المدخل وحدها. العمودان الأوّلان للزمن يصفان ظهور أكبر عنصر مرئي، والأخيران يصفان اكتمال حدث تحميل الصفحة. الأوقات بالثواني. قد تختلف النتائج على جهاز الزائر وفي الاستضافة الفعلية.
+
+Median seconds across three cold visits per language and profile in local Chrome on Windows. LCP measures when the largest content element appears. The load event is separate. Neither measures a download of the entire exhibition.
+
+| Emulation | Download (kB/s) | Latency (ms) | Arabic LCP | English LCP | Arabic load | English load |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phone | 150 | 160 | 2.36 | 1.71 | 7.32 | 6.08 |
+| Phone | 400 | 100 | 1.17 | 1.29 | 3.39 | 3.26 |
+| Desktop | 1,750 | 30 | 0.42 | 0.40 | 0.99 | 0.91 |
+
+The phone viewport was 390 × 844 CSS pixels with fourfold CPU throttling and a pixel ratio of 1.5. The desktop viewport was 1440 × 900 at normal CPU speed and pixel ratio 1. The loopback server used uncompressed responses, a disabled browser cache and decimal kB. The entrance fetched no audio, reader, search index or 3D module in these visits. Reproduce the profiles with `python tools/entrance_test.py`.
+
+The compiled bilingual index loads on opening search. The first twelve results appear together. Use the additional-results button to continue and Back to return to the expanded list. A before-and-after check of 59 queries in both languages retained the order of all 2,648 matching links across those tests. Query terms and personal files stay on the device.

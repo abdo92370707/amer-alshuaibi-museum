@@ -1,12 +1,13 @@
-// No runtime packages or bundler. Regenerate both languages from the same render functions.
+// Regenerate both languages and the shared, dependency-free visitor interface.
+import {pack,entranceStyles} from './exhibit/pack.mjs';
 import {identityFiles,identityHead} from './identity.mjs';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
-const scripts=['catalogue','identity','story','gallery','collection','voyage','views'].map(x=>'exhibit/'+x+'.js');
-// Serve individual sources offline and invalidate changed CSS/JS on a new deployment.
+const scripts=['catalogue','identity','story','gallery','collection','voyage','house','folios','library','voices','traces','coast','listen','citations','views','finder'].map(x=>'exhibit/'+x+'.js');
+// Accept text-mode checkouts on all platforms and revise only changed content.
 const cached=new Map();
 function revision(path){
   if(!cached.has(path)){
@@ -16,13 +17,41 @@ function revision(path){
   return cached.get(path);
 }
 const code=scripts.map(s=>readFileSync(s,'utf8')).join('\n');
-const {museum,pages,fileName,titles,seal,emblem,identityCopy,guideTracks}=runInNewContext(code+'\n;({museum,pages,fileName,titles,seal,emblem,identityCopy,guideTracks})');
+const {museum,pages,fileName,titles,seal,emblem,identityCopy,guideTracks,searchRecords}=runInNewContext(code+'\n;({museum,pages,fileName,titles,seal,emblem,identityCopy,guideTracks,searchRecords})');
 const base='https://abdo92370707.github.io/amer-alshuaibi-museum/';
 const sitemap=[], targets=[];
 const check=process.argv.includes('--check');
 function save(path,body){
   if(!check)return writeFileSync(path,body);
   if(readFileSync(path,'utf8').replaceAll('\r\n','\n')!==body)throw Error(path+' needs rebuilding');
+}
+pack('css',['museum','rooms','edition','house','reading','traces','coast','access'].map(s=>'exhibit/'+s+'.css'),save,check);
+pack('js',[...scripts,'exhibit/sound.js','exhibit/copies.js','exhibit/desk.js','exhibit/light.js','exhibit/visit.js'],save,check);
+// Index the plain text of the trusted, generated exhibition before a visit.
+// Skip navigation and decoration just as the fallback in finder.js does.
+const records=searchRecords(markup=>markup
+  .replace(/<(footer|nav|svg|button|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
+  .replace(/<[^>]*>/g,'').replace(/&(?:#\d+|#x[0-9a-f]+|\w+);/ig,' '));
+save('exhibit/modules/find.js','window.museumFinder='+JSON.stringify(records)+';\n');
+const firstPaint=entranceStyles([true,false].map(ar=>{const p=museum(ar,'home');return p.header()+p.main()+['art','display','menu','mixer'].map(name=>p.overlay(name)).join('')}).join(''));
+save('exhibit/entrance.css',firstPaint);
+const faces=readFileSync('assets/fonts/fonts.css','utf8').replaceAll("\r\n","\n").replaceAll("url('","url('assets/fonts/");
+function entrance(p,ar){
+ // Fonts and CSS that can influence the first frame. Other weights arrive with the galleries.
+ const full=faces+'\n'+firstPaint.replaceAll('url(../assets/','url(assets/');
+ const family=ar?/amiri-regular|noto-sans-arabic-regular/:/cormorant-garamond-latin-500-normal|manrope-latin-(400|600)-normal/;
+ const early=full.replace(/@font-face\s*\{[^}]+\}/g,m=>family.test(m)?m:'');
+ const panels=Object.fromEntries(['menu','display','art'].map(name=>[name,p.overlay(name)]));
+ const head=p.overlay('mixer').split('<div class="inside">')[0];
+ const links=p.action('tour',p.t('Audio tour and transcript','الجولة المسموعة والنص'))+
+  `<button class="action" type="button" data-do="display">${p.t('Reading settings','إعدادات القراءة')}</button></div>`;
+ panels.mixer=head+'<div class="inside"><p role="status">'+p.t('Opening sound controls…','جارٍ فتح أدوات الصوت…')+'</p>'+links;
+ panels.failed=head+'<div class="inside"><p>'+p.t('Unable to load the player. Try the audio tour.','تعذّر تحميل المشغّل. جرّب الجولة المسموعة.')+'</p>'+links;
+ return `<style>${early}</style>
+<style id="otherFaces" media="print">${faces}</style>
+<link rel="stylesheet" data-url="${revision('exhibit/visitor.css')}" id="otherRooms" media="print">
+<script type="application/json" id="firstPanels">${JSON.stringify(panels).replaceAll('<','\\u003c')}</script>
+<script id="welcome" defer src="${revision('exhibit/welcome.js')}" data-url="${revision('exhibit/visitor.js')}"></script>`;
 }
 for(const ar of [true,false]){
  for(const k of pages){
@@ -43,9 +72,10 @@ ${home?`<link rel="preload" as="image" href="exhibit/crossing-sm.webp" media="(m
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
 <script type="application/ld+json">${JSON.stringify(structured)}</script>
 ${identityHead(base,lang,identityCopy)}
-<link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="${revision('exhibit/museum.css')}"><link rel="stylesheet" href="${revision('exhibit/rooms.css')}"><link rel="stylesheet" href="${revision('exhibit/edition.css')}">
-${[...scripts,'exhibit/sound.js','exhibit/visit.js'].map(path=>'<script defer fetchpriority="low" src="'+revision(path)+'"></script>').join('\n')}
-<noscript><style>.caseFile{display:grid!important}.filmStory{display:block!important}.film{display:none!important}*{animation:none!important;transition:none!important}button,.sound,.field,.transport,.zoom,.menu,.horizon,.rotunda,.theatre,.artnote,.voyControls,.motionSwitch{display:none!important}.cue{display:block!important}.utilities .searchLink{display:none}header nav{display:flex!important;flex-wrap:wrap}header{height:auto!important;flex-wrap:wrap}.entrance header{position:relative!important}.entrance .landing{padding-top:1rem}.fallback{display:flex;flex-wrap:wrap;align-items:center;gap:16px}</style></noscript>
+${home?entrance(p,ar):`<link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="${revision('exhibit/visitor.css')}">
+<script defer fetchpriority="low" src="${revision('exhibit/visitor.js')}"></script>`}
+<meta name="exhibit-modules" content="${['pavilion','paper','worker','plates','find'].map(k=>revision('exhibit/modules/'+k+'.js')).join(' ')}">
+<noscript><style>.salonBody,.salonTop,.places,.library .indexPane,.library .copyTable,.library .pager,.library .bookShelf,.library .readingShortcuts{display:none!important}.caseFile{display:grid!important}.filmStory{display:block!important}.film{display:none!important}*{animation:none!important;transition:none!important}button,.sound,.field,.transport,.zoom,.menu,.horizon,.rotunda,.theatre,.artnote,.voyControls,.motionSwitch{display:none!important}.cue{display:block!important}.utilities .searchLink{display:none}header nav{display:flex!important;flex-wrap:wrap}header{height:auto!important;flex-wrap:wrap}.entrance header{position:relative!important}.entrance .landing{padding-top:1rem}.fallback{display:flex;flex-wrap:wrap;align-items:center;gap:16px}</style></noscript>
 </head>
 <body class="${home?'entrance':'inner'}">
 <header>${p.header()}</header>
