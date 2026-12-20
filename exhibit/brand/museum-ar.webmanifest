@@ -1,0 +1,49 @@
+{
+  "id": "/amer-alshuaibi-museum/",
+  "scope": "../../",
+  "start_url": "../../",
+  "lang": "ar",
+  "dir": "rtl",
+  "name": "متحف الشيخ عامر بن سليمان بن خلفان الشعيبي الرقمي",
+  "short_name": "متحف الشعيبي",
+  "display": "standalone",
+  "theme_color": "#081617",
+  "background_color": "#061214",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "adaptive-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "شاهد الرحلة",
+      "url": "../../voyage.html"
+    },
+    {
+      "name": "الجولة المسموعة",
+      "url": "../../tour.html"
+    },
+    {
+      "name": "قاعة الوثائق",
+      "url": "../../documents.html"
+    }
+  ]
+}

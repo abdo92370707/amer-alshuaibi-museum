@@ -300,6 +300,26 @@ function resumeEntry(){
    }
    frame=requestAnimationFrame(render);cleanup.push(()=>cancelAnimationFrame(frame));
  }
+ // Update saved-site metadata without unloading the document or its audio.
+ const canonical=$('link[rel=canonical]'),publication=new URL('.',canonical.href).href;
+ function updateIdentity(key,ar){
+   const lang=ar?'ar':'en',info=identityCopy[lang];
+   const url=(k,arabic)=>publication+(k==='home'&&arabic?'':fileName(k,arabic));
+   canonical.href=url(key,ar);
+   for(const l of ['ar','en'])$('link[hreflang='+l+']').href=url(key,l==='ar');
+   $('meta[property="og:url"]').content=canonical.href;
+   $('meta[property="og:title"]').content=document.title;
+   const manifest=$('link[rel=manifest]'),file='exhibit/brand/museum-'+lang+'.webmanifest';
+   if(manifest.getAttribute('href')===file)return;
+   manifest.href=file;
+   const show=(selector,value)=>all(selector).forEach(meta=>meta.content=value);
+   show('meta[name=application-name],meta[name=apple-mobile-web-app-title]',info.short);
+   show('meta[property="og:site_name"]',info.name);
+   show('meta[name=description],meta[property="og:description"]',info.desc);
+   show('meta[property="og:locale"]',ar?'ar_OM':'en_GB');
+   show('meta[property="og:image"],meta[name="twitter:image"]',publication+'exhibit/brand/share-'+lang+'.jpg');
+   show('meta[property="og:image:alt"],meta[name="twitter:image:alt"]',info.alt);
+ }
  function render(route,restore=false,initial=false){
    const {key,ar,section}=route,switched=page&&page.key===key&&page.ar!==ar,oldY=scrollY;
    const oldInput=$('[data-field]')?.value,oldArea=history.state?.area;
@@ -307,7 +327,7 @@ function resumeEntry(){
    cleanup.splice(0).forEach(fn=>fn());page=museum(ar,key,section);index=null;
    const {t}=page;
    document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=ar?'ar':'en';
-   document.title=titles(key,ar);document.body.className=key==='home'?'entrance':'inner';
+   document.title=titles(key,ar);updateIdentity(key,ar);document.body.className=key==='home'?'entrance':'inner';
    // Keep the server-rendered first frame, especially its high-priority image.
    if(!initial||location.hash){
      bar.innerHTML=page.header();main.innerHTML=page.main();
@@ -366,12 +386,6 @@ function resumeEntry(){
      if(anchor!==main){anchor.setAttribute('tabindex','-1');anchor.focus({preventScroll:true})}
    }
    else scrollTo(0,0);
-   if(initial&&section&&['documents','recordings','voyage'].includes(key)){
-     // Let the browser handle the initial fragment first. These fragments select
-     // a view, not a paragraph at the bottom of that view.
-     const align=()=>requestAnimationFrame(()=>{if(page.key===key)scrollTo(0,0)});
-     if(document.readyState==='complete')align();else on(window,'load',align,{once:true});
-   }
    if(key==='search'&&!restore&&!initial)field.focus({preventScroll:true});
    if(!initial&&!still.matches&&!restore&&main.animate){
      if(key.startsWith('chapter-')&&!switched){

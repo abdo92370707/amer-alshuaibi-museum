@@ -1,5 +1,6 @@
 // No runtime packages or bundler. Regenerate both languages from the same render functions.
-import {readFileSync, writeFileSync} from 'node:fs';
+import {identityFiles,identityHead} from './identity.mjs';
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -15,7 +16,7 @@ function revision(path){
   return cached.get(path);
 }
 const code=scripts.map(s=>readFileSync(s,'utf8')).join('\n');
-const {museum,pages,fileName,titles,seal,guideTracks}=runInNewContext(code+'\n;({museum,pages,fileName,titles,seal,guideTracks})');
+const {museum,pages,fileName,titles,seal,emblem,identityCopy,guideTracks}=runInNewContext(code+'\n;({museum,pages,fileName,titles,seal,emblem,identityCopy,guideTracks})');
 const base='https://abdo92370707.github.io/amer-alshuaibi-museum/';
 const sitemap=[], targets=[];
 const check=process.argv.includes('--check');
@@ -27,7 +28,7 @@ for(const ar of [true,false]){
  for(const k of pages){
   const lang=ar?'ar':'en', p=museum(ar,k), filename=fileName(k,ar),url=base+(filename==='index.html'?'':filename);
   const home=k==='home',title=titles(k,ar);
-  const desc=p.t('Explore the family museum of Sheikh Amer Al Shuaibi, an Omani scholar, judge and poet whose story connects Wadi Bani Khalid with Pemba in the Zanzibar archipelago.','اكتشف سيرة الشيخ عامر بن سليمان بن خلفان الشعيبي في متحف الأسرة، من وادي بني خالد بعُمان إلى بيمبا بأرخبيل زنجبار.');
+  const desc=identityCopy[lang].desc;
   const structured={'@context':'https://schema.org','@type':'WebPage',url,name:title,inLanguage:lang,about:{'@type':'Person',name:ar?'عامر بن سليمان بن خلفان الشعيبي':'Amer bin Sulaiman bin Khalfan Al Shuaibi'}};
   if(k!=='search')sitemap.push(url);
   const body=`<!doctype html>
@@ -39,9 +40,9 @@ ${home?`<link rel="preload" as="image" href="exhibit/crossing-sm.webp" media="(m
 `:''}
 <title>${title}</title><meta name="description" content="${desc}">${k==='search'?'<meta name="robots" content="noindex">':''}
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${base+fileName(k,false)}"><link rel="alternate" hreflang="ar" href="${base+(home?'':fileName(k,true))}">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${base}assets/images/museum-share.jpg">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
 <script type="application/ld+json">${JSON.stringify(structured)}</script>
-<link rel="icon" type="image/svg+xml" href="exhibit/seal.svg">
+${identityHead(base,lang,identityCopy)}
 <link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="${revision('exhibit/museum.css')}"><link rel="stylesheet" href="${revision('exhibit/rooms.css')}"><link rel="stylesheet" href="${revision('exhibit/edition.css')}">
 ${[...scripts,'exhibit/sound.js','exhibit/visit.js'].map(path=>'<script defer fetchpriority="low" src="'+revision(path)+'"></script>').join('\n')}
 <noscript><style>.caseFile{display:grid!important}.filmStory{display:block!important}.film{display:none!important}*{animation:none!important;transition:none!important}button,.sound,.field,.transport,.zoom,.menu,.horizon,.rotunda,.theatre,.artnote,.voyControls,.motionSwitch{display:none!important}.cue{display:block!important}.utilities .searchLink{display:none}header nav{display:flex!important;flex-wrap:wrap}header{height:auto!important;flex-wrap:wrap}.entrance header{position:relative!important}.entrance .landing{padding-top:1rem}.fallback{display:flex;flex-wrap:wrap;align-items:center;gap:16px}</style></noscript>
@@ -58,6 +59,8 @@ ${[...scripts,'exhibit/sound.js','exhibit/visit.js'].map(path=>'<script defer fe
  }
 }
 save('exhibit/seal.svg',seal);
+if(!check)mkdirSync('exhibit/brand',{recursive:true});
+identityFiles(emblem,save,identityCopy,base);
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+sitemap.map(url=>'<url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n');
 for(const ar of [false,true])for(const [k,id] of museum(ar,'search').searchRows())targets.push(fileName(k,ar)+(id?'#'+id:''));
 if(check)console.log(JSON.stringify(targets));

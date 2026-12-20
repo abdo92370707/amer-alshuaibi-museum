@@ -14,6 +14,8 @@
 - تضم [قاعة التسجيلات](recordings.html) إحالات إلى سبعة أناشيد من قناة الديوان مع صفحاتها. تتطلب المشاهدة اتصالًا بالإنترنت. لا يتصل مشغّل يوتيوب بالقناة إلا عندما تطلب فتحه.
 - جرّب في [البحث](search.html) كلمات مثل «الغنم» و«أسرة الغائب» و«ويته». للعودة إلى محطتك افتح المدخل من جديد. يمكنك مسح المحطة المحفوظة باختيار علامة الإغلاق بجوارها.
 
+يستلهم [شعار المتحف](credits.html#museum-emblem) حرف العين من اسم «عامر». في فراغه شراع وعلى انحناءته بدن سفينة. تمتدّ هذه الهوية إلى أيقونة المتصفح وشاشة الهاتف وبطاقتَي المشاركة.
+
 ترد الأسانيد في القاعات و[المراجع](references.html) و[سجل الحقوق](credits.html). اللوحة البحرية رسم معاصر تخيّلي. الصور الحديثة للمكان، والخريطة اللاحقة لوفاة الشيخ شواهد على جغرافيته. لا يُستنتج منها وجه الشيخ أو بيته أو الطريق الذي سلكه. حُفظ نص النسب كما أقرّته الأسرة، وتبقى عناوين الفهرس مختارات فقط.
 
 ## Visiting
@@ -28,6 +30,12 @@ Extract the archive with its folder structure intact. Open [en.html](en.html) or
 - In the [documents room](en-documents.html), compare the printed name with the family account, inspect the town name in a book and a survey, and read a line from the printed answer.
 - Open [the survey](en-pemba.html), choose WETI and inspect the label. Drag or use the arrow keys to pan, pinch or use + and − to zoom, and press Home to fit. Escape closes a viewer. The two maps below the reader show the town at different scales.
 - [Museum search](en-search.html) accepts both languages. The Arabic poem excerpts are accompanied by interpretive English notes. The legal index includes an editorial reading of the sheep case alongside links to the Arabic printed pages. The museum does not offer legal advice.
+
+## The museum emblem
+
+The [identity note](en-credits.html#museum-emblem) explains how the letter ʿayn, a sail and the curve of a hull recall the two shores. The mark was drawn for the museum. The earlier rosette still decorates its mount. Browser tabs use an optically simplified drawing. The contemporary artwork and phone icon are distinct from the original collection in `assets/`.
+
+The [gold](exhibit/brand/mark.svg) and [ink](exhibit/brand/ink.svg) masters are standalone SVGs. Link previews have separate [Arabic](exhibit/brand/share-ar.jpg) and [English](exhibit/brand/share-en.jpg) cards. A sign-in wall can prevent external services from reading these cards. The launch language, icon and three shortcuts are described by the two web app manifests. The browser decides which of these features to present. No service worker or offline cache is installed.
 
 ## Architecture and maintenance
 
@@ -44,6 +52,7 @@ The optional browser suite uses Python Playwright with the Chrome channel instal
 
 ```sh
 python tools/browser_test.py
+python tools/identity_test.py
 python tools/browser_test.py --axe path/to/axe.min.js --shots path/to/output
 python tools/experience_test.py --engine chrome
 python tools/experience_test.py --engine firefox
@@ -59,7 +68,10 @@ The last two commands require Playwright’s corresponding browser builds. Both 
 | `exhibit/views.js` | Bilingual HTML shared by the static generator and the browser |
 | `exhibit/gallery.js` and `exhibit/rooms.css` | A perspective room of twelve walls, full-frame prints, keyboard and touch controls |
 | `exhibit/visit.js` | Navigation, history, bilingual search, optional storage, image inspection and chapter interactions |
-| `exhibit/identity.js` and `exhibit/museum.css` | Rosette, chapter drawings, type, motion, layout and print treatment |
+| `exhibit/identity.js` and `exhibit/museum.css` | Arabic monogram, star, rosette, chapter drawings, type, motion, layout and print treatment |
+| `tools/identity.mjs` | Vector exports, application manifests and bilingual link metadata |
+| `tools/render_brand.py` | Optional browser export of device-sized PNGs, multi-resolution ICO and share cards |
+| `tools/identity_test.py` | Launch language, shortcut resolution, icon sizes, mask geometry and home links |
 | `exhibit/collection.js` | Printed excerpts, paired map details, the sheep case, verses, dates, channel references and search terms |
 | `exhibit/sound.js` | Persistent guide, opt-in music and ambient sound, independent captions and language switching |
 | `exhibit/voyage.js` | Six-scene film, optional WebGL sea, motion preferences, pause and replay |
@@ -69,6 +81,8 @@ The last two commands require Playwright’s corresponding browser builds. Both 
 | `tools/build.mjs` | Generates 24 routes in each language, favicon and sitemap |
 | `tools/check-site.py` | Validates pages, local references, search targets, canonical URLs, site map and preservation manifest |
 | `tools/browser_test.py` and `tools/experience_test.py` | Browser regression checks, touch, keyboard, media, source links, script-free navigation and optional axe-core checks |
+
+To rebuild artwork after editing the monogram or the illustrated entrance, run `node tools/build.mjs`, `python tools/render_brand.py`, then `python tools/identity_test.py`. The ordinary build remains dependency-free and reuses the checked-in binary artwork. For another deployment path, adjust the canonical base and the path used for the two manifests’ shared `id`.
 
 Edit the sources above and regenerate. The two-language page names and alternate links come from one route table. Keep exact quotations, date uncertainty, credits and conditions of reuse with their objects. The preservation manifest covers the 68 original assets including fonts, licences and maps. Text line endings are normalised for cross-platform verification. Never regenerate a preservation hash to silence a failed check without verifying its source.
 

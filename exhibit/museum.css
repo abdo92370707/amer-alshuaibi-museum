@@ -39,11 +39,19 @@ small,.over,.kicker{font:600 11px/1.6 var(--body);color:var(--gold);letter-spaci
 header,.utilities,.brand,header nav,.actions,.listen,.primary,.action,.sound,.lang,.round,.backLink,.filters,.refs,.transport,.soundRow,.dialogHead{display:flex;align-items:center}
 header{height:var(--cap);padding-inline:var(--page);justify-content:space-between;position:relative;z-index:4;border-bottom:1px solid #e6d2af26;font-size:14px;font-weight:600}
 .entrance header{position:absolute;inset:0 0 auto;border:0}
-.brand{gap:13px;font:600 clamp(26px,2.15vw,38px)/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
-.brand svg{width:clamp(44px,3.8vw,68px);height:auto}
-.brand small{display:block;font-size:9px;color:var(--gold);letter-spacing:.235em;margin-top:6px;line-height:1.25}
+.brand{gap:10px;font:600 clamp(26px,2.15vw,38px)/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.brand svg{width:clamp(46px,3.98vw,70px);height:auto;flex:none}
+.museumMark{display:block;color:#efc98f}
+.museumMark .glint{color:#fff0cb}
+.brand .glint{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+ html:not([data-quiet]) .brand:is(:hover,:focus-visible) .glint{animation:starlight .82s ease-in-out}
+ @keyframes starlight{0%,100%{transform:scale(1)}42%{transform:scale(.68) rotate(18deg)}70%{transform:scale(1.09)}}
+}
+@media (forced-colors:active){.museumMark,.museumMark .glint{color:CanvasText}.brand .museumMark,.brand .glint{color:LinkText}}
+.brand small{display:block;font-size:clamp(9px,.69vw,12px);color:var(--gold);letter-spacing:.235em;margin-top:6px;line-height:1.25}
 .brand:lang(ar){font-size:34px;line-height:1.1;letter-spacing:0}
-.brand:lang(ar) small{margin-top:1px;font-size:12px}
+.brand:lang(ar) small{margin-top:6px;font-size:12px}
 header nav{gap:clamp(24px,3.3vw,70px);height:100%}
 header nav a{display:grid;min-height:46px;align-items:center;position:relative}
 header nav a.current{color:var(--gold)}
@@ -300,11 +308,11 @@ dialog .action{width:100%;justify-content:space-between;padding:10px 0}
 @media(max-width:760px),(max-aspect-ratio:4/5) and (max-width:1050px){
  :root{--page:6vw;--cap:74px;--rail:108px}
  header{padding-inline:5vw}
- .brand{font-size:22px;gap:8px}
- .brand svg{width:37px}
- .brand small{font-size:7px;margin-top:4px}
+ .brand{font-size:22px;gap:7px}
+ .brand svg{width:39px}
+ .brand small{font-size:7.5px;margin-top:4px}
  .brand:lang(ar){font-size:26px}
- .brand:lang(ar) small{font-size:10px}
+ .brand:lang(ar) small{margin-top:4px;font-size:10px}
  .utilities{gap:6px}
  .lang{font-size:13px;padding:0;min-width:48px}
  .lang:before,.lang .ico,.sound span,.searchLink{display:none}
@@ -387,8 +395,8 @@ dialog .action{width:100%;justify-content:space-between;padding:10px 0}
 }
 @media(max-width:380px){
  header{padding-inline:3.5vw}
- .brand{font-size:19px;gap:5px}.brand svg{width:31px}
- .brand small{font-size:6px}
+ .brand{font-size:19px;gap:4px}.brand svg{width:33px}
+ .brand small:lang(en){font-size:7px;letter-spacing:.185em}
  .utilities{gap:0}
  .invitation .actions{gap:10px}
  .invitation .primary,.invitation .listen{font-size:12px;gap:7px}

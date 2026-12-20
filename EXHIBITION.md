@@ -4,7 +4,7 @@
 
 The five chapters begin in the landscape of Wadi Bani Khalid. A photograph then carries the eye across Wete harbour. A legal question about a family left without its provider introduces the judge. A poem calls on the Kaws wind. The final chapter asks how the date of a life survives in a note and how poems circulate in print.
 
-Visitors can skip the sequence and enter through the collections, documents, recorded performances, atlas or visual journey. The design keeps the photographs in their original orientation in both languages. Only the contemporary entrance artwork changes direction to make room for the Arabic title. A custom rosette and five line drawings identify the museum and its chapters. They are contemporary interface designs with no historical authority.
+Visitors can skip the sequence and enter through the collections, documents, recorded performances, atlas or visual journey. The design keeps the photographs in their original orientation in both languages. Only the contemporary entrance artwork changes direction to make room for the Arabic title. The initial ʿayn of Amer’s Arabic name identifies the museum. Its cut-out suggests a sail. The descending stroke follows the shape of a hull. The four-point star also appears between the names of Oman and Zanzibar. The old rosette survives on the mount in the [emblem note](en-credits.html#museum-emblem). The emblem and chapter illustrations are contemporary interface designs with no historical authority.
 
 ## Historical decisions
 
@@ -25,6 +25,10 @@ Visitors can skip the sequence and enter through the collections, documents, rec
 | [The Met, 82nd & Fifth](https://www.metmuseum.org/press-releases/82nd-and-fifth-2013-news) | Pair a short spoken passage with close looking. The six existing audio cues provide the pacing. |
 | [National Gallery Imaginarium](https://www.nationalgallery.org.uk/visiting/virtual-gallery/national-gallery-imaginarium), [2026 Webby cultural institutions winner](https://winners.webbyawards.com/winners/websites-and-mobile-sites/general-desktop-mobile-sites/cultural-institutions) | Use quiet, optional sound and poetry to invite attention. Keep the visit accessible in silence. |
 | [Awwwards mobile guidelines](https://www.awwwards.com/mobile-excellence-guidelines.pdf) | Test touch controls, mobile page weight, legibility and access to primary actions. |
+
+## A mark at three scales
+
+The mark beside the museum name keeps its orientation in both languages. The tab version widens the negative space and the star for very small screens. For devices that crop icons the entire symbol sits within the [standard circular safe zone](https://web.dev/articles/maskable-icon). The [Apple touch icon](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html) is a separate opaque square. Both language manifests share a [scoped application identity](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id). A change of reading language also updates the local launch name and share artwork.
 
 ## Reading the evidence
 

@@ -601,3 +601,24 @@ dialog.menu{width:min(92vw,620px)}
 @media(max-width:960px){
  .look .pan:has(img[src*="exhibit/objects/"]){height:clamp(150px,24dvh,270px)}
 }
+/* The monogram is contemporary. The earlier rosette stays on the mount. */
+.notes .emblemNote{display:grid;grid-template-columns:clamp(144px,18vw,186px) 1fr;align-items:center;gap:clamp(22px,4vw,52px);padding-block:32px}
+.emblemNote h2{margin:0 0 12px}
+.emblemNote p+p{font-size:.94em;margin-top:9px}
+.emblemPrint{display:grid;place-items:center;position:relative;isolation:isolate;aspect-ratio:1;overflow:hidden;background:linear-gradient(160deg,#143438,#041416);border:var(--hair)}
+.emblemPrint:before{content:"";position:absolute;inset:-22%;z-index:-1;opacity:.064;background:url(seal.svg) center/contain no-repeat}
+.emblemPrint .museumMark{width:69%}
+@media(max-width:600px){
+ .notes .emblemNote{grid-template-columns:1fr;gap:16px}
+ .emblemPrint{width:100%;height:160px;aspect-ratio:auto}
+ .emblemPrint .museumMark{width:114px}
+}
+@media print{
+ .emblemPrint .museumMark,.emblemPrint .glint{color:#143438}
+ .emblemPrint{background:transparent}
+}
+
+/* A hash selects a document, track or scene, including its title and controls.
+   Keep the short introduction above that selection on screen when the browser
+   performs native fragment alignment. Text passages still scroll normally. */
+.caseFile.selected:target,.musicStand:target,.film .frame:target{scroll-margin-block-start:max(100vh,48rem)}

@@ -131,6 +131,9 @@ function collections(ui){
     case 4:return fold('dates',t('Why are two years recorded?','لماذا اختلف تاريخ الوفاة؟'),dates());
    }
  }
+ // The current recording owns the fragment. Assigning the same URL to a
+ // list entry before hydration could briefly scroll past the player. With
+ // scripting disabled, other links should land on their actual source pair.
  function recordings(){
    const current=performances.find(p=>'track-'+p.page===hash)||performances[0];
    return `<div class="listenHead">${pageHead(t('The family’s Diwan channel','قناة الديوان العائلية'),t('Poetry in performance','صوت القصيدة'),t('Seven recordings paired with pages in the Diwan. Select a title, then open the original player.','سبعة تسجيلات تقابلها صفحات من الديوان. اختر نشيدًا ثم افتح مشغّل القناة.'))}</div>
@@ -144,9 +147,9 @@ function collections(ui){
      <div class="editionInfo">${publishedOn(current,ar)} <span dir="ltr">${timer(current.seconds)}</span></div>
      <div class="videoLinks">${out('https://www.youtube.com/watch?v='+current.id,t('Watch on YouTube','شاهد على يوتيوب'))}${out(current.url,t('Read in the Diwan · p. ','اقرأ في الديوان · ص ')+n(current.page))}</div>
      <p class="privacy">${t('The channel supplies the performances. Opening its player connects to YouTube and pauses the museum soundtrack. The channel does not identify the singer or the performance date in the video description.','من قناة الديوان. لم يرد اسم المؤدّي أو تاريخ الأداء في وصف التسجيل. عند فتح المشغّل يتصل المتصفح بيوتيوب ويتوقّف صوت المتحف مؤقتًا.')}</p>${ref('family')}</section>
-     <nav class="takes" aria-label="${t('Recordings','التسجيلات')}">${performances.map((p,i)=>link('recordings',`<small>${count(i)}</small><span>${mediaTitle(p,ar)}</span><small>${t('p. ','ص ')}${n(p.page)}</small>${icon('audio')}`,'take'+(current===p?' on':''),'track-'+p.page).replace('<a ',current===p?'<a ':'<a id="track-'+p.page+'" ')).join('')}</nav>
+     <nav class="takes" aria-label="${t('Recordings','التسجيلات')}">${performances.map((p,i)=>link('recordings',`<small>${count(i)}</small><span>${mediaTitle(p,ar)}</span><small>${t('p. ','ص ')}${n(p.page)}</small>${icon('audio')}`,'take'+(current===p?' on':''),'track-'+p.page)).join('')}</nav>
     </div>
-    <noscript><style>.takes{display:none}</style><div class="plainAudio">${performances.map(p=>'<article><h2>'+mediaTitle(p,ar)+'</h2>'+out('https://www.youtube.com/watch?v='+p.id,t('On YouTube','على يوتيوب'))+'　'+out(p.url,t('Page ','صفحة ')+n(p.page))+'</article>').join('')}</div></noscript>
+    <noscript><style>.takes{display:none}</style><div class="plainAudio">${performances.map(p=>'<article'+(p===current?'':' id="track-'+p.page+'"')+'><h2>'+mediaTitle(p,ar)+'</h2>'+out('https://www.youtube.com/watch?v='+p.id,t('On YouTube','على يوتيوب'))+'　'+out(p.url,t('Page ','صفحة ')+n(p.page))+'</article>').join('')}</div></noscript>
     ${action('poetry',t('Return to the Diwan','العودة إلى الديوان'))}`;
  }
  return {documents,recordings,chapterPiece,reply,entry};

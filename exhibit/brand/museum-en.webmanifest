@@ -1,0 +1,49 @@
+{
+  "id": "/amer-alshuaibi-museum/",
+  "scope": "../../",
+  "start_url": "../../en.html",
+  "lang": "en",
+  "dir": "ltr",
+  "name": "Sheikh Amer bin Sulaiman bin Khalfan Al Shuaibi Digital Museum",
+  "short_name": "Al Shuaibi",
+  "display": "standalone",
+  "theme_color": "#081617",
+  "background_color": "#061214",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "adaptive-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Watch the journey",
+      "url": "../../en-voyage.html"
+    },
+    {
+      "name": "Audio tour",
+      "url": "../../en-tour.html"
+    },
+    {
+      "name": "Documents",
+      "url": "../../en-documents.html"
+    }
+  ]
+}

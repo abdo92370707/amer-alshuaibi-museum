@@ -19,7 +19,7 @@ function museum(ar,key,hash=''){
  const pageHead=(small,heading,desc='')=>`<div class="lead"><div class="over">${small}</div><h1>${heading}</h1>${desc?`<p>${desc}</p>`:''}</div>`;
  const btn=(cmd,txt,cls='',aria='')=>`<button type="button" data-do="${cmd}" class="${cls}" ${aria?'aria-label="'+html(aria)+'" title="'+html(aria)+'"':''}>${txt}</button>`;
  const round=(cmd,name,caption)=>btn(cmd,icon(name),'round',caption);
- const logo=()=>link('home',seal+`<span>${t('Al Shuaibi','الشعيبي')}<small>${t('Digital Museum','المتحف الرقمي')}</small></span>`,'brand');
+ const logo=()=>link('home',museumMark+`<span>${t('Al Shuaibi','الشعيبي')} <small>${t('Digital Museum','المتحف الرقمي')}</small></span><span class="sr"> · ${t('Museum entrance','مدخل المتحف')}</span>`,'brand');
  const top=['home','archive','documents','gallery','atlas','credits'];
  const chapter=Number(key.split('-')[1])-1;
  const nav=()=>top.map(k=>link(k,k==='gallery'?t('Gallery','الصور'):title(k),k===(top.includes(key)?key:['pemba','weti'].includes(key)?'documents':Number.isInteger(chapter)||['paths','tour','biography','voyage'].includes(key)?'home':'archive')?'current':'')).join('');
@@ -197,6 +197,11 @@ function museum(ar,key,hash=''){
  function credits(){
   return pageHead(t('Independent family museum','متحف أسري مستقل'),t('Sheikh Amer bin Sulaiman bin Khalfan Al Shuaibi','الشيخ عامر بن سليمان بن خلفان الشعيبي'),t('The museum brings together a family account, published scholarship and images of places in Oman and the Zanzibar archipelago. No authenticated portrait of the Sheikh has been identified in the material reviewed.','يجمع المتحف رواية الأسرة ودراسات منشورة وصورًا لمواضع في عُمان وأرخبيل زنجبار. لم نعثر في المواد التي راجعناها على صورة شخصية موثّقة للشيخ.'))+
    action('references')+`<div class="notes">
+   <section id="museum-emblem" class="emblemNote"><div class="emblemPrint" aria-hidden="true">${museumMark}</div>
+    <div><h2>${t('The museum emblem','شعار المتحف')}</h2>
+    <p>${t('The Arabic name Amer begins with the letter ʿayn <bdi lang="ar">ع</bdi>. Look for a sail in the space inside the letter and the hull of a boat in its lower curve. Together they recall the passage between Oman and Zanzibar.','يبدأ الشعار بحرف العين من اسم «عامر». في فراغ الحرف يلوح شراع، وفي انحناءة القلم أسفله يتشكّل بدن سفينة بين عُمان وزنجبار.')}</p>
+    <p>${t('The letter and star are a contemporary design for this museum. They do not reproduce a seal or signature of the Sheikh.','رسمنا الحرف والنجمة لهذا المتحف الرقمي. الشعار تصميم معاصر لا يحاكي ختمًا أو توقيعًا للشيخ.')}</p></div>
+   </section>
    <section id="artwork"><h2>${t('The entrance painting','لوحة المدخل')}</h2><p>${artText()}</p></section>
    <section id="rights-photos"><h2>${title('gallery')}</h2><p>${t('The photographs are modern. The museum resized and compressed images as WebP, AVIF or JPEG. Some previews crop the frame. ShareAlike terms continue to apply to those adaptations. Open each source and licence below.','الصور معاصرة. غيّر المتحف المقاسات وضغط الصور بصيغ WebP وAVIF وJPEG، واقتصّ بعض المعاينات. تحتفظ النسخ المعدّلة بتراخيص المشاركة بالمثل حيث تنطبق. فيما يأتي سجلّ المصادر والرخص.')}</p>
    ${photos.map((p,i)=>`<article id="credit-${p.id}">${link('gallery',count(i)+'　'+pick(p.title)+' · '+pick(p.date),'','scene-'+p.id)}${credit(p)}</article>`).join('')}
@@ -236,7 +241,7 @@ function museum(ar,key,hash=''){
     <div class="editionInfo">${publishedOn(song,ar)} <span dir="ltr">${timer(song.seconds)}</span></div>
     <p>${t('If the player is unavailable, open the original recording on YouTube.','إذا لم يظهر المشغّل فافتح التسجيل الأصلي على يوتيوب.')}</p><div class="videoLinks">${out('https://www.youtube.com/watch?v='+song.id,t('Watch on YouTube','شاهد على يوتيوب'))}${out(song.url,t('Read in the Diwan · p. ','اقرأ في الديوان · ص ')+n(song.page))}</div>`;
    }else if(name==='art'){
-    caption=t('About the artwork','عن اللوحة');body=`<img src="exhibit/crossing-sm.webp" alt=""><p>${artText()}</p>${action('credits')}`;
+    caption=t('About the artwork','عن اللوحة');body=`<img src="exhibit/crossing-sm.webp" alt=""><p>${artText()}</p>${action('credits',t('The museum emblem','شعار المتحف'),'museum-emblem')}`;
    }else if(name==='menu'){
     caption=t('Explore','استكشف');body=`<nav class="allRooms" aria-label="${caption}">${['search','home','voyage','tour','archive','documents','recordings','gallery','atlas','paths','references','credits'].map(k=>action(k)).join('')}</nav>`;
    }else{
@@ -252,6 +257,7 @@ function museum(ar,key,hash=''){
  }
  function searchRows(){
    const items=pages.filter(k=>!['search','home'].includes(k)).map(k=>[k,'',title(k),labels[k].join(' ')]);
+   items.push(['credits','museum-emblem',t('The museum emblem','شعار المتحف'),'شعار المتحف رمز ايقونة أيقونة حرف العين عامر شراع نجمة museum emblem logo icon identity Arabic letter ayn sail star']);
    journey.forEach((c,i)=>items.push(['chapter-'+(i+1),'',pick(c.title),[c.label,c.date,c.text,c.more,c.note].flat().join(' ')]));
    photos.forEach(p=>items.push(['gallery','scene-'+p.id,pick(p.title),[p.title,p.desc,p.date,p.author].flat().join(' ')]));
    reading.forEach(([id,h,p])=>items.push(['references',id,h,h+' '+p]));

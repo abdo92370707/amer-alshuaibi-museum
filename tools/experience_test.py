@@ -274,6 +274,23 @@ def objects(t):
     shot(t,'cabinet')
 
 
+def direct_entries(t):
+    # The URL identifies a view. Opening one should not hide the introduction
+    # and controls or first scroll to an object and then jump back.
+    t.add_init_script("""window.initialScroll=0;
+      for(const event of ['scroll','load','pageshow']){
+        addEventListener(event,()=>initialScroll=Math.max(initialScroll,scrollY));
+      }""")
+    for entry in ['en-documents.html#sheet-map', 'documents.html#sheet-reply',
+                  'en-recordings.html#track-58', 'voyage.html#frame-2']:
+        load(t, entry)
+        t.wait_for_timeout(150)
+        expect(t.evaluate('scrollY<2 && initialScroll<2'), 'no initial jump for ' + entry)
+    load(t,'chapter-3.html#answer')
+    expect(t.is_visible('#answer .linePrint') and t.evaluate('scrollY>10'),
+           'text passages still scroll to the requested answer')
+
+
 def performance(t):
     load(t, 'en-recordings.html#track-58')
     expect(t.evaluate('scrollY<2'), 'selected performance link opens by player')
@@ -369,7 +386,7 @@ def preferences(t):
     command(t,'menu')
     expect(t.is_visible('dialog .allRooms'),'room directory')
     t.keyboard.press('Escape')
-    expect(t.evaluate("document.activeElement.dataset.do==='menu'"),'menu restores focus')
+    t.wait_for_function("!document.querySelector('dialog').open && document.activeElement.dataset.do==='menu'")
     t.click('.invitation .primary')
     t.locator('summary').first.click()
     t.click('.onward a')
@@ -382,7 +399,9 @@ def plain(t):
     expect(t.locator('.caseFile:visible').count()==4, 'all four records as plain HTML')
     load(t,'voyage.html')
     expect(t.locator('.filmStory article:visible').count()==6,'six standalone texts')
-    load(t,'en-recordings.html')
+    load(t,'en-recordings.html#track-58')
+    expect(t.locator('.plainAudio #track-58 a').count()==2 and t.evaluate('scrollY>10'),
+           'direct links lead to the chosen recording and page without scripts')
     expect(t.locator('.plainAudio a[href*="youtube.com/watch"]:visible').count()==7,'all original source links')
     load(t,'en-tour.html')
     expect(t.locator('.cue:visible').count()==6 and t.locator('audio[controls]').count()==1,'text and native playback')
@@ -396,6 +415,7 @@ try:
         test(browser, '24 touch layouts and resume', dock, touch=True)
         test(browser, 'bilingual retrieval', search)
         test(browser, 'source reading', objects, touch=True)
+        test(browser, 'direct entrances', direct_entries, touch=True)
         test(browser, 'performance player', performance, touch=True)
         test(browser, 'film', film, touch=True)
         test(browser, 'WebGL fallback', fallback)

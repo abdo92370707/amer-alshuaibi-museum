@@ -29,3 +29,14 @@ const marks={
 };
 const icon=n=>`<svg class="ico ${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${marks[n]}</svg>`;
 const seal=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" stroke="#e6be7e" stroke-width="1.45" aria-hidden="true"><g transform="translate(40 40)">${Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45})"><path d="M0-38 11-19 0-6-11-19Z M0-29 5-19 0-11-5-19Z"/><path d="m0-23 2 4-2 4-2-4z" fill="#e6be7e"/><path d="M-12-29-6-28M12-29 6-28"/></g>`).join('')}<circle r="3" fill="#e6be7e"/></g></svg>`;
+// The first letter of عامر. The cut in its counter is a sail. Its lower
+// curve describes a hull. Neither the Arabic letter nor the star is mirrored.
+const emblem={
+ letter:'M65 4C29 12 8 43 35 55C21 61 10 68 10 76C20 95 74 100 95 56C71 78 35 82 20 72C22 67 51 57 76 46L85 29L52 41Q46 23 65 4ZM31 40Q31 33 46 21L42 44Q31 45 31 40Z',
+ star:'M68 9C69 17 72 20 79 21C72 22 69 25 68 33C67 25 64 22 57 21C64 20 67 17 68 9Z'
+};
+const museumMark=`<svg class="museumMark" xmlns="http://www.w3.org/2000/svg" viewBox="3 0 96 96" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" d="${emblem.letter}"/><path class="glint" d="${emblem.star}"/></svg>`;
+const identityCopy={
+ ar:{desc:'اكتشف سيرة الشيخ عامر بن سليمان بن خلفان الشعيبي في متحف الأسرة، من وادي بني خالد بعُمان إلى بيمبا بأرخبيل زنجبار.',short:'متحف الشعيبي',name:'متحف الشيخ عامر بن سليمان بن خلفان الشعيبي الرقمي',alt:'شعار متحف الشعيبي واسم الشيخ عامر بجوار لوحة بحرية معاصرة',actions:['شاهد الرحلة','الجولة المسموعة','قاعة الوثائق']},
+ en:{desc:'Explore the family museum of Sheikh Amer Al Shuaibi, an Omani scholar, judge and poet whose story connects Wadi Bani Khalid with Pemba in the Zanzibar archipelago.',short:'Al Shuaibi',name:'Sheikh Amer bin Sulaiman bin Khalfan Al Shuaibi Digital Museum',alt:'Al Shuaibi Digital Museum, the Sheikh’s name and a contemporary painting of a dhow at sea',actions:['Watch the journey','Audio tour','Documents']}
+};

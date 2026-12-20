@@ -1,6 +1,6 @@
 # بين ضفّتين · Between Two Shores
 
-هذه نسخة المراجعة الثانية لمتحف الشيخ عامر بن سليمان بن خلفان الشعيبي. بعد [تنزيل الفرع](https://github.com/abdo92370707/amer-alshuaibi-museum/archive/refs/heads/exhibition/two-shores.zip) وفكّ ضغطه، افتح `index.html` بالعربية أو `en.html` بالإنجليزية. التقطت الصور أدناه من واجهة المتحف.
+هذه نسخة المراجعة الثالثة لمتحف الشيخ عامر بن سليمان بن خلفان الشعيبي. بعد [تنزيل الفرع](https://github.com/abdo92370707/amer-alshuaibi-museum/archive/refs/heads/exhibition/two-shores.zip) وفكّ ضغطه، افتح `index.html` بالعربية أو `en.html` بالإنجليزية. التقطت الصور أدناه من واجهة المتحف.
 
 Extract the review branch and open the Arabic or English entrance in a browser. Browse in silence, follow a five-chapter route, or begin with the film. The review branch is separate from the public museum.
 
@@ -11,6 +11,14 @@ Extract the review branch and open the Arabic or English entrance in a browser. 
 ![English entrance and chapter navigation](docs/entrance-en.jpg)
 
 لوحة المدخل تخيّل فنّي معاصر أُنتج بمساعدة الذكاء الاصطناعي. تشرح علامة المعلومات طبيعتها. إذا توقّفت في أحد الفصول، يظهر رابط للعودة إليه في المدخل عند السماح بالتخزين المحلي.
+
+## الشعار · The emblem
+
+![حرف العين في اسم عامر والشراع في فراغه](docs/emblem.jpg)
+
+رُسمت العين مع النجمة للمتحف الرقمي. تحتفظ الأيقونة الصغيرة بفراغ الحرف في المتصفح، ويستقرّ الرمز كاملًا داخل المساحة الوسطى عند قص أيقونة الهاتف.
+
+The symbol reads in the same direction beside either wordmark. Select the header or footer identity to return to the entrance without interrupting the audio guide.
 
 ## وراء الأفق · Six scenes
 
@@ -62,6 +70,7 @@ The phone captures use a 390 × 844 CSS pixel viewport. They are browser simulat
 - Chrome, Firefox and WebKit automated runs covered voice changes while playing and paused, all five chapter links during narration, 24 touch layouts per engine, search ranking, the document viewer, the optional video frame, motion preferences, focus restoration, no WebGL and no JavaScript. The interaction tests isolate external players. A separate network check played the opening seconds of *Song of the Sea* in the embedded channel player.
 - All 48 pages were checked in Chrome at 320, 390, 768 and 1440 CSS pixels. A further route test covered 820 and 1024. No page-level horizontal overflow was found. The selected axe-core A and AA rules returned no confirmed violations at 390 and 1440. Automated results cannot establish accessibility conformance.
 - The Chrome checks exercised local HTTP and extracted-file playback. Local assets are sufficient for the guide, photographs, captions and text. The readings, external catalogues and recordings hosted elsewhere depend on network availability and service policies.
+- Chrome read the two manifests, the launch language and three shortcuts in both deployment paths. The saved-site icon was measured against the circular mask area. A physical home-screen installation was not performed.
 - [Visitor review](docs/visitor-review.md) describes the proposed human sessions, including local pronunciation, specialist reading of the legal answer, screen readers and physical devices. No human sessions or specialist approvals are claimed.
 
 See the [installation and test instructions](README.md) and [curatorial notes](EXHIBITION.md) for the sources, limits and production credits.
