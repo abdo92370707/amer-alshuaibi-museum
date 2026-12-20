@@ -64,7 +64,7 @@ header .menu{display:none}
 .painting,.painting:after,.painting picture,.painting img,.painting canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .painting{height:calc(100% - var(--rail)*.35);overflow:hidden;z-index:-1}
 .painting img{object-fit:cover;object-position:65% 58%}
-.painting:after{content:"";background:linear-gradient(180deg,#020d11b8,transparent 23%,transparent 69%,#061214 100%),linear-gradient(90deg,#0413158c,rgba(3,16,19,.36) 35%,transparent 60%)}
+.painting:after{content:"";background:linear-gradient(180deg,#020d11b8,transparent 23%,transparent 69%,#061214 100%),linear-gradient(90deg,#0413158c,rgba(3,16,19,.43) 36%,transparent 60%)}
 [dir=rtl] .painting{transform:scaleX(-1)}
 .painting canvas{z-index:1}
 .invitation{align-self:center;padding:clamp(30px,6vh,100px) 0 clamp(38px,7.2vh,108px);margin-inline-start:calc(var(--page) + 2.55vw);width:46vw;position:relative}
@@ -74,7 +74,7 @@ header .menu{display:none}
 .kicker svg{width:13px;height:13px}
 .invitation h1{font-size:clamp(82px,min(8.16vw,13.15vh),164px);line-height:.94;letter-spacing:-.042em;margin:clamp(18px,2.8vh,34px) 0 clamp(19px,3vh,40px);margin-inline-start:-.035em}
 .invitation em{display:block;font-style:italic;color:#f1ce98;letter-spacing:-.048em}
-.invitation p{font-size:clamp(16px,1.22vw,22px);color:#f1eee7e6;max-width:min(25em,39vw);line-height:1.72;text-wrap:pretty}
+.invitation p{font-size:clamp(16px,1.22vw,22px);color:#f9f6f0;text-shadow:0 1px 4px #02080ab0;max-width:min(25em,39vw);line-height:1.72;text-wrap:pretty}
 .invitation:lang(ar){width:42vw}
 .invitation:lang(ar) h1{font-size:clamp(75px,min(7.75vw,12vh),153px);line-height:1.21;letter-spacing:0;margin:1.6vh 0 .36em}
 .invitation:lang(ar) em{font-style:normal;letter-spacing:0}
@@ -283,7 +283,7 @@ dialog .action{width:100%;justify-content:space-between;padding:10px 0}
  .rail .etch{width:36px}
  .rail a+a:before{height:54%}
  .painting img{object-position:64% 55%}
- .painting:after{background:linear-gradient(180deg,#041011af,transparent 35%,transparent 62%,#061214 100%),linear-gradient(90deg,#041315a8,#05121466 39%,transparent 75%)}
+ .painting:after{background:linear-gradient(180deg,#041011af,transparent 35%,transparent 62%,#061214 100%),linear-gradient(90deg,#041315a8,#0512147e 40%,transparent 75%)}
  .invitation h1{font-size:9vw}
  .invitation .actions{gap:16px}
  .invitation .primary,.listen{font-size:13px;gap:10px}
@@ -411,7 +411,7 @@ dialog .action{width:100%;justify-content:space-between;padding:10px 0}
 }
 
 @media(min-width:761px) and (max-width:1210px) and (min-aspect-ratio:4/5){
- .painting:after{background:linear-gradient(180deg,#031113b8,transparent 28%,transparent 67%,#061214 100%),linear-gradient(90deg,#041315a8,#0413157a 40%,transparent 63%)}
+ .painting:after{background:linear-gradient(180deg,#031113b8,transparent 28%,transparent 67%,#061214 100%),linear-gradient(90deg,#041315a8,#0413158c 41%,transparent 63%)}
  .invitation p{max-width:37vw}
 }
 @media(max-width:760px),(max-aspect-ratio:4/5) and (max-width:1050px){

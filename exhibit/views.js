@@ -1,6 +1,6 @@
 // The static builder and the live visitor both use these views.
 const labels={
- home:['Exhibition','المعرض'],archive:['Collections','المجموعات'],atlas:['Atlas','الأطلس'],credits:['About','عن المتحف'],search:['Search','بحث'],paths:['Visitor trails','مسارات الزيارة'],tour:['Audio tour','الجولة المسموعة'],biography:['A life in dates','محطات السيرة'],genealogy:['Family lineage','النسب'],gallery:['Photographs','الصور'],pemba:['The Pemba survey','خريطة بيمبا'],weti:['Wete in print','ويتة في كتاب'],jurisprudence:['Legal writings','القضاء والفقه'],questions:['Seventeen questions','سبع عشرة مسألة'],poetry:['The Diwan','الديوان'],references:['Reading room','المراجع']
+ home:['Exhibition','المعرض'],archive:['Collections','المجموعات'],atlas:['Atlas','الأطلس'],credits:['About','عن المتحف'],search:['Search','بحث'],paths:['Visitor trails','مسارات الزيارة'],tour:['Audio tour','الجولة المسموعة'],biography:['A life in dates','محطات السيرة'],genealogy:['Family lineage','النسب'],gallery:['Photographs','الصور'],pemba:['The Pemba survey','خريطة بيمبا'],weti:['Wete in print','ويتة في كتاب'],jurisprudence:['Legal writings','القضاء والفقه'],questions:['Seventeen questions','سبع عشرة مسألة'],poetry:['The Diwan','الديوان'],references:['Reading room','المراجع'],documents:['Documents','الوثائق'],recordings:['Recordings','التسجيلات'],voyage:['Film','العرض السينمائي']
 };
 journey.forEach((c,i)=>labels['chapter-'+(i+1)]=c.label);
 const pages=Object.keys(labels);
@@ -20,9 +20,9 @@ function museum(ar,key,hash=''){
  const btn=(cmd,txt,cls='',aria='')=>`<button type="button" data-do="${cmd}" class="${cls}" ${aria?'aria-label="'+html(aria)+'" title="'+html(aria)+'"':''}>${txt}</button>`;
  const round=(cmd,name,caption)=>btn(cmd,icon(name),'round',caption);
  const logo=()=>link('home',seal+`<span>${t('Al Shuaibi','الشعيبي')}<small>${t('Digital Museum','المتحف الرقمي')}</small></span>`,'brand');
- const top=['home','archive','gallery','atlas','credits'];
+ const top=['home','archive','documents','gallery','atlas','credits'];
  const chapter=Number(key.split('-')[1])-1;
- const nav=()=>top.map(k=>link(k,k==='gallery'?t('Gallery','الصور'):title(k),k===(top.includes(key)?key:key==='pemba'?'atlas':Number.isInteger(chapter)||['paths','tour','biography'].includes(key)?'home':'archive')?'current':'')).join('');
+ const nav=()=>top.map(k=>link(k,k==='gallery'?t('Gallery','الصور'):title(k),k===(top.includes(key)?key:['pemba','weti'].includes(key)?'documents':Number.isInteger(chapter)||['paths','tour','biography','voyage'].includes(key)?'home':'archive')?'current':'')).join('');
  function header(){
    return `<a class="skip" href="#main">${t('Skip to content','انتقل إلى المحتوى')}</a>${logo()}<nav aria-label="${t('Museum','المتحف')}">${nav()}</nav>
     <div class="utilities">${link('search',icon('search')+'<span class="sr">'+title('search')+'</span>','searchLink')}
@@ -31,7 +31,7 @@ function museum(ar,key,hash=''){
     ${btn('menu',icon('menu'),'menu',t('Menu','القائمة'))}</div>`;
  }
  const rail=()=>`<nav class="rail" aria-label="${t('Exhibition chapters','فصول المعرض')}">${journey.map((c,i)=>link('chapter-'+(i+1),illustration(i)+`<span><small>${t('Chapter','الفصل')} ${count(i)}</small>${pick(c.label)}</span>`,i===chapter?'here':'')).join('')}</nav>`;
- const footer=()=>`<footer>${logo()}<nav>${['paths','archive','tour','atlas','search','credits'].map(k=>link(k)).join('')}</nav><div class="refs">${['x','wiki','youtube','blog'].map((k,i)=>out(urls[k],['X',t('Wikipedia','ويكيبيديا'),'YouTube',t('Archived blog','المدوّنة')][i])).join('')}</div></footer>`;
+ const footer=()=>`<footer>${logo()}<nav>${['paths','archive','documents','recordings','voyage','tour','atlas','search','credits'].map(k=>link(k)).join('')}</nav><div class="refs">${['x','wiki','youtube','blog'].map((k,i)=>out(urls[k],['X',t('Wikipedia','ويكيبيديا'),'YouTube',t('Archived blog','المدوّنة')][i])).join('')}</div></footer>`;
  function home(){
    return `<div class="landing">
     <div class="painting"><picture><source media="(max-width:760px)" srcset="exhibit/crossing-sm.webp"><img src="exhibit/crossing.webp" alt="${t('Contemporary illustration of a dhow under sail at sunset','رسم معاصر لسفينة شراعية عند الغروب')}" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas></div>
@@ -40,6 +40,7 @@ function museum(ar,key,hash=''){
      <h1>${t('Sheikh Amer','الشيخ عامر')} <em>${t('Al Shuaibi','الشعيبي')}</em></h1>
      <p>${t('The life and legacy of an Omani scholar, judge and poet across the Indian Ocean.','سيرة عالمٍ وقاضٍ وشاعرٍ عُمانيّ، وأثره الممتدّ من وادي بني خالد إلى سواحل زنجبار.')}</p>
      <div class="actions">${link('chapter-1',t('Begin the journey','ابدأ الرحلة')+icon('arrow'),'primary')}${link('tour',`<span class="round">${icon('play')}</span>${title('tour')}`,'listen')}</div>
+     <div class="otherWays">${link('voyage',icon('film')+t('Watch the journey','شاهد الرحلة'),'filmEntry')}<span id="again" hidden></span></div>
     </div>
     <div class="artnote">${btn('art',icon('info'),'infoArt',t('About the artwork','عن اللوحة'))}</div>
     ${rail()}
@@ -50,11 +51,13 @@ function museum(ar,key,hash=''){
  const inspect=(i,content)=>`<a class="inspect" aria-label="${html(t('Enlarge','تكبير')+' · '+(i==='map'?title('pemba'):i==='plate'?title('weti'):pick(photos[i].title)))}" data-look="${i}" href="${i==='map'?'assets/maps/pemba.webp':i==='plate'?'assets/images/weti1909.webp':photos[i].image}">${content}<span class="round">${icon('fit')}</span></a>`;
  function scene(){
     const c=journey[chapter], p=photos[c.photo],end=chapter===4;
-    return `<article class="scene"><figure>${inspect(c.photo,pic(p))}${chapter===1?`<label class="horizon">${t('Pan across the harbour','حرّك المشهد عبر الميناء')}<input dir="ltr" id="horizon" type="range" min="0" max="100" value="32"></label>`:''}<figcaption>${pick(p.title)} · ${pick(p.date)} ${credit(p)}</figcaption></figure>
+    const caption=(end?t('Wadi Bani Khalid, Oman · ','وادي بني خالد، عُمان · '):'')+pick(p.title);
+    return `<article class="scene scene${chapter+1}"><figure>${inspect(c.photo,pic(p))}${chapter===1?`<label class="horizon">${t('Pan across the harbour','حرّك المشهد عبر الميناء')}<input dir="ltr" id="horizon" type="range" min="0" max="100" value="32"></label>`:''}<figcaption>${caption} · ${pick(p.date)} ${credit(p)}</figcaption></figure>
      <div class="story"><div class="over">${t('Chapter','الفصل')} ${count(chapter)}　/　${pick(c.date)}</div>
      <h1>${pick(c.title)}</h1>${chapter===3?'<blockquote lang="ar" dir="rtl">'+verses[1].split('<br>')[0]+'</blockquote>':''}
      <p>${pick(c.text)}</p><p>${pick(c.more)}</p>
-     ${action(c.link,pick(c.cta))}
+     ${collection.chapterPiece(chapter)}
+     <div class="onward">${action(c.link,pick(c.cta),chapter===2?'law-2':'')}${chapter===1?action('voyage',t('At sea','مشهد المحيط'),'frame-2'):chapter===3?action('recordings',t('Listen to other poems','اسمع أناشيد أخرى')):chapter===4?action('documents',t('Read the documents','اقرأ الوثائق')):''}</div>
      <details><summary>${t('Sources & context','المصادر والسياق')}</summary><p>${pick(c.note)}</p>${refs(...c.sources)}</details>
      <div class="actions">${link(end?'paths':'chapter-'+(chapter+2),(end?t('More trails','مسارات أخرى'):t('Next','التالي')+' · '+pick(journey[chapter+1].label))+icon('arrow'),'primary')}${link(chapter?'chapter-'+chapter:'home',icon('back')+t('Back','السابق'),'backLink')}</div></div>
     </article>${rail()}`;
@@ -62,12 +65,12 @@ function museum(ar,key,hash=''){
  const sections=[
  ['gallery',0,'12 '+t('photographs','صورة')],['pemba','map','1911 – 1912'],['weti','plate','1909'],
  ['poetry',9,t('Verse & performance','الشعر والإنشاد')],['jurisprudence',11,t('17 questions','١٧ مسألة')],['genealogy',2,t('Family record','رواية الأسرة')],
- ['biography',3,t('Chronology','التسلسل الزمني')],['tour',8,'01:11'],['references',7,t('Publications & sources','الكتب والمصادر')]
+ ['biography',3,t('Chronology','التسلسل الزمني')],['tour',8,t('English & Arabic','بالعربية والإنجليزية')],['references',7,t('Publications & sources','الكتب والمصادر')]
  ];
  function cards(rows){
     return `<div class="cards">${rows.map(([k,image,material])=>link(k,`<div class="cover">${typeof image==='number'?pic(photos[image],true,true):`<img loading="lazy" alt="" src="${image==='map'?'assets/maps/pemba-small.webp':'assets/images/weti1909-sm.webp'}">`}</div><small>${n(material)}</small><h2>${title(k)} ${icon('arrow')}</h2>`,'tile')).join('')}</div>`;
  }
- function archive(){return pageHead(t('Family museum','المتحف الأسري'),title(key),t('Look closely at a place, follow a line of verse, or turn to the printed sources.','تأمّل ملامح المكان، أو تتبّع بيتًا من الشعر، أو عُد إلى المصادر المطبوعة.'))+action('search',t('Search all collections','ابحث في جميع المجموعات'))+cards(sections)}
+ function archive(){return pageHead(t('Family museum','المتحف الأسري'),title(key),t('Look closely at a place, follow a line of verse, or turn to the printed sources.','تأمّل ملامح المكان، أو تتبّع بيتًا من الشعر، أو عُد إلى المصادر المطبوعة.'))+action('search',t('Search all collections','ابحث في جميع المجموعات'))+`<nav class="gateways" aria-label="${t('Selected experiences','مختارات المتحف')}">${link('documents',illustration(4)+'<span>'+t('Document gallery','قاعة الوثائق')+'</span>'+icon('arrow'))}${link('recordings',icon('guide')+'<span>'+t('Poetry in performance','صوت القصيدة')+'</span>'+icon('arrow'))}${link('voyage',icon('film')+'<span>'+t('Watch the journey','شاهد الرحلة')+'</span>'+icon('arrow'))}</nav>`+cards(sections)}
  function gallery(){
     return galleryHTML({ar,pick,btn,round,t,n,link})+'<div class="photolist" id="photographs">'+pageHead(t('Oman & Pemba','عُمان وبيمبا'),title(key),t('Twelve modern views. These photographs do not identify the Sheikh’s house or his court. Select a frame to see it in full.','اثنا عشر مشهدًا معاصرًا لا تعيّن بيت الشيخ أو مجلس قضائه. اختر صورة لتراها كاملة.'))+
     `<div class="filters">${[t('All','الكل'),t('Wadi Bani Khalid','وادي بني خالد'),t('Pemba','بيمبا')].map((s,i)=>btn('area-'+i,s,'pill')).join('')}</div>
@@ -87,16 +90,17 @@ function museum(ar,key,hash=''){
    return `<section class="desk"><figure class="paper">${inspect(id,`<img src="${map?'assets/maps/pemba-small.webp':'assets/images/weti1909-sm.webp'}" alt="${title(key)}">`)}</figure>
     <article>${pageHead(map?t('British Library  ·  1911–1912','المكتبة البريطانية  ·  ١٩١١–١٩١٢'):t('Smithsonian Libraries  ·  1909','مكتبات سميثسونيان  ·  ١٩٠٩'),title(key),map?mapNote:plateNote)}
      ${btn('look-'+id,icon('fit')+t('Examine in detail','افحص الوثيقة'),'primary')}
-     ${map?`<div class="spots">${marks.map(([anchor,,,,name,body],i)=>`<details id="${anchor}"><summary>${count(i)}　<bdi>${name}</bdi></summary><p>${body}</p>${btn('focus-'+i,icon('plus')+t('See on sheet','كبّر الموضع'),'action')}</details>`).join('')}</div>`:`<p>${t('1909 is the year of publication. The dates of the photographs have not been established.','١٩٠٩ سنة نشر الكتاب. لا نعرف تاريخ التقاط الصورتين على وجه اليقين.')}</p>`}
+     ${map?`<div class="spots">${marks.map(([anchor,,,,name,body],i)=>`<details id="${anchor}"><summary>${count(i)}　<bdi>${name}</bdi></summary><p>${body}</p>${btn('focus-'+i,icon('plus')+t('See on sheet','كبّر الموضع'),'action')}</details>`).join('')}</div>`:`<div class="spots">${btn('find-plate',icon('plus')+t('Find WETI','اعثر على ويتة'),'action')}</div><p>${t('1909 is the year of publication. The dates of the photographs have not been established.','١٩٠٩ سنة نشر الكتاب. لا نعرف تاريخ التقاط الصورتين على وجه اليقين.')}</p>`}
      <div class="note">${map?mapCredit():plateCredit()}${btn('citation',icon('copy')+t('Copy reference','انسخ الإحالة'),'action')}</div>
-     ${action(map?'atlas':'pemba')}</article></section>${map?comparison():''}`;
+     ${action(map?'atlas':'pemba')} ${action('documents',t('In the document gallery','في قاعة الوثائق'),'sheet-'+id)}</article></section>${map?comparison():''}`;
  }
  function comparison(){
-    return `<section class="comparison"><div class="over">${t('Two views of Pemba','صورتان لبيمبا')}</div><h2>${t('One town, two spellings','بلدة واحدة بتهجئتين')}</h2>
+    return `<section class="comparison" id="compare-maps"><div class="over">${t('Two views of Pemba','صورتان لبيمبا')}</div><h2>${t('One town, two spellings','بلدة واحدة بتهجئتين')}</h2>
     <p>${t('Find WETI in the survey and Wete on the modern island chart. Each map has its own scale. The difference between their outlines cannot tell us how the coast has changed.','تتبّع اسم البلدة من WETI في ورقة المسح إلى Wete في الأطلس الحديث. يختلف مقياس الخريطتين، فلا يمكن قياس تغيّر الساحل من اختلاف الرسم.')}</p>
     ${btn('compare',icon('plus')+t('Locate Wete','حدّد ويتة'),'action')}
     <div class="twins" dir="ltr"><figure><div style="--cx:52.2%;--cy:48.1%"><img src="assets/maps/pemba-small.webp" loading="lazy" alt="${title('pemba')}"></div><figcaption>WETI　/　1911–1912</figcaption></figure>
     <figure><div style="--cx:57.946%;--cy:27.942%"><img src="assets/maps/sea-islands.svg" alt="${title('atlas')}" loading="lazy"></div><figcaption>Wete　/　${t('Modern atlas','الأطلس المعاصر')}</figcaption></figure></div>
+    ${btn('find-plate',icon('fit')+t('Find WETI on the book plate','اعثر على ويتة في صفحة الكتاب'),'action')}
     ${action('atlas',t('See the atlas & sources','الأطلس ومصادره'),'place-wete')}</section>`;
  }
  const locations=[
@@ -115,7 +119,7 @@ function museum(ar,key,hash=''){
    pin(0,63.78,18.07)+pin(1,21.13,90.47)+`<span style="left:41%;top:16%">${t('Oman','عُمان')}</span><span style="left:17%;top:62%">${t('East Africa','شرق أفريقيا')}</span><em>${t('Indian Ocean','المحيط الهندي')}</em>`}</div>
    <article>${pageHead(t('Contemporary atlas','أطلس معاصر'),t('Oman & Zanzibar','عُمان وزنجبار'))}
     <noscript>${locations.map(([k,h,info,source])=>`<section id="place-${k}"><h2>${h}</h2><p>${info}</p>${ref(source)}</section>`).join('')}</noscript><nav class="filters">${locations.map(([k,label],i)=>link('atlas',label,'pill '+(index===i?'on':''),'place-'+k)).join('')}</nav>
-    <h2>${name}</h2><p>${body}</p>${action(destination)}${refs(src)}
+    <h2>${name}</h2><p>${body}</p>${action(destination)}${island?action('documents',t('Find WETI in the documents','ويتة في الوثائق'),'sheet-map'):''}${refs(src)}
     <div class="note">${t('The sources leave the ports and route unknown. Coastlines from','لا تعيّن المصادر خطّ السفر أو الموانئ. السواحل من')} ${out(urls.natural,'Natural Earth')} · ${out(urls.wadi,'GeoNames · '+locations[0][1])} · ${out(urls.wete,'GeoNames · '+locations[2][1])} · ${out(urls.by4,'CC BY 4.0')}</div>
     ${island?action('atlas',t('Regional map','خريطة الإقليم'),'place-wadi'):action('atlas',t('Zoom into the islands','كبّر خريطة الجزر'),'place-zanzibar')}</article></section>`;
  }
@@ -128,7 +132,7 @@ function museum(ar,key,hash=''){
   ['family-channel',t('The family archive','رواية الأسرة'),t('The family channel brings together recordings about the poet and his work. The family also provided the text of his genealogy.','تجمع قناة الديوان تسجيلات عن الشاعر وشعره. وأتاحت الأسرة نص النسب بالصياغة المعتمدة لديها.'),['family'],'genealogy']
  ];
  function references(){
-   return pageHead(title('archive'),title(key))+`<div class="records">${reading.map(([id,h,p,s,r])=>`<article id="${id}"><h2>${h}</h2><p>${p}</p>${refs(...s)}${action(r)}</article>`).join('')}</div>`+cards(sections.slice(1,3));
+   return pageHead(title('archive'),title(key))+`<div class="records">${reading.map(([id,h,p,s,r])=>`<article id="${id}"><h2>${h}</h2><p>${p}</p>${refs(...s)}${action(r)}</article>`).join('')}</div>`+action('documents')+cards(sections.slice(1,3));
  }
  function biography(){
    const rows=[['beginnings',0],['learning',0],['judiciary',2],['death',4],['diwan-1982',4],['diwan-2009',4]];
@@ -155,31 +159,31 @@ function museum(ar,key,hash=''){
  function law(){
    const parts=[
     [t('A letter between judges','سؤال من قاضٍ إلى قاضٍ'),t('Sultan bin Muhammad bin Nasir al-Ismaili asks about a will and a debt. Sheikh Amer addresses him as a judge and draws on earlier opinions in his reply. His full name opens this appendix.','يسأل سلطان بن محمد بن ناصر الإسماعيلي عن وصية ودَين. يخاطبه الشيخ عامر بصفة القاضي ويعود إلى أقوال من سبقه. يرد اسم الشيخ كاملًا في مستهلّ الملحق.'),0],
-    [t('Who provides for the family?','مَن ينفق على أسرة الغائب؟'),pick(journey[2].text)+' '+t('Read on to the following page for the reply.','يتواصل الجواب في الصفحة التالية.'),2],
+    [t('Who provides for the family?','مَن ينفق على أسرة الغائب؟'),pick(journey[2].text),2],
     [t('When may a creditor go back to the first debtor?','متى يرجع صاحب الحق على المدين الأول؟'),t('In his response about a transfer of debt, the Sheikh records differing views. He distinguishes who requested the transfer and what terms the parties had agreed.','ينقل الشيخ اختلاف العلماء في الحوالة، ويميّز بين صورها بحسب مَن طلبها وما اشترطه الطرفان.'),16],
     [t('How did the replies survive?','كيف وصلت إلينا الأجوبة؟'),t('The editor found the appendix in one of four copies, marked D (د). The copy date of the main text cannot date the addition or establish that the Sheikh wrote it in his own hand. The index lists the appendix on p. 591.','وجد المحقّق الملحق في نسخة من أربع رمز إليها بحرف «د». لا يحسم تاريخ نسخ المتن وقت إضافة الأجوبة، ولا يثبت أنها بخط الشيخ. يَرِد الملحق في الفهرس ص ٥٩١.'),-1]
    ];
    return pageHead(t('Kishkash · Pemba','كشكاش · بيمبا'),title(key),reading[1][2])+action('questions')+
-    `<div class="timeline">${parts.map(([heading,description,q],i)=>`<article id="law-${i+1}"><h2>${heading}</h2><div><p>${description}</p>${out(q<0?questions[0].url.replace('=433','=592'):questions[q].url,t('Printed source · p. ','الأصل المطبوع · ص ')+n(q<0?591:questions[q].page))}</div></article>`).join('')}</div>`+action('questions');
+    `<div class="timeline">${parts.map(([heading,description,q],i)=>`<article id="law-${i+1}"><h2>${heading}</h2><div><p>${description}</p>${i===1?collection.reply()+action('documents',t('Inspect the printed reply','افحص الجواب المطبوع'),'sheet-reply'):out(q<0?questions[0].url.replace('=433','=592'):questions[q].url,t('Printed source · p. ','الأصل المطبوع · ص ')+n(q<0?591:questions[q].page))}</div></article>`).join('')}</div>`+action('questions');
  }
  function diwan(){
-   return pageHead(t('Verse & performance','الشعر والإنشاد'),title(key),pick(journey[3].more))+
+   return pageHead(t('Verse & performance','الشعر والإنشاد'),title(key),pick(journey[3].more))+action('recordings',t('Seven performances','استمع إلى سبعة أناشيد'))+
    `<section class="verses">${[1,0].map((v,i)=>`<article id="excerpt-${v?'nizwa':'atheer'}"><small>${v?t('Song of the Lovers','نشيد المحبين'):t('A blessing in verse','من شعره')}</small><blockquote dir="rtl" lang="ar">${verses[v]}</blockquote>${ar?'':`<p>${v?'He calls to the Kaws wind from Al Ashkharah and asks it to wake the beloved.':'The lines invoke God’s blessing and offer prayers upon the Prophet Muhammad.'}</p>`}${ref(v?'nizwa':'atheer')}</article>`).join('')}</section>
     <p>${reading[0][2]}</p>${refs('college','diwan','family')}
     <details id="poem-2"><summary>${t('Smallpox in popular memory','نشيد الجدري في الذاكرة الشعبية')}</summary><p>${t('The title on page 70 preserves the name of a disease in song. It does not by itself date an outbreak.','حفظ عنوان النشيد في الصفحة ٧٠ اسم المرض في ذاكرة الناس. أمّا تعيين الواقعة التي قيل فيها فيحتاج إلى شاهد آخر.')}</p>${out(poems[2].url,pick(poems[2].title))}</details>
-    <details id="poem-3"><summary>${t('From the page to the voice','من الصفحة إلى الأداء')}</summary><p>${t('Atheer records the name Nāḥiyat Muṭawwaʿ for a way of singing associated with him. Compare the words on the page with the family recordings.','ترد في أثير تسمية «ناحية مطوّع» لألحان وشلّات ارتبطت باسمه. قارن ألفاظ المطبوع بما تسمعه في تسجيلات الأسرة.')}</p>${refs('atheer','family')}</details>`+indexList(true);
+    <details id="poem-3"><summary>${t('From the page to the voice','من الصفحة إلى الأداء')}</summary><p>${t('Atheer records the name Nāḥiyat Muṭawwaʿ for a way of singing associated with him. Compare the words on the page with the family recordings.','ترد في أثير تسمية «ناحية مطوّع» لألحان وشلّات ارتبطت باسمه. قارن ألفاظ المطبوع بما تسمعه في تسجيلات الأسرة.')}</p>${refs('atheer','family')}${action('recordings')}</details>`+indexList(true);
  }
  function tour(){
-   return pageHead(t('Arabic narration  ·  01:11','سرد عربي  ·  ٠١:١١'),title(key),t('Listen to the Sheikh’s life in six passages. The original Arabic guide uses the synthetic voice Charon. Read the English translation alongside it.','استمع إلى سيرة الشيخ في ستّ محطات بصوت Charon الاصطناعي، وتابع النص مع التسجيل.'))+
+   return pageHead(t('Six stops · Arabic and English','ست محطات · بالعربية والإنجليزية'),title(key),t('Listen in either language and follow the text. The museum uses synthetic voices for both narrations.','اختر لغة الاستماع وتابع النصّ. السرد في اللغتين بصوت اصطناعي معاصر.'))+voiceSelect()+
    `<div class="tourGrid"><section class="player">
     <div class="theatre">
     <div class="cover" id="tourImage">${pic(photos[4])}</div>
     <div class="performance"><div class="caption" aria-live="off">
     <small id="cueTitle">${pick(guideTitles[0])}</small>
     <p id="cueText">${ar?scriptAr[0]:scriptEn[0]}</p></div>
-    <div class="transport">${round('prevCue','back',t('Previous passage','المقطع السابق'))}${btn('narrate',icon('play'),'round',t('Play narration','شغّل السرد'))}${round('nextCue','arrow',t('Next passage','المقطع التالي'))}<span class="elapsed" dir="ltr">0:00</span><input dir="ltr" type="range" min="0" max="71" step="0.1" value="0" data-seek aria-label="${t('Narration position','موضع السرد')}"><span dir="ltr">1:11</span>${round('expand','fit',t('Immersive view','عرض غامر'))}</div></div></div><div id="shotCredit">${credit(photos[4])}</div>
+    <div class="transport">${round('prevCue','back',t('Previous passage','المقطع السابق'))}${btn('narrate',icon('play'),'round',t('Play narration','شغّل السرد'))}${round('nextCue','arrow',t('Next passage','المقطع التالي'))}<span class="elapsed" dir="ltr">0:00</span><input dir="ltr" type="range" min="0" max="${ar?71.35:73.875}" step="0.1" value="0" data-seek aria-label="${t('Narration position','موضع السرد')}"><span dir="ltr" data-duration>${ar?'1:11':'1:13'}</span>${round('expand','fit',t('Immersive view','عرض غامر'))}</div></div></div><div id="shotCredit">${credit(photos[4])}</div>
     ${action('chapter-1',t('Read the exhibition','اقرأ فصول المعرض'))}</section>
-    <div><h2>${t('Transcript','نص السرد')}</h2>${guideTitles.map((h,i)=>`<button data-do="cue-${i}" id="stop${i}" class="cue"><small>${timer(cueTimes[i])}　${pick(h)}</small><span>${ar?scriptAr[i]:scriptEn[i]}</span></button>`).join('')}</div></div>`;
+    <div><h2>${t('Transcript','نص السرد')}</h2>${guideTitles.map((h,i)=>`<button data-do="cue-${i}" id="stop${i}" class="cue"><small>${timer((ar?guideTracks.ar:guideTracks.en).times[i])}　${pick(h)}</small><span>${ar?scriptAr[i]:scriptEn[i]}</span></button>`).join('')}</div></div>`;
  }
  function paths(){
    const trails=[
@@ -199,34 +203,50 @@ function museum(ar,key,hash=''){
    <article id="credit-valley">${out('assets/images/valley-wadi-khalid.webp',t('Additional view of the wadi · 2019','الماء عند سفح الجبال · ٢٠١٩'))}${credit({...photos[2],source:'https://commons.wikimedia.org/wiki/File:Wadi_Bani_Khalid,_Oman.jpg'})}</article></section>
    <section id="credit-weti1909"><h2>${t('Facsimiles & maps','الوثائق والخرائط')}</h2><p>${t('Both scans are compressed display copies.','يعرض المتحف نسخًا رقمية مضغوطة من الوثيقتين.')}</p>${plateCredit()}${mapCredit()}
    <p>${t('Coastlines simplified from','رُسمت السواحل بتبسيط بيانات')} ${out(urls.natural,'Natural Earth · 5.1.1')} · ${out(urls.terms,t('Public domain','الملك العام'))}. GeoNames · ${out(urls.wadi,locations[0][1])} · ${out(urls.wete,locations[2][1])} · ${out(urls.by4,'CC BY 4.0')}</p></section>
-   <section id="narration"><h2>${t('Sound & voice','الصوت والسرد')}</h2><p>${t('Between Two Shores is a contemporary 96-second electronic composition created for the museum with AI assistance. The waves are synthesised. The biography uses Google AI Studio’s synthetic Charon voice, Gemini 3.8 Flash TTS. None of these sounds are historical recordings.','«بين ضفّتين» مقطوعة إلكترونية معاصرة للمتحف مدتها ٩٦ ثانية، أُنتجت بمساعدة الذكاء الاصطناعي. الموج محاكاة صوتية. السيرة بصوت Charon الاصطناعي من Google AI Studio باستخدام Gemini 3.8 Flash TTS. هذه الأصوات كلّها معاصرة.')}</p>${out('assets/audio/LICENSE_AND_NOTES.txt',t('Production notes','تفاصيل الإنتاج'))} ${out(urls.google,'Google AI Studio')}</section>
+   <section id="narration"><h2>${t('Sound & voice','الصوت والسرد')}</h2><p>${t('Between Two Shores is a contemporary 96-second electronic composition created for the museum with AI assistance. The waves are synthesised. The biography uses Google AI Studio’s synthetic Charon voice, Gemini 3.8 Flash TTS. For the English guide we used the synthetic bm_george voice in Kokoro 82M v1.0. Room ambiences are generated in the browser, with two pre-rendered synthetic loops for devices without Web Audio. These sounds are contemporary.','«بين ضفّتين» مقطوعة إلكترونية معاصرة للمتحف مدتها ٩٦ ثانية، أُنتجت بمساعدة الذكاء الاصطناعي. الموج محاكاة صوتية. السيرة بصوت Charon الاصطناعي من Google AI Studio باستخدام Gemini 3.8 Flash TTS. السرد الإنجليزي بصوت bm_george المصنّع في Kokoro 82M. يُولّد المتصفح أجواء المكان، وتُستخدم محاكاتان صوتيتان مسجّلتان مسبقًا عند غياب دعم المعالجة الصوتية. هذه الأصوات كلّها معاصرة.')}</p>${out('assets/audio/LICENSE_AND_NOTES.txt',t('Production notes','تفاصيل الإنتاج'))} ${out(urls.google,'Google AI Studio')} ${out('https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX','Kokoro 82M')}</section>
+   <section><h2>${title('documents')}</h2><p>${reading[1][2]} ${t('Two short details are shown at the name on p. 432 and the answer on p. 437. The ornaments and the sea scene are contemporary designs.','نُقل تفصيلان من المطبوع، عنوان الملحق ص ٤٣٢ وعبارة من الجواب ص ٤٣٧. الزخارف ومشهد المحيط تصميم معاصر.')}</p>${ref('appendix')} ${out(printedLink(437),t('Reply · p. 437','الجواب · ص ٤٣٧'))}</section>
+   <section><h2>${title('recordings')}</h2><p>${t('Recordings are presented through the original Diwan channel on request. The channel and performers retain their rights.','تُعرض التسجيلات من قناة الديوان الأصلية عند الطلب. الحقوق محفوظة للقناة والمؤدّين.')}</p>${ref('family')}</section>
    <section><h2>${t('Texts & type','النصوص والخطوط')}</h2><p>${t('The family supplied the lineage and poetry excerpts. The English notes on the poems are interpretive summaries. Rights to editions and recordings remain with their holders.','أتاحت الأسرة نصّ النسب والمقتطفات الشعرية. الملحوظات الإنجليزية على الأبيات شروح موجزة للمعنى. تبقى حقوق الطبعات والتسجيلات لأصحابها.')}</p><p>${out('assets/fonts/OFL.txt','Amiri · Noto Sans Arabic')}　${out('assets/fonts/cormorant-garamond-LICENSE.txt','Cormorant Garamond')}　${out('assets/fonts/manrope-LICENSE.txt','Manrope')}</p></section></div>`;
  }
  function artText(){return t('A contemporary AI-generated illustration of a dhow at sunset, created for this exhibition. It evokes the Indian Ocean. The vessel, coastline and light are imagined and do not document any particular voyage.','رسم معاصر أُنتج بالذكاء الاصطناعي لهذا المعرض، يصوّر سفينة شراعية عند الغروب. يستلهم أجواء المحيط الهندي. السفينة والساحل والضوء من الخيال ولا توثّق اللوحة رحلة بعينها.')}
  const search=()=>pageHead(title('archive'),t('Search the museum','البحث في المتحف'))+filterField(t('Try Wete, poetry, a name or a place…','ابحث عن ويتة أو الشعر أو اسم أو مكان…'),'search')+'<div id="matches"></div>';
- const renderers={home,archive,atlas,credits,paths,tour,biography,genealogy,gallery,pemba:documentRoom,weti:documentRoom,jurisprudence:law,questions:()=>pageHead(title('jurisprudence'),title(key),t('These topic headings are editorial. The source is appendix V, printed pages 432–447. If the PDF opens on the cover, enter the PDF page indicated.','العناوين من إعداد المتحف. المسائل في الملحق الخامس، ص ٤٣٢–٤٤٧. إذا ظهر الغلاف فأدخل رقم صفحة الملف المبيّن.'))+indexList(false)+action('jurisprudence'),poetry:diwan,references,search};
+ const voiceSelect=()=>`<div class="languageBar" role="group" aria-label="${t('Narration language','لغة السرد')}"><span>${t('Narration','لغة السرد')}</span>${btn('language-ar','العربية','pill')}${btn('language-en','English','pill')}<small data-guide dir="ltr"></small></div>`;
+ const collection=collections({ar,t,pick,link,btn,round,ref,refs,out,n,count,title,pageHead,action,hash});
+ const renderers={home,documents:collection.documents,recordings:collection.recordings,voyage:()=>voyageView({ar,t,pick,n,link,btn,round,action,title}),archive,atlas,credits,paths,tour,biography,genealogy,gallery,pemba:documentRoom,weti:documentRoom,jurisprudence:law,questions:()=>pageHead(title('jurisprudence'),title(key),t('These topic headings are editorial. The source is appendix V, printed pages 432–447. If the PDF opens on the cover, enter the PDF page indicated.','العناوين من إعداد المتحف. المسائل في الملحق الخامس، ص ٤٣٢–٤٤٧. إذا ظهر الغلاف فأدخل رقم صفحة الملف المبيّن.'))+indexList(false)+action('jurisprudence'),poetry:diwan,references,search};
  const main=()=>key==='home'?home():Number.isInteger(chapter)?scene():`<div class="room ${key}">${renderers[key]()}</div>`+footer();
  function overlay(name,id){
    const close=round('close','cross',t('Close','إغلاق'));
    let caption='',body='';
    if(name==='look'){
-    const p=photos[Number(id)], map=id==='map', src=p?p.image:map?'assets/maps/pemba.webp':'assets/images/weti1909.webp';
-    caption=p?pick(p.title):title(map?'pemba':'weti');
-    body=`<div class="viewer"><div class="pan" tabindex="0" dir="ltr" role="group" aria-label="${t('Use arrows to pan and + or − to zoom','استخدم الأسهم للتحريك و + أو − للتكبير والتصغير')}"><img alt="${p?pick(p.desc):caption}" draggable="false" src="${src}"></div>
+    const r=records.find(obj=>obj.id===id),p=photos[Number(id)],map=id==='map',src=p?p.image:r.image;
+    caption=p?pick(p.title):pick(r.title);
+    const pair=map||id==='plate';
+    const dock=pair?`<div class="pairing" role="group" aria-label="${t('Read WETI in both sources','اقرأ اسم ويتة في المصدرين')}">
+     <span dir="ltr">WETI</span>${btn('sheet-map',t('Survey · 1911–12','خريطة ١٩١١–١٩١٢'))}${btn('sheet-plate',t('Book · 1909','كتاب ١٩٠٩'))}
+    </div>`:'';
+    body=`<div class="viewer">${dock}<div class="pan" tabindex="0" dir="ltr" role="group" aria-label="${t('Use arrows to pan and + or − to zoom','استخدم الأسهم للتحريك و + أو − للتكبير والتصغير')}"><img alt="${p?pick(p.desc):r.folio?r.literal:caption}" draggable="false" src="${src}">${map?'<span class="sighting" aria-hidden="true" hidden></span>':''}</div>
     <div class="zoom" dir="ltr">${round('minus','minus',t('Zoom out','تصغير'))}<output>100%</output>${round('plus','plus',t('Zoom in','تكبير'))}${round('fit','fit',t('Reset','إعادة الضبط'))}</div></div>
-    <aside>${p?`<small>${count(+id)} / ${n(12)}　${pick(p.date)}</small><p>${pick(p.desc)}</p>${btn('detail',icon('plus')+pick(p.detail),'action')}${credit(p)}<div class="actions">${round('previous','back',t('Previous photograph','الصورة السابقة'))}${round('next','arrow',t('Next photograph','الصورة التالية'))}</div>`:map?`<small>WOOS/10/1 · 1911–1912</small><p>${mapNote}</p>${marks.map((m,i)=>btn('point-'+i,icon('plus')+m[4],'action')).join('')}<p id="observation"></p>${ref('map')}`:`<p>${plateNote}</p>${plateCredit()}`}
+    <aside>${pair?'<p role="status" id="observation"></p>':''}${p?`<small>${count(+id)} / ${n(12)}　${pick(p.date)}</small><p>${pick(p.desc)}</p>${btn('detail',icon('plus')+pick(p.detail),'action')}${credit(p)}<div class="actions">${round('previous','back',t('Previous photograph','الصورة السابقة'))}${round('next','arrow',t('Next photograph','الصورة التالية'))}</div>`:r.folio?collection.entry(r,true):map?`<small>WOOS/10/1 · 1911–1912</small><p>${mapNote}</p>${marks.map((m,i)=>btn('point-'+i,icon('plus')+m[4],'action')).join('')}${ref('map')}`:`<p>${plateNote}</p>${sheetMarks.plate.map((m,i)=>btn('point-'+i,icon('plus')+m[4],'action')).join('')}${plateCredit()}`}
+    ${pair?action('pemba',t('Compare with the modern atlas','قارن بالأطلس المعاصر'),'compare-maps'):''}
     <p class="hint">${t('Drag or use arrow keys to pan. Pinch or use + and − to zoom. Home resets the view.','اسحب أو استخدم الأسهم للتحريك. باعد بين إصبعين أو استخدم + و − للتكبير والتصغير. يعيد مفتاح Home العرض الكامل.')}</p>${out(src,t('Full image','الصورة كاملة'))}</aside>`;
+    }else if(name==='video'){
+    const song=performances.find(p=>String(p.page)===id);
+    caption=mediaTitle(song,ar);
+    body=`<iframe title="${html(caption)}" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${song.id}?playsinline=1&amp;rel=0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <div class="editionInfo">${publishedOn(song,ar)} <span dir="ltr">${timer(song.seconds)}</span></div>
+    <p>${t('If the player is unavailable, open the original recording on YouTube.','إذا لم يظهر المشغّل فافتح التسجيل الأصلي على يوتيوب.')}</p><div class="videoLinks">${out('https://www.youtube.com/watch?v='+song.id,t('Watch on YouTube','شاهد على يوتيوب'))}${out(song.url,t('Read in the Diwan · p. ','اقرأ في الديوان · ص ')+n(song.page))}</div>`;
    }else if(name==='art'){
     caption=t('About the artwork','عن اللوحة');body=`<img src="exhibit/crossing-sm.webp" alt=""><p>${artText()}</p>${action('credits')}`;
    }else if(name==='menu'){
-    caption=t('Explore','استكشف');body=`<nav>${[...top,'tour','paths','search','references'].map(k=>action(k)).join('')}</nav>`;
+    caption=t('Explore','استكشف');body=`<nav class="allRooms" aria-label="${caption}">${['search','home','voyage','tour','archive','documents','recordings','gallery','atlas','paths','references','credits'].map(k=>action(k)).join('')}</nav>`;
    }else{
     caption=t('Sound','الصوت');
     body=`<div class="soundRow">${round('music','play',t('Toggle music','تشغيل الموسيقى أو إيقافها'))}<span>${t('Between Two Shores','بين ضفّتين')}<small>${t('Museum score  ·  1:36','موسيقى المتحف  ·  ١:٣٦')}</small></span></div>
-    <label>${t('Volume','مستوى الموسيقى والموج')}<input type="range" dir="ltr" min="0" max="100" data-volume></label>
-    <div class="soundRow">${round('waves','play',t('Toggle waves','تشغيل الموج أو إيقافه'))}<span>${t('Ocean waves','صوت الموج')}<small>${t('Synthesised ambience','محاكاة صوتية')}</small></span></div>
-    <div class="soundRow">${round('narrate','play',t('Toggle narration','تشغيل السرد أو إيقافه'))}<span>${t('Arabic narration','السرد العربي')}<small>Charon · 1:11</small></span></div>
-    ${action('tour',t('Tour & transcript','الجولة والنص'))}${btn('silence',t('Pause all sounds','إيقاف كل الأصوات'),'action')}`;
+    <label>${t('Music & ambience','مستوى الموسيقى والأجواء')}<input type="range" dir="ltr" min="0" max="100" data-volume></label>
+    <div class="soundRow">${round('waves','play',t('Toggle waves','تشغيل الموج أو إيقافه'))}<span>${t('Place sounds','أجواء المكان')}<small>${t('From palm groves to ocean','من النخيل إلى البحر')}</small></span></div>
+    <div class="soundRow">${round('narrate','play',t('Toggle narration','تشغيل السرد أو إيقافه'))}<span>${t('Museum guide','سرد المتحف')}</span></div>${voiceSelect()}
+    ${action('tour',t('Tour & transcript','الجولة والنص'))}${btn('silence',t('Pause all sounds','إيقاف كل الأصوات'),'action')}
+    <div class="motionSwitch">${btn('motion',t('Reduce movement','تقليل الحركة'),'quietMode')}</div>`;
    }
    return `<div class="dialogHead"><h2 id="dialogTitle">${caption}</h2>${close}</div><div class="inside">${body}</div>`;
  }
@@ -241,6 +261,11 @@ function museum(ar,key,hash=''){
    locations.forEach(([id,label,p])=>items.push(['atlas','place-'+id,label,label+' '+p]));
    guideTitles.forEach((h,i)=>items.push(['tour','stop'+i,pick(h),scriptAr[i]+' '+scriptEn[i]]));
    items.push(['genealogy','lineage-text',title('genealogy'),lineage+' Amer Sulaiman Khalfan Said Sinan Ali Shuaib Abdullah Malik Nasr al-Azd al-Ghawth Nabt Malik Zayd Kahlan Saba Yashjub Yarub Qahtan'],['pemba','wete','WETI',mapNote+' Wete ويتة WETI WOMAT 97 WOOS/10/1'],['weti','',title('weti'),plateNote]);
+   items.push(['jurisprudence','law-2',pick(caseTitle),[...caseTitle,...answerText.flat(),...journey[2].text].join(' ')]);
+   items.push(['chapter-5','dates',t('Two dates for his death','روايتان لتاريخ الوفاة'),'1908 1909']);
+   records.forEach(r=>items.push(['documents','sheet-'+r.id,pick(r.title),[r.literal,...r.title,...r.material,...r.note,r.folio||''].join(' ')]));
+   performances.forEach(p=>items.push(['recordings','track-'+p.page,mediaTitle(p,ar),'recording نشيد إنشاد استمع '+p.title.join(' ')+' '+p.page+' '+p.published]));
+
    return items;
  }
  return {main,header,credit,overlay,t,marks,searchRows,link,n,action,ar,key};

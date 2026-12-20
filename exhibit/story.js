@@ -9,9 +9,9 @@ const journey = [
  more:['Muhammad bin Hamad al-Araimi’s account records three journeys to Africa. Their precise courses and ports of call are unknown. One place we can locate is Wete, on the western side of Pemba, the island north of Unguja.','يذكر محمد بن حمد العريمي أن الشيخ سافر إلى أفريقيا ثلاث مرات. لا تحدّد المصادر موانئه ولا الطريق الذي سلكه. لكننا نستطيع أن نجد ويتة على الساحل الغربي لجزيرة بيمبا، شمال أونغوجا.'],
  note:['The boats in this 2010 photograph belong to the present-day view of the harbour.','التقطت صورة المراكب في ميناء ويتة عام ٢٠١٠م.'],sources:['atheer','islands'],link:'atlas',cta:['Explore the atlas','استكشف الأطلس']},
  {label:['The Judge','القاضي'],title:['A question for the judge','سؤال إلى القاضي'],date:['Wete district  ·  Pemba','أعمال ويتة  ·  بيمبا'],photo:11,
- text:['A man is missing. He has left a family to feed and sheep in the care of an agent. The agent sells the animals, fearing they will be lost. Whom should the buyer pay to discharge the debt?','غاب رجل وترك مالًا وعيالًا. وخشي الوكيل أن تضيع أغنامه فباعها لينفق على الأسرة. لمن يدفع المشتري الثمن حتى تبرأ ذمّته؟'],
+ text:['A man is missing. His dependants petition the judge for support. An agent sells some sheep, fearing they will be lost, to provide for the family. Whom should the buyer pay to discharge the debt?','غاب رجل وترك مالًا وعيالًا. طلب عيالُه النفقة من الحاكم. وخشي الوكيل أن تضيع أغنامه فباعها لينفق عليهم. لمن يدفع المشتري الثمن حتى تبرأ ذمّته؟'],
  more:['This question survives among seventeen attributed to Sheikh Amer in a printed appendix. During the reign of Sultan Hamad bin Thuwaini he served as a judge in Kishkash, in the district of Wete. The sources vary in their spelling of the place.','ورد هذا السؤال ضمن سبع عشرة مسألة حُفظت أجوبتها المنسوبة إلى الشيخ عامر في ملحق مطبوع. وقد تولّى القضاء في كشكاش من أعمال ويتة في عهد السلطان حمد بن ثويني. واختلفت المصادر في رسم اسم الموضع.'],
- note:['Wete market today. The sources do not locate his court precisely or place this case here.','هذه سوق ويتة المعاصرة. لم تُعيّن المصادر موضع مجلس القضاء أو مكان هذه المسألة.'],sources:['nizwa','atheer','agency'],link:'jurisprudence',cta:['Open the legal writings','اقرأ الأجوبة الفقهية']},
+ note:['Wete market today. The sources do not locate his court precisely or place this case here.','هذه سوق ويتة المعاصرة. لم تُعيّن المصادر موضع مجلس القضاء أو مكان هذه المسألة.'],sources:['nizwa','atheer','agency'],link:'jurisprudence',cta:['Read the case in Legal writings','المسألة في قاعة القضاء والفقه']},
  {label:['The Poet','الشاعر'],title:['A message on the wind','سلامٌ مع الريح'],date:['Omani vernacular poetry','الشعر الشعبي العُماني'],photo:9,
  text:['In the Song of the Lovers, the poet calls on the Kaws wind to blow from Al Ashkharah. If it finds the beloved asleep, it should call out. A place on the Omani coast becomes the beginning of a message.','في «نشيد المحبين» ينادي الشاعر ريح الكوس لتهبّ من الأشخرة، ويسألها أن تنادي المحبّين إن وجدتهم نيامًا. من اسم موضع على ساحل عُمان تبدأ الرسالة.'],
  more:['Known as al-Mutawwa, Amer composed verse rooted in Omani performance traditions, including razha, al-azi and nashdan. The printed Diwan carries these words to a reader far from the occasion of their singing.','عُرف عامر بلقب المطوّع، وارتبط شعره بفنون الرزحة والعازي والنشدان. وفي صفحات الديوان يجد القارئ كلمات انتقلت إليه من مجالس الإنشاد.'],
@@ -31,6 +31,10 @@ const scriptEn = [
 ];
 const guideTitles=[['Two shores','بين ضفّتين'],['Halfa','حلفا'],['His teacher','شيخه'],['The judge','القاضي'],['His passing','وفاته'],['The Diwan','الديوان']];
 const cueTimes=[0,14.9,27.6,36.2,48.7,55.4];
+const guideTracks={
+ ar:{src:'assets/audio/biography-charon.mp3',times:cueTimes,seconds:71.35,name:'Charon'},
+ en:{src:'exhibit/objects/guide-en.mp3',times:[0,15.81,28.695,38.555,50.14,58.425],seconds:73.875,name:'Kokoro'}
+};
 const sources={
  atheer:['Al-Araimi in Atheer · 2025','العريمي في أثير · ٢٠٢٥'],lexicon:['Dictionary of Omani Judges · II','معجم القضاة العمانيين · ج٢'],
  nizwa:['Al-Umairi in Nizwa · 2026','العميري في نزوى · ٢٠٢٦'],agency:['Appendix V · p. 436','الملحق الخامس · ص ٤٣٦'],

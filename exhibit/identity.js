@@ -21,6 +21,8 @@ const marks={
  info:'<circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-11v1"/>',
  globe:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.8" ry="10"/><path d="M2 12h20"/>',
  guide:'<path d="M3 17v-5a9 9 0 0 1 18 0v5M3 14h4v7H5q-2 0-2-2zm18 0h-4v7h2q2 0 2-2z"/>',
+ film:'<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/><path d="M6 4v16M18 4v16"/>',
+ rewind:'<path d="M4 5v6h6M4 11a8.2 8.2 0 1 1 2 7"/>',
  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/>',
  star:'<path fill="currentColor" stroke="none" d="M12 0q1 11 12 12-11 1-12 12Q11 13 0 12 11 11 12 0"/>',
  audio:[5,12,19,9,16,11,4].map((h,i)=>`<path style="--i:${i}" d="M${i*3.6+1} ${12-h/2}v${h}"/>`).join('')

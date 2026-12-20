@@ -63,7 +63,7 @@ with sync_playwright() as pw:
         shot('cinema')
         tab.keyboard.press('Escape')
         click('.lang');click('header .brand')
-        check(tab.evaluate("!voice.paused && voice.currentTime>27.6 && !dock.hidden"),'Arabic guide persists and can be stopped')
+        check(tab.evaluate("!voice.paused && voice.currentTime>27.6 && !dock.hidden"),'Guide persists while the reading language changes')
         cmd('narrate')
     def inspect():
         route('en-chapter-2');shot('crossing')
@@ -114,7 +114,7 @@ with sync_playwright() as pw:
         check(facing()=='8' and tab.locator('.facing img').get_attribute('src').endswith('harbor.webp'),'harbour panorama mounted')
         click('.gridLink')
         check(tab.locator('#photographs').bounding_box()['y']<80,'index shortcut')
-        route('en-chapter-2');click('.story .action');click('.filters .pill:nth-child(3)');click('header .lang')
+        route('en-chapter-2');click('.story a[href="en-atlas.html"]');click('.filters .pill:nth-child(3)');click('header .lang')
         click('.returnChapter')
         check(tab.url.endswith('/chapter-2.html'),'return to chapter through the atlas and language switch')
     def sweep():
@@ -125,7 +125,7 @@ with sync_playwright() as pw:
               if(document.documentElement.scrollWidth>innerWidth+1||!document.querySelector('h1')||document.dir!==(ar?'rtl':'ltr'))
                  bad.push([key,ar,document.documentElement.scrollWidth]);
               }return bad}""")
-            check(not bad,'42 layouts at '+str(width)+'px '+str(bad))
+            check(not bad,'48 layouts at '+str(width)+'px '+str(bad))
         size(390,844);route('index');shot('arphone');cmd('menu');shot('navphone');click('dialog a[href="archive.html"]')
         check(not tab.locator('dialog').is_visible(),'mobile menu selection')
         route('en');shot('enphone');route('en-poetry');shot('poetryphone');route('en-pemba');cmd('look-map');shot('mapphone');cmd('close')
@@ -135,7 +135,7 @@ with sync_playwright() as pw:
         if not args.axe:return
         tab.add_script_tag(path=str(args.axe))
         size(1280,820)
-        for name in ['en','index','en-chapter-1','en-tour','poetry','en-archive','en-atlas','pemba','en-gallery','en-search','credits','en-questions','en-genealogy','en-biography','en-weti','en-paths','en-references','en-jurisprudence']:
+        for name in ['en','index','en-chapter-1','en-tour','poetry','en-archive','en-atlas','pemba','en-gallery','en-search','credits','en-questions','en-genealogy','en-biography','en-weti','en-paths','en-references','en-jurisprudence','voyage','en-voyage','documents','en-documents','recordings','en-recordings']:
             route(name)
             v=tab.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(x=>[x.id,x.nodes[0].target,x.nodes[0].failureSummary])""")
             check(not v,name+' axe '+str(v))

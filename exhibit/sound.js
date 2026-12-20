@@ -1,0 +1,278 @@
+// The media elements stay outside <main>. Neither the story nor its translation
+// owns a player, so replacing a view cannot tear down a playing track.
+function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
+ const music=$('#score'),voice=$('#voice');
+ let ctx,scoreMix,air,sea,land,ambient=false,setting=Math.max(0,Math.min(100,Number(get('volume')??24)||0))/100;
+ let chosen=get('guide'), locale=chosen==='ar'||chosen==='en'?chosen:document.documentElement.lang;
+ let generation=0,dismissed=false,waiting=false,requests={},position=0,context='home',resume=[],held=null;
+ const track=()=>guideTracks[locale];
+ const direct=local||!window.fetch||!window.AudioContext||'webkitShowPlaybackTargetPicker' in voice;
+ const fallback=[];
+ let fade=0,fadeTo='',directRetry=false,showResume=false,loadPosition,confirmPosition;
+ // currentTime can be zero or belong to the previous language while a clip loads.
+ let pending=false;
+ const clock=()=>pending?position:voice.currentTime;
+ // When Web Audio is unavailable, these two small renders are played through
+ // native media elements. Their envelopes crossfade without restarting each view.
+ function renderedBeds(){
+   if(fallback.length)return;
+   for(const name of ['grove','ocean']){
+     const clip=new Audio();clip.preload='none';clip.loop=true;clip.volume=0;clip.src=press+name+'.mp3';
+     clip.addEventListener('error',report);fallback.push(clip);
+   }
+ }
+ function nativeMix(vol,water){
+   if(!fallback.length)return;
+   const desired=water?[0,vol]:[vol,0],key=desired.join(':');
+   if(!ambient||document.hidden){
+     cancelAnimationFrame(fade);fadeTo='';
+     for(const clip of fallback){clip.pause();clip.volume=0}
+     return;
+   }
+   if(fadeTo===key)return;
+   fadeTo=key;cancelAnimationFrame(fade);
+   const start=performance.now(),before=fallback.map(c=>c.volume);
+   for(const clip of fallback)if(clip.paused)clip.play().catch(e=>{
+     if(e.name!=='AbortError'){ambient=false;report();paint()}
+   });
+   function frame(now){
+     const q=Math.min(1,Math.max(0,(now-start)/530));
+     fallback.forEach((clip,i)=>clip.volume=before[i]+q*(desired[i]-before[i]));
+     if(q<1)fade=requestAnimationFrame(frame);
+   }
+   fade=requestAnimationFrame(frame);
+ }
+ const cue=()=>Math.max(0,track().times.filter(x=>x<=clock()+.02).length-1);
+ const sounding=()=>waiting||!voice.paused;
+ const report=()=>{
+   const p=current(); if(!p)return;
+   tell(p.t('Audio unavailable. The guide includes a transcript.','تعذّر التشغيل. النص متاح في الجولة المسموعة.'));
+ };
+ function setup(){
+   if(!ctx){
+     ctx=new (window.AudioContext||window.webkitAudioContext)();
+     if(!local){
+       const gain=ctx.createGain();ctx.createMediaElementSource(music).connect(gain).connect(ctx.destination);
+       scoreMix=gain;music.volume=1;
+     }
+   }
+   if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(report);
+ }
+ function bed(){
+   setup();if(air)return;
+   const buffer=ctx.createBuffer(1,ctx.sampleRate*8,ctx.sampleRate),data=buffer.getChannelData(0);
+   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+   air=ctx.createBufferSource();air.buffer=buffer;air.loop=true;
+   function layer(kind,hz,gain,speed,amount){
+     const filter=ctx.createBiquadFilter(),lfo=ctx.createOscillator(),level=ctx.createGain(),swell=ctx.createGain(),out=ctx.createGain();
+     filter.type=kind;filter.frequency.value=hz;filter.Q.value=.65;
+     level.gain.value=gain;lfo.frequency.value=speed;swell.gain.value=amount;out.gain.value=0;
+     air.connect(filter).connect(level).connect(out).connect(ctx.destination);
+     lfo.connect(swell).connect(level.gain);lfo.start();return out.gain;
+   }
+   sea=[layer('lowpass',760,.42,.102,.32),layer('bandpass',1800,.07,.096,.063)];
+   land=[layer('lowpass',460,.28,.074,.14),layer('bandpass',2700,.034,.192,.015),layer('bandpass',4700,.018,1.8,.009)];
+   air.start();
+ }
+ function mix(){
+   const vol=setting*(sounding()?.19:1);
+   if(scoreMix)scoreMix.gain.setTargetAtTime(vol,ctx.currentTime,.085);
+   else music.volume=vol;
+   const water=['home','chapter-2','chapter-4','pemba','weti','atlas','ocean','shore','beach','gallery'].includes(context);
+   nativeMix(vol,water);
+   if(!air)return;
+   for(const [group,factor] of [[land,water?0:1],[sea,water?1:0]]){
+     for(const target of group)target.setTargetAtTime(ambient&&factor?vol*.72:0,ctx.currentTime,ambient?.42:.045);
+   }
+ }
+ function place(key){context=key;mix()}
+ function play(el){
+   if(el===music){
+     if(!music.hasAttribute('src'))music.src=music.dataset.src;
+     if(window.AudioContext){try{setup()}catch{}}
+     mix();
+   }
+   el.play().catch(e=>{if(e.name!=='AbortError')report();paint()});
+ }
+ function endVoice(){
+   generation++;waiting=false;voice.pause();paint();
+ }
+ // Fetch a single seekable copy on demand even on static hosts without Range.
+ // Each language has its own cache and request generation, so stale requests
+ // cannot resume audio after Stop or a subsequent change of narrator.
+ function requestVoice(time,run=true){
+   const item=track(),token=++generation;
+   if(run){dismissed=false;showResume=true}
+   position=time??(!pending&&voice.ended?0:clock());waiting=run;pending=true;
+   function start(url){
+     if(token!==generation)return;
+     const changed=voice.getAttribute('src')!==url;
+     if(loadPosition)voice.removeEventListener('loadedmetadata',loadPosition);
+     if(confirmPosition)voice.removeEventListener('seeked',confirmPosition);
+     if(changed)voice.src=url;
+     const at=position;
+     let retries=2;
+     // Some WebKit backends report the requested time at loadedmetadata, then
+     // complete their first seek at zero. Verify the final position, including
+     // when switching a paused guide, without ever starting playback here.
+     confirmPosition=()=>{
+       if(token!==generation||voice.readyState<1||voice.seeking)return;
+       if(Math.abs(voice.currentTime-at)>.35&&retries-- > 0){
+         try{voice.currentTime=at;return}catch{}
+       }
+       pending=false;voice.removeEventListener('seeked',confirmPosition);
+       updateTime();
+     };
+     loadPosition=()=>{
+       if(token!==generation)return;
+       voice.addEventListener('seeked',confirmPosition);
+       if(Math.abs(voice.currentTime-at)>.015){
+         try{voice.currentTime=at;return}catch{}
+       }
+       if(!voice.seeking)confirmPosition();
+     };
+     if(voice.readyState<1){
+       voice.addEventListener('loadedmetadata',loadPosition,{once:true});
+       if(!run)voice.load();
+     }else loadPosition();
+     waiting=false;
+     if(run&&!document.hidden)play(voice);
+     else if(run){if(!resume.includes(voice))resume.push(voice)}
+     else voice.pause();
+     paint();
+   }
+   if(direct||directRetry){start(item.src);return}
+   paint();
+   requests[locale]??=fetch(item.src).then(r=>{if(!r.ok)throw Error();return r.blob()})
+    .then(data=>URL.createObjectURL(data)).catch(()=>item.src);
+   requests[locale].then(start);
+ }
+ function language(lang,explicit=true){
+   if(!Object.hasOwn(guideTracks,lang))return;
+   if(explicit){set('guide',lang);chosen=lang}
+   if(lang===locale){paint();return}
+   const running=sounding(),time=clock();
+   const from=track(),i=Math.max(0,from.times.filter(t=>t<=time+.02).length-1);
+   const ratio=Math.max(0,Math.min(.999,(time-from.times[i])/((from.times[i+1]||from.seconds)-from.times[i])));
+   generation++;waiting=false;voice.pause();locale=lang;
+   const dest=track();
+   if(running||time>0)requestVoice(dest.times[i]+ratio*((dest.times[i+1]||dest.seconds)-dest.times[i]),running);
+   else{position=0;pending=false;paint()}
+ }
+ function updateTime(){
+   const p=current();if(!p)return;
+   const i=cue(),time=clock(),stamp=timer(time)+' / '+timer(track().seconds);
+   const label=$('[data-clock]',dock);if(label&&label.textContent!==stamp)label.textContent=stamp;
+   const marker=$('[data-do="ambience"]');if(marker)marker.setAttribute('aria-pressed',String(ambient));
+   if(p.key!=='tour'||!$('[data-seek]'))return;
+   const seek=$('[data-seek]');seek.max=track().seconds;seek.value=time;
+   $('.elapsed').textContent=timer(time);
+   $('[data-duration]').textContent=timer(track().seconds);
+   const image=$('#tourImage img'),lang=+p.ar;
+   if(image.dataset.cue===String(i)&&image.dataset.audio===locale)return;
+   image.dataset.cue=String(i);image.dataset.audio=locale;
+   const photo=catalogue.photos[[4,2,3,8,10,1][i]];
+   if(image.getAttribute('src')!==photo.image)image.src=photo.image;
+   image.alt=photo.desc[lang];
+   $('#cueTitle').textContent=p.n(i+1)+' / '+p.n(6)+'　'+guideTitles[i][lang];
+   $('#cueText').textContent=(p.ar?catalogue.scriptAr:scriptEn)[i];
+   $('#shotCredit').innerHTML='<small>'+photo.title[lang]+' · '+photo.date[lang]+'</small>'+p.credit(photo);
+   if(!still.matches&&image.animate){
+     image.animate([{opacity:.55},{opacity:1}],{duration:620});
+     $('.caption').animate([{opacity:.6,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:430});
+   }
+   all('.cue').forEach((b,j)=>{
+     b.setAttribute('aria-current',String(i===j));
+     $('small',b).textContent=timer(track().times[j])+'　'+guideTitles[j][lang];
+   });
+   $('[data-do="prevCue"]').disabled=i===0;
+   $('[data-do="nextCue"]').disabled=i===5;
+ }
+ function paint(){
+   const p=current();if(!p)return;
+   mix();const {t}=p,active=!music.paused||sounding()||ambient,show=!dismissed&&p.key!=='tour'&&(sounding()||(!voice.ended&&(showResume||clock()>.05)));
+   $('[data-sound]').textContent=active?t('Sound on','الصوت يعمل'):t('Sound off','الصوت مغلق');
+   $('.sound').classList.toggle('playing',active);
+   $('.sound').setAttribute('aria-label',$('[data-sound]').textContent+' · '+t('Sound settings','إعدادات الصوت'));
+   for(const [cmd,playing,name] of [['music',!music.paused,t('music','الموسيقى')],['waves',ambient,t('place sounds','أجواء المكان')],['narrate',sounding(),t('narration','السرد')]]){
+     all('[data-do="'+cmd+'"]').forEach(b=>{
+       b.innerHTML=icon(playing?'pause':'play');b.title=(playing?t('Pause ','إيقاف '):t('Play ','تشغيل '))+name;
+       b.setAttribute('aria-label',b.title);
+     });
+   }
+   all('[data-volume]').forEach(b=>b.value=setting*100);
+   all('.languageBar button').forEach(b=>{
+     b.lang=b.dataset.do.slice(-2);b.setAttribute('aria-pressed',String(b.lang===locale));
+   });
+   all('[data-guide]').forEach(s=>s.textContent=track().name+' · '+timer(track().seconds));
+   dock.hidden=!show;
+   if($('.invitation .listen'))$('.invitation .listen').hidden=show;
+   updateTime();
+ }
+ function enter(page){
+   if(!chosen&&!sounding()&&!clock()&&locale!==(page.ar?'ar':'en'))language(page.ar?'ar':'en',false);
+   place(page.key);
+   dock.innerHTML=page.link('tour','<span>'+labels.tour[+page.ar]+'</span><small data-clock dir="ltr"></small>')+'<button type="button" data-do="narrate"></button>';
+   dock.setAttribute('role','group');dock.setAttribute('aria-label',labels.tour[+page.ar]);
+   const slot=$('.invitation .actions');
+   if(slot)slot.append(dock);
+   else if($('.rail'))$('.rail').before(dock);
+   else if($('main .room'))$('main .room').prepend(dock);
+   else $('main').append(dock);
+   paint();
+ }
+ function toggleAmbient(){
+   if(!air&&!fallback.length){try{bed()}catch{renderedBeds()}}
+   ambient=!ambient;paint();
+ }
+ function silence(){
+   dismissed=true;held=null;resume=[];music.pause();ambient=false;endVoice();
+   dock.hidden=true;if($('.invitation .listen'))$('.invitation .listen').hidden=false;
+ }
+ function hold(){
+   if(held)return;
+   const before={music:!music.paused,guide:sounding(),ambient,dismissed};
+   silence();held=before;
+ }
+ function release(){
+   if(!held)return;const s=held;held=null;dismissed=s.dismissed;
+   if(s.music)play(music);
+   if(s.guide)requestVoice();
+   ambient=s.ambient;paint();
+ }
+ function command(type,arg){
+   if(type==='language')language(arg);
+   if(type==='music'){if(music.paused)play(music);else music.pause()}
+   if(type==='waves'||type==='ambience')toggleAmbient();
+   if(type==='silence')silence();
+   if(type==='narrate'){if(sounding())endVoice();else requestVoice()}
+   if(type==='cue')requestVoice(track().times[+arg]);
+   if(type==='nextCue'||type==='prevCue')requestVoice(track().times[Math.max(0,Math.min(5,cue()+(type==='nextCue'?1:-1)))]);
+ }
+ function visibility(){
+   if(document.hidden){
+     resume=[music,voice].filter(el=>!el.paused);resume.forEach(a=>a.pause());
+     nativeMix(0,false);
+     if(ctx?.state==='running')ctx.suspend().catch(()=>{});
+   }else{
+     if(ctx&&(ambient||resume.length))setup();
+     resume.forEach(play);resume=[];paint();
+   }
+ }
+ document.addEventListener('visibilitychange',visibility);
+ for(const a of [voice,music]){
+   for(const ev of ['play','pause','ended','loadedmetadata'])a.addEventListener(ev,paint);
+   a.addEventListener('error',()=>{
+     if(a===voice&&voice.src.startsWith('blob:')&&!directRetry){
+       directRetry=true;requestVoice(position,!dismissed&&showResume);return;
+     }
+     a.pause();report();paint();
+   });
+ }
+ voice.addEventListener('timeupdate',updateTime);
+ voice.addEventListener('ended',()=>{showResume=false;paint()});
+ return {paint,enter,place,command,hold,release,
+   seek:time=>requestVoice(time,sounding()),go:i=>{if(!sounding())requestVoice(track().times[i],false)},
+   volume:value=>{setting=value/100;set('volume',value);mix()},
+   get ambient(){return ambient}};
+}

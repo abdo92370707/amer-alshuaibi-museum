@@ -1,47 +1,67 @@
-# بين ضفّتين · Exhibition review
+# بين ضفّتين · Between Two Shores
 
-هذه لقطات فعلية من النسخة المخصّصة للمراجعة. افتح الملف `index.html` بعد فكّ الضغط لتجربة المتحف بالعربية، أو `en.html` للإنجليزية. لا تحتاج الزيارة المحلية إلى تثبيت برامج أو إدخال بيانات. يفتح المصدر الخارجي في نافذة منفصلة.
+هذه نسخة المراجعة الثانية لمتحف الشيخ عامر بن سليمان بن خلفان الشعيبي. بعد [تنزيل الفرع](https://github.com/abdo92370707/amer-alshuaibi-museum/archive/refs/heads/exhibition/two-shores.zip) وفكّ ضغطه، افتح `index.html` بالعربية أو `en.html` بالإنجليزية. التقطت الصور أدناه من واجهة المتحف.
 
-[Download the review branch](https://github.com/abdo92370707/amer-alshuaibi-museum/archive/refs/heads/exhibition/two-shores.zip), extract it, and open `en.html` or `index.html` in a browser. The captures below show the interface during the Chrome review. The preview branch is separate from the public museum.
+Extract the review branch and open the Arabic or English entrance in a browser. Browse in silence, follow a five-chapter route, or begin with the film. The review branch is separate from the public museum.
 
-## الدخول · The entrance
+## من حلفا إلى ويتة · The entrance
 
-![المدخل العربي للمتحف](docs/entrance-ar.jpg)
+![المدخل العربي للمتحف وفصول الرحلة الخمسة](docs/entrance-ar.jpg)
 
-![English entrance and the five illustrated chapter links](docs/entrance-en.jpg)
+![English entrance and chapter navigation](docs/entrance-en.jpg)
 
-The seascape is a contemporary AI-generated painting. Open the information icon to read the artwork note. The museum starts silent. Select the waveform to mix music and simulated waves.
+لوحة المدخل تخيّل فنّي معاصر أُنتج بمساعدة الذكاء الاصطناعي. تشرح علامة المعلومات طبيعتها. إذا توقّفت في أحد الفصول، يظهر رابط للعودة إليه في المدخل عند السماح بالتخزين المحلي.
 
-## قاعة الصور · A walk around the gallery
+## وراء الأفق · Six scenes
 
-![The twelve-wall photography gallery](docs/gallery.jpg)
+![مشهد البحر المصمّم للعرض السينمائي. لا يحدّد طريقًا تاريخيًا](docs/cinematic.jpg)
 
-Start at the foot of the mountain. Turn through the photographs with the arrow keys, or swipe on a phone. Open a print to reach its detail, author and licence. The accessible index begins below the room.
+The sea is a contemporary WebGL study. In the third scene, follow the four letters WETI from a harbour photograph into the documentary collection. Pause at any point or step through all six scenes using the controls. Sound is optional.
 
-## الجولة · Listening to the biography
+## سؤال إلى القاضي · Reading a printed answer
 
-![An English caption over the contemporary view of Wete harbour](docs/listening.jpg)
+![العبارة في طبعة ٢٠١١ إلى جانب نقلها وشرحها](docs/documents.jpg)
 
-The original Arabic guide plays in six passages. Choose the fourth passage and expand the view. When you return to the transcript or switch languages, the recording continues.
+ابحث عن «الأغنام» لقراءة سؤال أسرة الغائب. افتح سطر الجواب في قاعة الوثائق ثم قارن بصفحتَي الكتاب. يعرض المتحف شرحًا تحريريًا لمسألة تاريخية، والعبارة المصوّرة من طبعة ٢٠١١.
 
-## الوثيقة · Reading Wete
+Searching for *sheep* takes the reader to question three. The notes distinguish the printed words, a transcription and an editorial interpretation. The original volume opens at the cited pages.
+
+## اسم البلدة · WETI in two sources
 
 ![The lettering WETI enlarged on the Pemba survey](docs/survey.jpg)
 
-Open the Pemba survey in Collections and choose WETI. Compare the town with the modern atlas below the reader. The two representations have different scales. The survey postdates the Sheikh.
+Choose WETI in the crossing chapter. Move between the 1911–1912 survey and the 1909 book plate within the same viewer. The marker identifies a town. The exact court location and passage across the ocean remain open.
+
+## قاعة الصور · Twelve walls
+
+![The photography gallery with its direct index](docs/gallery.jpg)
+
+Swipe on a phone or use the arrow keys. Open a print for the image, author and licence. The index below the gallery provides a direct path to every photograph.
+
+## من البيت إلى الإنشاد · Verse and voice
+
+![التسجيلات المنشورة في قناة الديوان وإحالاتها إلى الكتاب](docs/recordings.jpg)
+
+في الفصل الرابع تتبّع نداء الريح في «نشيد المحبّين». تضمّ قاعة التسجيلات سبعة أناشيد أخرى من [قناة الديوان](https://www.youtube.com/@omany707) مع أرقام صفحاتها. تتّصل نافذة المشاهدة بيوتيوب بطلب الزائر. التاريخ المبين هو تاريخ نشر التسجيل في القناة.
+
+![The fourth English passage and a contemporary photograph of Wete harbour](docs/listening.jpg)
+
+Both guides are contemporary synthetic recordings. The six text passages and their spoken versions can be selected independently. The interface and reading direction can change while a voice continues. Test the optional music and place sounds with the mixer.
 
 ## على الهاتف · Phone layouts
 
-| العربية | English | Audio tour |
+| العربية | English | الجولة المسموعة |
 | --- | --- | --- |
-| ![المدخل العربي على الهاتف](docs/phone-ar.jpg) | ![English entrance on a phone](docs/phone-en.jpg) | ![Listening mode on a phone](docs/phone-tour.jpg) |
+| ![المدخل العربي على الهاتف](docs/phone-ar.jpg) | ![English mobile entrance](docs/phone-en.jpg) | ![الجولة بالعربية في العرض الغامر](docs/phone-tour.jpg) |
 
-The phone captures use a 390 × 844 viewport. For installation, tests and editorial guidance see [README](README.md) and the [curatorial notes](EXHIBITION.md).
+The phone captures use a 390 × 844 CSS pixel viewport. They are browser simulations.
 
-## Verification · 14 December 2026
+## What was checked
 
-- All 42 language-specific visitor pages were checked for horizontal overflow and correct reading direction at 320, 390, 820, 1024 and 1440 CSS pixels. A touch-enabled Chrome run also tested navigation, language switching, panning and zoom with storage blocked.
-- The browser suite exercised the Arabic narration, optional waves, music continuity, immersive controls, chapter return, both gallery directions, map magnification, focus restoration, search and native history. The music and narration checks passed from a local HTTP server and from the extracted-file layout. A script-disabled run followed an ordinary entry link by keyboard.
-- Chrome 159 and axe-core found no violations in the selected WCAG A and AA rules across 18 representative pages. Automated tests cannot establish full conformance. Physical iOS and Android devices, Safari, Firefox and assistive-technology sessions still merit review before production.
-- In the simulated Arabic mobile entry test the browser reported about 476 KB of decoded resources, including local fonts. Audio and the full survey were deferred. The byte count is local. It does not measure network speed or a Lighthouse score.
-- Static validation covered 44 HTML pages (42 visitor pages, a redirect and the error page), 1,938 local references, 234 fragments and 184 search targets. A separate Google verification file is retained. The 68 original asset checks passed. External collections can change their URLs or paging independently of this site.
+- Static checks cover 48 bilingual visitor pages, the redirect and the error page. The separate ownership verification file stays in the repository. All 68 original asset checks passed.
+- Chrome, Firefox and WebKit automated runs covered voice changes while playing and paused, all five chapter links during narration, 24 touch layouts per engine, search ranking, the document viewer, the optional video frame, motion preferences, focus restoration, no WebGL and no JavaScript. The interaction tests isolate external players. A separate network check played the opening seconds of *Song of the Sea* in the embedded channel player.
+- All 48 pages were checked in Chrome at 320, 390, 768 and 1440 CSS pixels. A further route test covered 820 and 1024. No page-level horizontal overflow was found. The selected axe-core A and AA rules returned no confirmed violations at 390 and 1440. Automated results cannot establish accessibility conformance.
+- The Chrome checks exercised local HTTP and extracted-file playback. Local assets are sufficient for the guide, photographs, captions and text. The readings, external catalogues and recordings hosted elsewhere depend on network availability and service policies.
+- [Visitor review](docs/visitor-review.md) describes the proposed human sessions, including local pronunciation, specialist reading of the legal answer, screen readers and physical devices. No human sessions or specialist approvals are claimed.
+
+See the [installation and test instructions](README.md) and [curatorial notes](EXHIBITION.md) for the sources, limits and production credits.
