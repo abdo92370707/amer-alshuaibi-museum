@@ -12,7 +12,7 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
  const rates=[.8,1,1.2,1.5];
  let speed=rates.includes(+get('speed'))?+get('speed'):1;
  voice.defaultPlaybackRate=speed;voice.playbackRate=speed;
- let directRetry=false,showResume=false,loadPosition,confirmPosition;
+ let directRetry=false,showResume=false,loadPosition,confirmPosition,settleTimer;
  // currentTime can be zero or belong to the previous language while a clip loads.
  let pending=false;
  const clock=()=>pending?position:voice.currentTime;
@@ -81,6 +81,7 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
  // cannot resume audio after Stop or a subsequent change of narrator.
  function requestVoice(time,run=true){
    const item=track(),token=++generation;
+   clearTimeout(settleTimer);
    if(run){dismissed=false;showResume=true}
    position=time??(!pending&&voice.ended?0:clock());waiting=run;pending=true;
    function start(url){
@@ -91,14 +92,26 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
      if(changed)voice.src=url;
      voice.playbackRate=speed;
      const at=position;
-     let retries=2;
+     let retries=0;
      // Some WebKit backends report the requested time at loadedmetadata, then
      // complete their first seek at zero. Verify the final position, including
      // when switching a paused guide, without ever starting playback here.
      confirmPosition=()=>{
-       if(token!==generation||voice.readyState<1||voice.seeking)return;
-       if(Math.abs(voice.currentTime-at)>.35&&retries-- > 0){
-         try{voice.currentTime=at;return}catch{}
+       if(token!==generation||!pending||voice.readyState<1||voice.seeking)return;
+       // Some media backends briefly report zero even after 'seeked'. Let the
+       // decoder commit the new position before retrying a paused language swap.
+       const missed=()=>voice.currentTime<at-.35||(!run&&voice.currentTime>at+.35);
+       clearTimeout(settleTimer);
+       if(missed()&&retries<4){
+         const verify=confirmPosition;
+         settleTimer=setTimeout(()=>{
+           if(token!==generation||!pending||voice.seeking)return;
+           if(missed()){
+             try{voice.currentTime=at}catch{}
+           }
+           if(!voice.seeking)verify();
+         },60*2**retries++);
+         return;
        }
        pending=false;voice.removeEventListener('seeked',confirmPosition);
        updateTime();
@@ -111,7 +124,7 @@ function createMuseumSound({$,all,local,still,get,set,tell,current,dock}){
        }
        if(!voice.seeking)confirmPosition();
      };
-     if(voice.readyState<1){
+     if(changed||voice.readyState<1){
        voice.addEventListener('loadedmetadata',loadPosition,{once:true});
        if(!run)voice.load();
      }else loadPosition();

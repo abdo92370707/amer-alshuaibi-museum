@@ -113,6 +113,7 @@ def sound(t):
     command(t, 'cue-3')
     t.wait_for_function('voice.readyState>=2&&!voice.seeking&&voice.currentTime>=38.53&&!voice.paused')
     expect(t.inner_text('[data-duration]') == '1:13', 'English duration')
+    t.wait_for_selector('#stop3[aria-current=true]')
     expect(t.get_attribute('.cue[aria-current=true]', 'id') == 'stop3', 'English cue')
     t.evaluate("window.guide=voice;window.path=voice.src")
     t.click('header .lang')
@@ -128,6 +129,18 @@ def sound(t):
     t.wait_for_timeout(230)
     expect(t.evaluate("voice.paused&&voice.currentTime>38.4"), 'paused position survives final seek')
     expect(t.get_attribute('.cue[aria-current=true]', 'id') == 'stop3', 'same passage after paused switch')
+    # An early seeked event may report a new timestamp before a media decoder
+    # settles at zero. Repeat a paused round trip and check for position drift.
+    previous = t.evaluate('voice.currentTime')
+    for lang in ('ar', 'en'):
+        command(t, 'language-' + lang)
+        t.wait_for_function('''lang=>voice.readyState>=2 && !voice.seeking && voice.paused &&
+            (lang==='en' ? voice.duration>73 && voice.currentTime>38.4 :
+                           voice.duration<73 && voice.currentTime>36.1)''', arg=lang)
+        t.wait_for_timeout(360)
+        expect(t.evaluate('voice.paused') and t.get_attribute('.cue[aria-current=true]', 'id') == 'stop3',
+               'paused guide remains at the same passage')
+    expect(abs(t.evaluate('voice.currentTime') - previous) < .36, 'switching back does not drift')
     command(t, 'narrate')
     t.wait_for_function('!voice.paused')
     command(t, 'mixer')
