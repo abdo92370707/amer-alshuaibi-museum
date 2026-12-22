@@ -4,12 +4,12 @@ const folder='exhibit/brand/';
 function manifest(lang,names,id){
  const l=names[lang],ar=lang==='ar',root='../../';
  return JSON.stringify({
-   id,scope:root,start_url:root+(ar?'':'en.html'),lang,dir:ar?'rtl':'ltr',
+   id,scope:root,start_url:root+(ar?'':'en'),lang,dir:ar?'rtl':'ltr',
    name:l.name,short_name:l.short,display:'standalone',
    theme_color:'#081617',background_color:'#061214',categories:['education'],
    icons:[192,512].map(n=>({src:'app-'+n+'.png',sizes:n+'x'+n,type:'image/png',purpose:'any'}))
      .concat({src:'adaptive-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}),
-   shortcuts:['voyage','tour','documents'].map((page,i)=>({name:l.actions[i],url:root+(ar?'':'en-')+page+'.html'}))
+   shortcuts:['voyage','tour','documents'].map((page,i)=>({name:l.actions[i],url:root+(ar?'':'en-')+page}))
  },null,2)+'\n';
 }
 

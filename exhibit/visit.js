@@ -200,6 +200,7 @@ const lowData=()=>!!navigator.connection?.saveData||document.documentElement.has
    return {key,ar,section};
  }
  function href(key,ar,section=''){
+   if(onPublicSite)return publication+publicPath(key,ar)+(section?'#'+section:'');
    return (local?'#/':'')+fileName(key,ar)+(section?(local?'/':'#')+section:'');
  }
 function resumeEntry(){
@@ -271,10 +272,20 @@ function resumeEntry(){
  }
  // Update saved-site metadata without unloading the document or its audio.
  const canonical=$('link[rel=canonical]'),publication=new URL('.',canonical.href).href;
+ const onPublicSite=location.origin===new URL(publication).origin;
+ const structured=$('script[type="application/ld+json"]');
  function updateIdentity(key,ar){
    const lang=ar?'ar':'en',info=identityCopy[lang];
-   const url=(k,arabic)=>publication+(k==='home'&&arabic?'':fileName(k,arabic));
+   const url=(k,arabic)=>publication+publicPath(k,arabic);
    canonical.href=url(key,ar);
+   if(structured){
+     const item=JSON.parse(structured.textContent);
+     if(item.url!==canonical.href){
+       item.url=canonical.href;item.name=document.title;item.inLanguage=lang;
+       item.about.name=ar?'عامر بن سليمان بن خلفان الشعيبي':'Amer bin Sulaiman bin Khalfan Al Shuaibi';
+       structured.textContent=JSON.stringify(item);
+     }
+   }
    for(const l of ['ar','en'])$('link[hreflang='+l+']').href=url(key,l==='ar');
    $('meta[property="og:url"]').content=canonical.href;
    $('meta[property="og:title"]').content=document.title;

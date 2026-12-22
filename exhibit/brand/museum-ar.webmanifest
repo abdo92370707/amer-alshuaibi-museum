@@ -1,5 +1,5 @@
 {
-  "id": "/amer-alshuaibi-museum/",
+  "id": "/",
   "scope": "../../",
   "start_url": "../../",
   "lang": "ar",
@@ -35,15 +35,15 @@
   "shortcuts": [
     {
       "name": "شاهد الرحلة",
-      "url": "../../voyage.html"
+      "url": "../../voyage"
     },
     {
       "name": "الجولة المسموعة",
-      "url": "../../tour.html"
+      "url": "../../tour"
     },
     {
       "name": "قاعة الوثائق",
-      "url": "../../documents.html"
+      "url": "../../documents"
     }
   ]
 }

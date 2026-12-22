@@ -1,7 +1,7 @@
 {
-  "id": "/amer-alshuaibi-museum/",
+  "id": "/",
   "scope": "../../",
-  "start_url": "../../en.html",
+  "start_url": "../../en",
   "lang": "en",
   "dir": "ltr",
   "name": "Sheikh Amer bin Sulaiman bin Khalfan Al Shuaibi Digital Museum",
@@ -35,15 +35,15 @@
   "shortcuts": [
     {
       "name": "Watch the journey",
-      "url": "../../en-voyage.html"
+      "url": "../../en-voyage"
     },
     {
       "name": "Audio tour",
-      "url": "../../en-tour.html"
+      "url": "../../en-tour"
     },
     {
       "name": "Documents",
-      "url": "../../en-documents.html"
+      "url": "../../en-documents"
     }
   ]
 }

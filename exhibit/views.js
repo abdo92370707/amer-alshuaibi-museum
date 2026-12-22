@@ -8,6 +8,8 @@ const labels={
 journey.forEach((c,i)=>labels['chapter-'+(i+1)]=c.label);
 const pages=Object.keys(labels);
 const fileName=(key,ar)=> (key==='home'?(ar?'index':'en'):(ar?'':'en-')+key)+'.html';
+// Public pages have extensionless routes. Keep literal file names for portable copies.
+const publicPath=(key,ar)=> key==='home'&&ar?'':fileName(key,ar).slice(0,-5);
 const titles=(key,ar)=> (key==='home'?'':labels[key][+ar]+' · ')+(ar?'متحف الشيخ عامر بن سليمان بن خلفان الشعيبي الرقمي':'Sheikh Amer bin Sulaiman bin Khalfan Al Shuaibi · Digital Museum');
 const timer=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');

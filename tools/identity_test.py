@@ -39,7 +39,8 @@ class Files(SimpleHTTPRequestHandler):
         path = urlsplit(url).path
         if not path.startswith(mount):
             return str(root/'no-such-file')
-        return super().translate_path('/' + path[len(mount):])
+        target = super().translate_path('/' + path[len(mount):])
+        return target + '.html' if Path(target + '.html').is_file() else target
 
     def handle(self):
         try:
@@ -67,11 +68,11 @@ def check_metadata(page, cdp, lang):
     assert data['lang'] == lang and data['dir'] == ('rtl' if ar else 'ltr')
     assert data['short_name'] == page.locator('meta[name=application-name]').get_attribute('content')
     assert data['id'] == mount and urljoin(app['url'], data['scope']) == base
-    assert urljoin(app['url'], data['start_url']) == base + ('' if ar else 'en.html')
+    assert urljoin(app['url'], data['start_url']) == base + ('' if ar else 'en')
     assert len(data['icons']) == 3 and len(data['shortcuts']) == 3
     for shortcut, key in zip(data['shortcuts'], ('voyage', 'tour', 'documents')):
         url = urljoin(app['url'], shortcut['url'])
-        assert url == base + ('' if ar else 'en-') + key + '.html'
+        assert url == base + ('' if ar else 'en-') + key
         assert page.request.get(url).status == 200
     share = page.locator('meta[property="og:image"]').get_attribute('content')
     assert share.endswith('/exhibit/brand/share-'+lang+'.jpg')

@@ -1,8 +1,8 @@
 # بين ضفّتين · Between Two Shores
 
-النسخة الرابعة لمتحف الشيخ عامر بن سليمان بن خلفان الشعيبي. بعد [تنزيل الفرع](https://github.com/abdo92370707/amer-alshuaibi-museum/archive/refs/heads/exhibition/two-shores.zip) وفكّ ضغطه، افتح `index.html` بالعربية أو `en.html` بالإنجليزية. الصور أدناه لقطات من الواجهة.
+[زيارة متحف الشيخ عامر بن سليمان بن خلفان الشعيبي](https://alshuaibi-museum.arn707.chatgpt.site/). لزيارة النسخة المحلية افتح `index.html` بالعربية أو `en.html` بالإنجليزية. الصور أدناه لقطات من الواجهة.
 
-Extract the review branch and open the Arabic or English entrance in a browser. External libraries and performances still require access to their publishers. The family museum’s public site is separate.
+[Visit the museum in English](https://alshuaibi-museum.arn707.chatgpt.site/en). For a local visit, open `index.html` in Arabic or `en.html` in English. External libraries and performances require access to their publishers.
 
 ## عند المدخل · Two entrances
 

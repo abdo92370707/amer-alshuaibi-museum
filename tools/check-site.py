@@ -20,7 +20,8 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 
-BASE_URL = "https://abdo92370707.github.io/amer-alshuaibi-museum/"
+PUBLICATION = json.loads(Path(__file__).with_name("publication.json").read_text(encoding="utf-8"))
+BASE_URL = PUBLICATION["url"]
 BASE = urlsplit(BASE_URL)
 REDIRECTS = {"research.html": "archive.html"}
 NOINDEX = {"404.html", "search.html", "en-search.html", *REDIRECTS}
@@ -85,7 +86,7 @@ class Page(HTMLParser):
 
 
 def canonical_for(name: str) -> str:
-    return BASE_URL if name == "index.html" else BASE_URL + name
+    return BASE_URL if name == "index.html" else BASE_URL + name.removesuffix(".html")
 
 
 def main():
@@ -130,7 +131,7 @@ def main():
         if raw_path.startswith(BASE.path):
             path = root / raw_path[len(BASE.path):]
         elif raw_path.startswith("/"):
-            fail(owner, f"root-relative URL is outside the GitHub Pages base: {reference}")
+            fail(owner, f"root-relative URL is outside the publication base: {reference}")
             return None
         elif raw_path:
             path = (root / owner).parent / raw_path
@@ -142,6 +143,8 @@ def main():
             return None
         if path.is_dir() or raw_path.endswith("/"):
             path = path / "index.html"
+        elif address.netloc == BASE.netloc and not path.suffix and path.parent == root:
+            path = path.with_suffix(".html")
         return path, unquote(address.fragment)
 
     def check_reference(reference, owner, *, fragment=True):
@@ -182,6 +185,17 @@ def main():
             except ValueError as exception:
                 fail(name, f"invalid JSON-LD block {index}: {exception}")
         expected_canonical = canonical_for(REDIRECTS.get(name, name))
+        if name != "404.html":
+            if page.meta("referrer") != "same-origin":
+                fail(name, "unexpected cross-site referrer policy")
+            if name not in REDIRECTS:
+                for item in page.elements:
+                    if item.attrs.get("property") == "og:url" and item.attrs.get("content") != expected_canonical:
+                        fail(name, "sharing URL does not match the public address")
+                if {item.attrs.get("hreflang") for item in page.elements
+                    if item.tag == "link" and item.attrs.get("rel") == "alternate"
+                    and item.attrs.get("href", "").startswith(BASE_URL)} != {"ar", "en"}:
+                    fail(name, "both language links must use the public address")
         if name != "404.html" and page.canonical != [expected_canonical]:
             fail(name, f"expected canonical {expected_canonical}, got {page.canonical}")
         if name == "404.html" and page.canonical:

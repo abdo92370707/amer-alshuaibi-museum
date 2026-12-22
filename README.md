@@ -2,7 +2,7 @@
 
 ## بين ضفّتين · Between Two Shores
 
-[شاهد الجولة بالصور · Preview the exhibition](REVIEW.md)　·　[Download ZIP](https://github.com/abdo92370707/amer-alshuaibi-museum/archive/refs/heads/exhibition/two-shores.zip)
+[زيارة المتحف](https://alshuaibi-museum.arn707.chatgpt.site/)　·　[Visit the museum](https://alshuaibi-museum.arn707.chatgpt.site/en)　·　[الجولة بالصور · Exhibition guide](REVIEW.md)
 
 ![مدخل متحف الشيخ عامر الشعيبي · Museum entrance](docs/entrance-ar.jpg)
 
@@ -38,6 +38,14 @@ Extract the archive with its folder structure intact. Open [en.html](en.html) or
 The [identity note](en-credits.html#museum-emblem) explains how the letter ʿayn, a sail and the curve of a hull recall the two shores. The mark was drawn for the museum. The earlier rosette still decorates its mount. Browser tabs use an optically simplified drawing. The contemporary artwork and phone icon are distinct from the original collection in `assets/`.
 
 The [gold](exhibit/brand/mark.svg) and [ink](exhibit/brand/ink.svg) masters are standalone SVGs. Link previews have separate [Arabic](exhibit/brand/share-ar.jpg) and [English](exhibit/brand/share-en.jpg) cards. A sign-in wall can prevent external services from reading these cards. The launch language, icon and three shortcuts are described by the two web app manifests. The browser decides which of these features to present. No service worker or offline cache is installed.
+
+## عنوان المتحف · Public address
+
+يعرض الموقع النسخة العربية عند المدخل، ويتيح الانتقال مباشرة إلى الإنجليزية أو إلى أي قاعة. تحفظ روابط الموقع السابق اسم الصفحة وموضع القراءة عند الانتقال إلى عنوان المتحف الجديد. تعمل النسخة المحلية عند فتح الملف المحفوظ على الجهاز. تظلّ العلامات المحفوظة وإعدادات القراءة على المتصفح الذي حُفظت فيه، ولا تنتقل تلقائيًا بين العنوانين.
+
+The production origin and former project path live in `tools/publication.json`. The build generates canonical links, share cards, language links, the sitemap, robots file, retired research route and error page together. On the original GitHub Pages project, a small head script replaces the address with the fixed destination for that page. The page still works as static HTML when scripts are disabled. Local files and unrelated hosts stay in place.
+
+For a release, run the checks below and `python tools/publication_test.py`. Stage the root HTML pages (excluding the domain-specific verification file), `robots.txt`, `sitemap.xml`, `assets/` and `exhibit/` on the public host. Verify public access and direct links before updating the former host. Keep unpublished reviews separate.
 
 ## Architecture and maintenance
 

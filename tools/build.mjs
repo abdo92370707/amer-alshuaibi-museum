@@ -1,6 +1,7 @@
 // Regenerate both languages and the shared, dependency-free visitor interface.
 import {pack,entranceStyles} from './exhibit/pack.mjs';
 import {identityFiles,identityHead} from './identity.mjs';
+import {base,entry,supportPages} from './publication.mjs';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {createHash} from 'node:crypto';
@@ -17,8 +18,7 @@ function revision(path){
   return cached.get(path);
 }
 const code=scripts.map(s=>readFileSync(s,'utf8')).join('\n');
-const {museum,pages,fileName,titles,seal,emblem,identityCopy,guideTracks,searchRecords}=runInNewContext(code+'\n;({museum,pages,fileName,titles,seal,emblem,identityCopy,guideTracks,searchRecords})');
-const base='https://abdo92370707.github.io/amer-alshuaibi-museum/';
+const {museum,pages,fileName,publicPath,titles,seal,emblem,identityCopy,guideTracks,searchRecords}=runInNewContext(code+'\n;({museum,pages,fileName,publicPath,titles,seal,emblem,identityCopy,guideTracks,searchRecords})');
 const sitemap=[], targets=[];
 const check=process.argv.includes('--check');
 function save(path,body){
@@ -55,7 +55,7 @@ function entrance(p,ar){
 }
 for(const ar of [true,false]){
  for(const k of pages){
-  const lang=ar?'ar':'en', p=museum(ar,k), filename=fileName(k,ar),url=base+(filename==='index.html'?'':filename);
+  const lang=ar?'ar':'en', p=museum(ar,k), filename=fileName(k,ar),url=base+publicPath(k,ar);
   const home=k==='home',title=titles(k,ar);
   const desc=identityCopy[lang].desc;
   const structured={'@context':'https://schema.org','@type':'WebPage',url,name:title,inLanguage:lang,about:{'@type':'Person',name:ar?'عامر بن سليمان بن خلفان الشعيبي':'Amer bin Sulaiman bin Khalfan Al Shuaibi'}};
@@ -63,12 +63,14 @@ for(const ar of [true,false]){
   const body=`<!doctype html>
 <html lang="${lang}" dir="${ar?'rtl':'ltr'}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081617">
+<meta charset="utf-8">
+${entry(url)}
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081617">
 ${home?`<link rel="preload" as="image" href="exhibit/crossing-sm.webp" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="image" href="exhibit/crossing.webp" media="(min-width:761px)" fetchpriority="high">
 `:''}
 <title>${title}</title><meta name="description" content="${desc}">${k==='search'?'<meta name="robots" content="noindex">':''}
-<link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${base+fileName(k,false)}"><link rel="alternate" hreflang="ar" href="${base+(home?'':fileName(k,true))}">
+<link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${base+publicPath(k,false)}"><link rel="alternate" hreflang="ar" href="${base+publicPath(k,true)}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
 <script type="application/ld+json">${JSON.stringify(structured)}</script>
 ${identityHead(base,lang,identityCopy)}
@@ -91,6 +93,7 @@ ${home?entrance(p,ar):`<link rel="stylesheet" href="assets/fonts/fonts.css"><lin
 save('exhibit/seal.svg',seal);
 if(!check)mkdirSync('exhibit/brand',{recursive:true});
 identityFiles(emblem,save,identityCopy,base);
+supportPages(save);
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+sitemap.map(url=>'<url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n');
 for(const ar of [false,true])for(const [k,id] of museum(ar,'search').searchRows())targets.push(fileName(k,ar)+(id?'#'+id:''));
 if(check)console.log(JSON.stringify(targets));
